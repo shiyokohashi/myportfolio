@@ -388,6 +388,19 @@
   pointer-events: auto;
 }
 
+/* Too narrow for every icon: scroll the dock sideways so none is out of reach. */
+@media (max-width: 640px) {
+  .desktop-dock__list {
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .desktop-dock__list::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .desktop-dock__app {
   display: flex;
   flex-direction: column;
@@ -764,6 +777,33 @@
 
 .desktop-window__iframe--project {
   background: #fff;
+}
+
+.scral-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+}
+
+.scral-window__site {
+  flex: 1;
+  min-height: 0;
+}
+
+.scral-window__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 8px 14px;
+  border-top: 1px solid #ececec;
+  font-size: 12px;
+  color: #6f6f6f;
+}
+
+.scral-window__bar a:hover {
+  color: #111;
 }
 
 .folder-window {
