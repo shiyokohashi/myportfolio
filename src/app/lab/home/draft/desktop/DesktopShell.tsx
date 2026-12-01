@@ -18,13 +18,14 @@ import { FolderWindowContents } from "./FolderWindowContents";
 import { HorseEscapeOverlay, type HorseEscapePayload } from "./HorseEscapeOverlay";
 import { DesktopMenuBar } from "./DesktopMenuBar";
 import { ResumeWindowContents } from "./ResumeWindowContents";
+import { ScralWindowContents } from "./ScralWindowContents";
 
 import { DesktopBottomChrome } from "./DesktopBottomChrome";
 import { DesktopHoverTipProvider } from "./DesktopHoverTip";
 
 import "./desktop.css";
 
-type AppId = "secretaryat" | "deskkeeper" | "tabl";
+type AppId = "secretaryat" | "deskkeeper" | "tabl" | "scral";
 
 type WindowState = {
   open: boolean;
@@ -83,6 +84,18 @@ const APP_CONFIG: Record<
     x: 120,
     y: 56,
   },
+  scral: {
+    label: "scral",
+    icon: "/images/projects/scral/icon.png",
+    title: "scral",
+    hint: PROJECTS.find((project) => project.slug === "scral")?.summary ?? "",
+    width: 1000,
+    height: 660,
+    minWidth: 420,
+    minHeight: 440,
+    x: 160,
+    y: 36,
+  },
 };
 
 const APP_IDS = Object.keys(APP_CONFIG) as AppId[];
@@ -126,6 +139,7 @@ const INITIAL_APP_WINDOWS: Record<AppId, WindowState> = {
   secretaryat: { open: false, minimized: false, zIndex: 10 },
   deskkeeper: { open: false, minimized: false, zIndex: 11 },
   tabl: { open: false, minimized: false, zIndex: 12 },
+  scral: { open: false, minimized: false, zIndex: 13 },
 };
 
 const INITIAL_FOLDER_WINDOWS: Record<FolderId, WindowState> = {
@@ -147,6 +161,10 @@ const INITIAL_APP_SIZES = {
     width: APP_CONFIG.tabl.width,
     height: APP_CONFIG.tabl.height,
   },
+  scral: {
+    width: APP_CONFIG.scral.width,
+    height: APP_CONFIG.scral.height,
+  },
 } as const;
 
 const INITIAL_FOLDER_SIZES = Object.fromEntries(
@@ -157,6 +175,7 @@ const INITIAL_APP_POSITIONS = {
   secretaryat: { x: APP_CONFIG.secretaryat.x, y: APP_CONFIG.secretaryat.y },
   deskkeeper: { x: APP_CONFIG.deskkeeper.x, y: APP_CONFIG.deskkeeper.y },
   tabl: { x: APP_CONFIG.tabl.x, y: APP_CONFIG.tabl.y },
+  scral: { x: APP_CONFIG.scral.x, y: APP_CONFIG.scral.y },
 } as const;
 
 const INITIAL_FOLDER_WINDOW_POSITIONS = Object.fromEntries(
@@ -1131,6 +1150,8 @@ export function DesktopShell({
                   className="desktop-window__iframe"
                   src="/apps/tabl/index.html"
                 />
+              ) : id === "scral" ? (
+                <ScralWindowContents />
               ) : (
                 <DeskkeeperApp />
               )}

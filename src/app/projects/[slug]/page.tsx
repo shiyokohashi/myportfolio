@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { BrisbaneCaseStudy } from "@/components/BrisbaneCaseStudy";
 import { GraduaidCaseStudy } from "@/components/GraduaidCaseStudy";
+import { ScralCaseStudy } from "@/components/ScralCaseStudy";
 import { WorkDetail } from "@/components/WorkDetail";
 import { PROJECTS } from "@/data/projects";
 import { getWorkBySlug, getWorkSlugs, getAdjacentWorks } from "@/lib/portfolio";
@@ -29,6 +30,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   if (slug === "graduaid") {
     return <GraduaidCaseStudy work={work} />;
+  }
+
+  if (slug === "scral") {
+    return <ScralCaseStudy work={work} {...nav} />;
   }
 
   return <WorkDetail work={work} {...nav} />;

@@ -3,21 +3,22 @@ import type { PortfolioWork } from "@/types/portfolio";
 /** Webdev & Apps — the /projects archive. Branding work lives in graphic-design.ts. */
 export const PROJECTS: PortfolioWork[] = [
   {
-    slug: "graduaid",
-    title: "Graduaid",
+    slug: "scral",
+    title: "scral",
     summary:
-      "A UCSD degree planner that validates every course placement against real prerequisites and quarter offerings — before registration.",
+      "An archive of pictures that hold a feeling, and a place to put that feeling into words.",
     description: [
-      "A UCSD degree planner that validates every course placement against real prerequisites and quarter offerings — before registration.",
+      "scral is a hand-picked archive of pictures. Look at one, write what it holds for you, then read what others noticed.",
     ],
     year: "2026",
-    role: "Product design & development",
-    tags: ["Web", "UX", "Education", "Product"],
-    color: "#3b82f6",
-    thumbnail: "/videos/graduaid-walkthrough.mov",
-    mediaAspect: { width: 16, height: 9 },
-    externalUrl: "https://graduaid.vercel.app/",
+    role: "Design & development",
+    tags: ["Web", "Product", "Writing", "Type"],
+    color: "#8a3f24",
+    thumbnail: "/images/projects/scral/intro.webp",
+    mediaAspect: { width: 2880, height: 1800 },
+    externalUrl: "https://scral.app",
     detailLayout: "editorial",
+    // The page itself is ScralCaseStudy.
     sections: [],
   },
   {
@@ -67,6 +68,24 @@ export const PROJECTS: PortfolioWork[] = [
         ],
       },
     ],
+  },
+  {
+    slug: "graduaid",
+    title: "Graduaid",
+    summary:
+      "A UCSD degree planner that validates every course placement against real prerequisites and quarter offerings — before registration.",
+    description: [
+      "A UCSD degree planner that validates every course placement against real prerequisites and quarter offerings — before registration.",
+    ],
+    year: "2026",
+    role: "Product design & development",
+    tags: ["Web", "UX", "Education", "Product"],
+    color: "#3b82f6",
+    thumbnail: "/videos/graduaid-walkthrough.mov",
+    mediaAspect: { width: 16, height: 9 },
+    externalUrl: "https://graduaid.vercel.app/",
+    detailLayout: "editorial",
+    sections: [],
   },
   {
     slug: "deskkeeper",
