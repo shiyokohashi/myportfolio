@@ -1,0 +1,283 @@
+/*
+ * Page-level snapping while the gallery is attached. globals.css gives <body>
+ * overflow-x: hidden, which makes it a scroll container and would capture the
+ * snap points; clip hides the same overflow without doing that.
+ */
+html:has(.home-gallery[data-attached]) {
+  scroll-snap-type: y mandatory;
+  /* HomeGallery holds the scroll position itself when the layout changes. */
+  overflow-anchor: none;
+}
+
+html:has(.home-gallery[data-attached]) body {
+  overflow: clip visible;
+}
+
+.home-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * The desktop and everything below it form one snap area. It is taller than the
+ * screen, so scrolling inside it stays free.
+ */
+.home-stack__main {
+  position: relative;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/*
+ * Makes the bottom of the page a valid place to stop. Without it, pressing End
+ * there jumps back up to the desktop.
+ */
+.home-stack__main::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: end;
+}
+
+.home-gallery {
+  --gallery-bar: 4rem;
+  --gallery-gutter: clamp(5rem, 8vw, 8rem);
+  position: relative;
+  z-index: 40;
+  display: none;
+  order: -1;
+  /*
+   * Fills the largest phone viewport so the desktop never shows below it, while
+   * the contents fit the smallest, with browser toolbars on screen.
+   */
+  height: 100vh;
+  height: 100lvh;
+  background: #faf9f7;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.home-gallery[data-attached] {
+  display: block;
+}
+
+/* contain stops a swipe past either end from triggering browser back/forward. */
+.home-gallery__list {
+  display: flex;
+  height: 100vh;
+  height: 100svh;
+  margin: 0;
+  padding: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.home-gallery__list::-webkit-scrollbar {
+  display: none;
+}
+
+.home-gallery__panel {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.home-gallery__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  height: 100%;
+  margin: 0;
+  padding: clamp(1rem, 4vh, 2.5rem) var(--gallery-gutter) var(--gallery-bar);
+}
+
+/* Takes the space the caption leaves; cqw/cqh below are measured against it. */
+.home-gallery__stage {
+  container-type: size;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+/* Hugs the painting, so only the painting is clickable. */
+.home-gallery__link {
+  display: block;
+}
+
+.home-gallery__link:focus-visible,
+.home-gallery__arrow:focus-visible,
+.home-gallery__back:focus-visible {
+  outline: 2px solid rgb(24 24 27 / 0.6);
+  outline-offset: 4px;
+}
+
+.home-gallery__image {
+  width: auto;
+  height: auto;
+  max-width: 100cqw;
+  max-height: 100cqh;
+}
+
+.home-gallery__caption {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.125rem 0.875rem;
+  font-size: 0.875rem;
+  text-align: center;
+  color: rgb(113 113 122);
+}
+
+.home-gallery__title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: rgb(24 24 27);
+}
+
+.home-gallery__count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Arrows sit in the gutters, clear of the painting. */
+.home-gallery__arrow {
+  position: absolute;
+  top: calc(50vh - 1.75rem);
+  top: calc(50svh - 1.75rem);
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: rgb(63 63 70);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 150ms, opacity 150ms;
+}
+
+.home-gallery__arrow--prev {
+  left: calc((var(--gallery-gutter) - 3.5rem) / 2);
+}
+
+.home-gallery__arrow--next {
+  right: calc((var(--gallery-gutter) - 3.5rem) / 2);
+}
+
+.home-gallery__arrow:hover {
+  color: rgb(0 0 0);
+}
+
+.home-gallery__arrow[aria-disabled="true"] {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.home-gallery__arrow svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.home-gallery__bar {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100vh - var(--gallery-bar));
+  top: calc(100svh - var(--gallery-bar));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--gallery-bar);
+  pointer-events: none;
+}
+
+.home-gallery__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  color: rgb(82 82 91);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.home-gallery__back:hover {
+  color: rgb(24 24 27);
+}
+
+.home-gallery__back svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Keyboard and screen-reader shortcut; visible only on keyboard focus. */
+.home-gallery__skip {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  z-index: 50;
+  padding: 0.625rem 1rem;
+  border-radius: 9999px;
+  background: #faf9f7;
+  font-size: 0.875rem;
+  color: rgb(24 24 27);
+  transform: translateX(-50%);
+}
+
+.home-gallery__skip:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Phones: use the full width for the painting and put the arrows beside Desktop. */
+@media (max-width: 640px) {
+  .home-gallery {
+    --gallery-gutter: 1.25rem;
+  }
+
+  .home-gallery__arrow {
+    top: calc(100vh - var(--gallery-bar) / 2 - 1.5rem);
+    top: calc(100svh - var(--gallery-bar) / 2 - 1.5rem);
+    z-index: 1;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .home-gallery__arrow--prev {
+    left: 0.75rem;
+  }
+
+  .home-gallery__arrow--next {
+    right: 0.75rem;
+  }
+}
+
+/* Short, wide screens such as phones held sideways: caption on one tight line. */
+@media (max-height: 480px) {
+  .home-gallery {
+    --gallery-bar: 2.75rem;
+  }
+
+  .home-gallery__figure {
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+  }
+}
