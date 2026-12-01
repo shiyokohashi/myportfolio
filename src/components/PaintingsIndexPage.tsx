@@ -3,10 +3,11 @@ import Link from "next/link";
 
 import { PAGE_GUTTER } from "@/lib/layout";
 import {
+  GAP_IN,
+  WALL_IN,
   buildPaintingRows,
   getPaintingDimensions,
-  paintingFlexWeight,
-  soloPaintingWidth,
+  paintingWidths,
 } from "@/lib/paintingDimensions";
 import { cn } from "@/lib/utils";
 import type { PortfolioWork } from "@/types/portfolio";
@@ -31,27 +32,21 @@ function groupItems(items: PortfolioWork[]) {
   }));
 }
 
-function PaintingTile({
-  work,
-  basePath,
-  solo = false,
-}: {
-  work: PortfolioWork;
-  basePath: string;
-  solo?: boolean;
-}) {
+function PaintingTile({ work, basePath }: { work: PortfolioWork; basePath: string }) {
   const imageCount = work.images?.length ?? 1;
   const isRemote = work.thumbnail?.startsWith("http");
   const dims = getPaintingDimensions(work);
-  const flexWeight = paintingFlexWeight(work);
+  const widths = paintingWidths(work);
 
   return (
     <article
-      className={cn("min-w-0", solo && "mx-auto w-full")}
+      // Width is the canvas's real size on one shared scale, so pieces compare true to life.
+      className="min-w-0 shrink-0 w-[var(--paint-w-mobile)] sm:w-[var(--paint-w-desktop)]"
       style={
-        solo
-          ? { maxWidth: soloPaintingWidth(work) }
-          : { flex: `${flexWeight} 1 0%` }
+        {
+          "--paint-w-mobile": widths.mobile,
+          "--paint-w-desktop": widths.desktop,
+        } as React.CSSProperties
       }
     >
       <div className="mb-3 flex items-baseline justify-between gap-4 text-sm text-zinc-900">
@@ -74,11 +69,7 @@ function PaintingTile({
             width={Math.round(dims.widthIn * 80)}
             height={Math.round(dims.heightIn * 80)}
             className="h-auto w-full transition-opacity duration-300 group-hover:opacity-90"
-            sizes={
-              solo
-                ? `(max-width: 640px) 100vw, ${soloPaintingWidth(work)}`
-                : `(max-width: 640px) 100vw, ${Math.round((flexWeight / 40) * 100)}vw`
-            }
+            sizes={`(max-width: 640px) ${widths.mobile.replace("%", "vw")}, ${widths.desktop.replace("%", "vw")}`}
             unoptimized={isRemote}
           />
         ) : (
@@ -133,20 +124,14 @@ export function PaintingsIndexPage({
 
                 <div className="flex flex-col gap-14 sm:gap-16 lg:gap-20">
                   {buildPaintingRows(sectionItems).map((row, rowIndex) => (
+                    // Hung along a shared centre line, spaced like canvases on a wall.
                     <div
                       key={`${label ?? "all"}-${rowIndex}`}
-                      className={cn(
-                        "flex flex-col gap-14 sm:items-start sm:gap-8 lg:gap-12",
-                        row.length > 1 && "sm:flex-row",
-                      )}
+                      className="flex flex-col items-center gap-14 sm:flex-row sm:justify-center sm:gap-x-[var(--paint-gap)]"
+                      style={{ "--paint-gap": `${(GAP_IN / WALL_IN) * 100}%` } as React.CSSProperties}
                     >
                       {row.map((work) => (
-                        <PaintingTile
-                          key={work.slug}
-                          work={work}
-                          basePath={basePath}
-                          solo={row.length === 1}
-                        />
+                        <PaintingTile key={work.slug} work={work} basePath={basePath} />
                       ))}
                     </div>
                   ))}

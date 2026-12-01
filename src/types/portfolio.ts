@@ -128,6 +128,8 @@ export type PortfolioWork = {
   role?: string;
   /** Paintings, journalism, graphic design */
   medium?: string;
+  /** Paintings: physical canvas as hung, in inches — drives true-to-scale sizing. */
+  canvasIn?: { width: number; height: number };
   thumbnail?: string;
   /** How the thumbnail fills its frame — use contain when text must stay fully visible. */
   thumbnailFit?: "cover" | "contain";

@@ -7,15 +7,17 @@ import type { PortfolioWork } from "@/types/portfolio";
 export const PAINTINGS: PortfolioWork[] = [
   {
     slug: "tiger-daughter-2026",
+    canvasIn: { width: 24, height: 18 },
     title: "Tiger Daughter",
-    summary: "2026 · Oil on canvas",
+    summary: "2026 · 18×24 · Oil on canvas",
     group: "Paintings",
-    description: ["2026 · Oil on canvas"],
+    description: ["2026 · 18×24 · Oil on canvas"],
     thumbnail: "/images/paintings/tiger-daughter-2026.png",
     images: ["/images/paintings/tiger-daughter-2026.png"],
   },
   {
     slug: "untitled-2025",
+    canvasIn: { width: 40, height: 30 },
     title: "Untitled",
     summary: "2025 · 30×40 · Oil and acrylic on canvas",
     group: "Paintings",
@@ -25,6 +27,7 @@ export const PAINTINGS: PortfolioWork[] = [
   },
   {
     slug: "wings",
+    canvasIn: { width: 36, height: 12 },
     title: "Leaving the Nest",
     summary: "2026 · 12×36 · Oil on canvas",
     group: "Paintings",
@@ -34,6 +37,7 @@ export const PAINTINGS: PortfolioWork[] = [
   },
   {
     slug: "horse-faces",
+    canvasIn: { width: 22, height: 28 },
     title: "Ride or Die",
     summary: "2025 · 22×28 · Oil on canvas",
     group: "Paintings",
@@ -43,6 +47,7 @@ export const PAINTINGS: PortfolioWork[] = [
   },
   {
     slug: "group-portraits",
+    canvasIn: { width: 22, height: 28 },
     title: "Portrait Mode",
     summary: "2025 · 22×28 · Oil on canvas",
     group: "Paintings",
@@ -52,6 +57,7 @@ export const PAINTINGS: PortfolioWork[] = [
   },
   {
     slug: "portrait-mode",
+    canvasIn: { width: 22, height: 28 },
     title: "Diptych: Momdonna",
     summary: "2023 · 22×28 · Oil on canvas",
     group: "Paintings",
@@ -61,6 +67,7 @@ export const PAINTINGS: PortfolioWork[] = [
   },
   {
     slug: "girl-dinner-2023",
+    canvasIn: { width: 22, height: 28 },
     title: "Diptych: And Child",
     summary: "2023 · 22×28 · Oil on canvas",
     group: "Paintings",
@@ -70,6 +77,7 @@ export const PAINTINGS: PortfolioWork[] = [
   },
   {
     slug: "teething-2024",
+    canvasIn: { width: 36, height: 24 },
     title: "Teething",
     summary: "2024 · 24×36 · Oil on canvas",
     group: "Paintings",
@@ -79,6 +87,7 @@ export const PAINTINGS: PortfolioWork[] = [
   },
   {
     slug: "getting-ready-2023",
+    canvasIn: { width: 40, height: 30 },
     title: "Girl Dinner",
     summary: "2023 · 30×40 · Oil on canvas",
     group: "Paintings",
