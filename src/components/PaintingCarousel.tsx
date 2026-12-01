@@ -1,0 +1,208 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+
+import { PAINTING_ALT } from "@/data/painting-alt";
+import { scrollBehavior } from "@/lib/homeScroll";
+import type { PortfolioWork } from "@/types/portfolio";
+
+/** How many paintings past the one in view to have ready. */
+export const PRELOAD_AHEAD = 2;
+
+/** Sideways wheel travel that counts as meaning to move. */
+const MIN_SWIPE_PX = 30;
+
+type PaintingCarouselProps = {
+  paintings: PortfolioWork[];
+  /** How many images to load before the visitor moves along. */
+  initialLoad: number;
+};
+
+/**
+ * Paintings in a sideways row, one per screen. The arrow buttons, the left and
+ * right keys, swiping and sideways trackpad scrolling all move along it.
+ */
+export function PaintingCarousel({ paintings, initialLoad }: PaintingCarouselProps) {
+  const listRef = useRef<HTMLOListElement>(null);
+  // Where the row is heading, so quick clicks add up while it's still moving.
+  const targetRef = useRef(0);
+  const [current, setCurrent] = useState(0);
+  const [furthest, setFurthest] = useState(0);
+
+  const last = paintings.length - 1;
+  const loaded = Math.max(initialLoad, furthest > 0 ? furthest + 1 + PRELOAD_AHEAD : 0);
+
+  const show = (index: number) => {
+    targetRef.current = index;
+    setCurrent(index);
+    setFurthest((value) => Math.max(value, index));
+  };
+
+  const move = (step: number) => {
+    const list = listRef.current;
+    const next = Math.min(last, Math.max(0, targetRef.current + step));
+    if (!list || next === targetRef.current) return;
+    show(next);
+    list.scrollTo({ left: next * list.clientWidth, behavior: scrollBehavior() });
+  };
+
+  // Follow swipes and trackpad scrolling, and keep the painting when resized.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    let restTimer = 0;
+    let wheelTimer = 0;
+    let width = list.clientWidth;
+    let swipe: { from: number; travel: number } | null = null;
+    let stepped = false;
+
+    const onScroll = () => {
+      window.clearTimeout(restTimer);
+      restTimer = window.setTimeout(() => {
+        if (!list.clientWidth || list.clientWidth !== width) return;
+        const index = Math.round(list.scrollLeft / width);
+        const left = index * width;
+        // A snap-back still finishing in the browser can leave our step short.
+        if (stepped && Math.abs(list.scrollLeft - left) > 0.5) {
+          list.scrollTo({ left, behavior: "instant" });
+        }
+        stepped = false;
+        if (!swipe) show(index);
+      }, 100);
+    };
+
+    // Scroll snapping undoes a sideways scroll shorter than half a screen, so
+    // finish the move to the next painting instead.
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      stepped = false;
+      swipe ??= { from: targetRef.current, travel: 0 };
+      swipe.travel += event.deltaX;
+      window.clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(() => {
+        const ended = swipe;
+        swipe = null;
+        if (!ended || !width) return;
+        const index = Math.round(list.scrollLeft / width);
+        const next = ended.from + Math.sign(ended.travel);
+        const step =
+          index === ended.from &&
+          Math.abs(ended.travel) >= MIN_SWIPE_PX &&
+          next >= 0 &&
+          next < list.children.length;
+        show(step ? next : index);
+        if (step) {
+          stepped = true;
+          list.scrollTo({ left: next * width, behavior: scrollBehavior() });
+        }
+      }, 120);
+    };
+
+    const observer = new ResizeObserver(() => {
+      if (!list.clientWidth || list.clientWidth === width) return;
+      width = list.clientWidth;
+      list.scrollTo({ left: targetRef.current * width, behavior: "instant" });
+    });
+
+    observer.observe(list);
+    list.addEventListener("scroll", onScroll, { passive: true });
+    list.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      window.clearTimeout(restTimer);
+      window.clearTimeout(wheelTimer);
+      observer.disconnect();
+      list.removeEventListener("scroll", onScroll);
+      list.removeEventListener("wheel", onWheel);
+    };
+  }, []);
+
+  // Left and right keys work whenever the gallery fills most of the screen.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+        return;
+      const rect = listRef.current?.getBoundingClientRect();
+      if (!rect?.height || rect.bottom < window.innerHeight / 2) return;
+      event.preventDefault();
+      move(event.key === "ArrowRight" ? 1 : -1);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  return (
+    <>
+      <ol ref={listRef} className="home-gallery__list">
+        {paintings.map((work, index) => (
+          <li key={work.slug} className="home-gallery__panel">
+            <figure className="home-gallery__figure">
+              <div className="home-gallery__stage">
+                <Link
+                  href={`/paintings/${work.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  prefetch={false}
+                  className="home-gallery__link"
+                >
+                  {work.thumbnail && index < loaded ? (
+                    // Width and height only reserve space. CSS uses the file's own
+                    // proportions, so the whole painting shows. `loaded` decides when
+                    // to fetch; lazy loading would wait until the painting slid in.
+                    <Image
+                      src={work.thumbnail}
+                      alt={PAINTING_ALT[work.slug] ?? `${work.title}, painting`}
+                      width={1200}
+                      height={900}
+                      sizes="(max-width: 1200px) 100vw, 1200px"
+                      loading="eager"
+                      draggable={false}
+                      className="home-gallery__image"
+                    />
+                  ) : null}
+                  <span className="sr-only">{work.title} (opens in a new tab)</span>
+                </Link>
+              </div>
+              <figcaption className="home-gallery__caption">
+                <span className="home-gallery__title">{work.title}</span>
+                <span>{work.summary}</span>
+                <span className="home-gallery__count">
+                  {index + 1} / {paintings.length}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+
+      {/* aria-disabled, not disabled, so keyboard focus stays put at either end. */}
+      <button
+        type="button"
+        className="home-gallery__arrow home-gallery__arrow--prev"
+        aria-label="Previous painting"
+        aria-disabled={current === 0}
+        onClick={() => move(-1)}
+      >
+        <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <path d="M10 3 5 8 10 13" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        className="home-gallery__arrow home-gallery__arrow--next"
+        aria-label="Next painting"
+        aria-disabled={current === last}
+        onClick={() => move(1)}
+      >
+        <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <path d="M6 3 11 8 6 13" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <p className="sr-only" aria-live="polite">
+        {paintings[current]?.title}, {current + 1} of {paintings.length}
+      </p>
+    </>
+  );
+}
