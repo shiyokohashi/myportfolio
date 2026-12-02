@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
 import { EditorialHero } from "@/components/EditorialHero";
 import { MediaCover } from "@/components/MediaCover";
@@ -718,6 +719,48 @@ function StandardSection({
   );
 }
 
+function LiveDemoSection({ demo }: { demo: NonNullable<PortfolioWork["liveDemo"]> }) {
+  return (
+    <section className="mt-16 md:mt-24">
+      <div className={cn("mx-auto", PAGE_GUTTER, SECTION_WIDTH.wide)}>
+        <h2 className="text-2xl tracking-tight text-zinc-900 md:text-3xl">Try it</h2>
+        {demo.description && (
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 md:text-lg">
+            {demo.description}
+          </p>
+        )}
+        <div
+          // Phones get a taller frame so the app has room to lay itself out.
+          className="mx-auto mt-8 aspect-(--demo-ratio) w-full overflow-hidden rounded-xl bg-zinc-100 shadow-[0_24px_60px_-28px_rgba(24,24,27,0.45)] max-sm:aspect-[3/4] md:mt-10"
+          style={
+            {
+              maxWidth: demo.width,
+              "--demo-ratio": `${demo.width} / ${demo.height}`,
+            } as CSSProperties
+          }
+        >
+          <iframe
+            src={demo.src}
+            title={`${demo.title}, live demo`}
+            loading="lazy"
+            className="block h-full w-full border-0"
+          />
+        </div>
+        <p className="mx-auto mt-3 text-sm text-zinc-500" style={{ maxWidth: demo.width }}>
+          <a
+            href={demo.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 transition-opacity hover:opacity-70"
+          >
+            Open in a new tab ↗
+          </a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /** Detail page layout for a single portfolio entry. */
 export function WorkDetail({
   work,
@@ -874,6 +917,8 @@ export function WorkDetail({
           </a>
         </p>
       )}
+
+      {work.liveDemo && <LiveDemoSection demo={work.liveDemo} />}
 
       {isEditorial &&
         hasSections &&

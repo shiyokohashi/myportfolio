@@ -38,6 +38,14 @@ export const PROJECTS: PortfolioWork[] = [
     videoCropScale: 1.03,
     mediaAspect: { width: 1280, height: 884 },
     detailLayout: "editorial",
+    liveDemo: {
+      src: "/apps/secretaryat/index.html?demo=1&page=1",
+      title: "Secretaryat",
+      description:
+        "Add a task and a horse wanders into the field. Check it off and it runs away. Your tasks stay in this browser.",
+      width: 880,
+      height: 648,
+    },
     sections: [
       {
         title: "Product demo",
