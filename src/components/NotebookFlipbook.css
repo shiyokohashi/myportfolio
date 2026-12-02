@@ -121,6 +121,58 @@
   mix-blend-mode: multiply;
 }
 
+/* Several prints side by side under the sketch; an ink mark stays small. */
+.nb-print-row {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+  width: 100%;
+}
+
+.nb-print-row > .nb-print,
+.nb-print-row > .nb-print-link {
+  flex: 0 1 58%;
+  min-width: 0;
+}
+
+.nb-print-row > .nb-print-ink,
+.nb-print-row > .nb-print-link--ink {
+  flex: 0 1 30%;
+  min-width: 0;
+}
+
+.nb-print-row .nb-print-ink {
+  width: 100%;
+}
+
+/* A print that opens a site; the stack ignores clicks, so turn them back on. */
+.nb-print-link {
+  display: block;
+  pointer-events: auto;
+  transition: opacity 150ms;
+}
+
+.nb-print-link > .nb-print,
+.nb-print-link > .nb-print-ink {
+  display: block;
+  width: 100%;
+}
+
+.nb-print-link:hover {
+  opacity: 0.8;
+}
+
+/*
+ * page-flip only treats a click as a link click when it lands on the <a>
+ * itself; a click on an image inside would also turn the page.
+ */
+.nb-print-link > *,
+.nb-writing-link img {
+  pointer-events: none;
+}
+
 .nb-image--top {
   object-position: center top;
 }
