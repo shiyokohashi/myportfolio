@@ -37,15 +37,20 @@ export type NotebookPage = {
     /** Muted, looping clip glued in like a print. */
     video?: string;
   }[][];
-  /** A finished piece pasted in below the sketch, like a printed photo. */
-  print?: {
-    image: string;
-    alt: string;
-    /** "photo" is glued in with a tilt and shadow; "ink" sits on the paper like the sketch. */
-    style?: "photo" | "ink";
-    /** Muted, looping clip; `image` becomes its poster frame. */
-    video?: string;
-  };
+  /** Finished pieces pasted in below the sketch; several sit side by side. */
+  print?: NotebookPrint | NotebookPrint[];
+};
+
+/** A finished piece pasted in below a sketch, like a printed photo. */
+export type NotebookPrint = {
+  image: string;
+  alt: string;
+  /** "photo" is glued in with a tilt and shadow; "ink" sits on the paper like the sketch. */
+  style?: "photo" | "ink";
+  /** Muted, looping clip; `image` becomes its poster frame. */
+  video?: string;
+  /** Makes the print a link, opened in a new tab. */
+  href?: string;
 };
 
 export type NotebookProject = {
@@ -143,6 +148,28 @@ const PROJECTS: NotebookProject[] = [
             ratio: 0.623,
           },
         ],
+      ],
+    },
+  },
+  {
+    name: "scral",
+    href: "/projects/scral",
+    sketch: {
+      image: "/images/notebook/scral.webp",
+      alt: "scral notes and sketches: an archive of creative decisions — annotations, notes and why, no AI, human. What does it mean to be human? To scrap, to save, to scrawl, to leave a mark and be known, to feel. Lists of feelings, and S lettermark explorations: S, pen, writing, human",
+      align: "top",
+      // The finished mark beside the live site's intro page, which links to scral.app.
+      print: [
+        {
+          image: "/images/notebook/scral-mark-final.png",
+          alt: "Final scral mark: a single sweeping S, like a pen stroke",
+          style: "ink",
+        },
+        {
+          image: "/images/notebook/scral-intro.webp",
+          alt: "scral.app intro page: a Lascaux cave-painting horse over “what does it mean to be human?” and a link to start scraling",
+          href: "https://scral.app",
+        },
       ],
     },
   },

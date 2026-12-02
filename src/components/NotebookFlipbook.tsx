@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 
 import type { PageFlip } from "page-flip";
 
-import { NOTEBOOK, type NotebookPage } from "@/data/notebook";
+import { NOTEBOOK, type NotebookPage, type NotebookPrint } from "@/data/notebook";
 import { cn } from "@/lib/utils";
 
 import "./NotebookFlipbook.css";
@@ -17,6 +17,40 @@ const MIN_PAGE_W = 210;
 const MAX_PAGE_W = 1400;
 /** Small, uneven tilts so glued-in prints don't look machine-placed. */
 const TILTS = [-1.2, 0.9, -0.6, 1.1, -0.8];
+
+function Print({ print }: { print: NotebookPrint }) {
+  const piece = print.video ? (
+    // Started by the flipbook once cloned; see startLoops().
+    <video
+      src={print.video}
+      poster={print.image}
+      aria-label={print.alt}
+      preload="none"
+      data-loop
+      className="nb-print"
+    />
+  ) : (
+    // eslint-disable-next-line @next/next/no-img-element -- cloned into the flipbook DOM
+    <img
+      src={print.image}
+      alt={print.alt}
+      draggable={false}
+      className={print.style === "ink" ? "nb-print-ink" : "nb-print"}
+    />
+  );
+  if (!print.href) return piece;
+  return (
+    // Plain <a>: page-flip forwards clicks on links instead of turning the page.
+    <a
+      href={print.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn("nb-print-link", print.style === "ink" && "nb-print-link--ink")}
+    >
+      {piece}
+    </a>
+  );
+}
 
 function PageFace({ page, index }: { page: NotebookPage; index: number }) {
   // No cover, so even indices sit on the left of a spread, odd on the right.
@@ -123,24 +157,14 @@ function PageFace({ page, index }: { page: NotebookPage; index: number }) {
             // eslint-disable-next-line @next/next/no-img-element -- cloned into the flipbook DOM
             <img src={page.image} alt={page.alt ?? ""} draggable={false} className="nb-stack-sketch" />
           ) : null}
-          {page.print.video ? (
-            // Started by the flipbook once cloned; see startLoops().
-            <video
-              src={page.print.video}
-              poster={page.print.image}
-              aria-label={page.print.alt}
-              preload="none"
-              data-loop
-              className="nb-print"
-            />
+          {Array.isArray(page.print) ? (
+            <div className="nb-print-row">
+              {page.print.map((print) => (
+                <Print key={print.image} print={print} />
+              ))}
+            </div>
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element -- cloned into the flipbook DOM
-            <img
-              src={page.print.image}
-              alt={page.print.alt}
-              draggable={false}
-              className={page.print.style === "ink" ? "nb-print-ink" : "nb-print"}
-            />
+            <Print print={page.print} />
           )}
         </div>
         {link}
