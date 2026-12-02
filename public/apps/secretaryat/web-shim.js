@@ -38,6 +38,10 @@
   if (isEmbedded) {
     document.documentElement.classList.add("is-embedded");
   }
+  // On a project page there's no window to minimize or close.
+  if (params.get("page") === "1") {
+    document.documentElement.classList.add("is-page");
+  }
 
   window.addEventListener("storage", (event) => {
     if (event.key === STABLE_KEY || event.key === TASKS_KEY) {
