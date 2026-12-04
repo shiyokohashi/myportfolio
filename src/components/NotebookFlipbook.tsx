@@ -79,7 +79,9 @@ function PageFace({ page, index }: { page: NotebookPage; index: number }) {
                     href={line.href}
                     className="nb-writing-line nb-writing-link"
                     style={style}
-                    {...(line.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    // Index and contact lines open in a new tab so the notebook stays put.
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     {img}
                   </a>
