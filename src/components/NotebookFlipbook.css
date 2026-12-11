@@ -40,6 +40,13 @@
   -webkit-user-select: none;
 }
 
+/* page-flip shades the curl with dark–light–dark bands, which read as a glossy
+   glint. Mute them so the turning page looks like matte notebook paper. */
+.nb-book .stf__innerShadow,
+.nb-book .stf__hardInnerShadow {
+  opacity: 0.45;
+}
+
 /* ---- Paper ----------------------------------------------------------- */
 
 .nb-paper {

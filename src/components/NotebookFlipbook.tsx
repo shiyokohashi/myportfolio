@@ -242,7 +242,8 @@ export function NotebookFlipbook({ className }: { className?: string }) {
         maxHeight: Math.round((MAX_PAGE_W * PAGE_H) / PAGE_W),
         showCover: false,
         drawShadow: true,
-        maxShadowOpacity: 0.55,
+        // Low, so the curling page reads as matte paper rather than glossy.
+        maxShadowOpacity: 0.3,
         flippingTime: reduceMotion ? 300 : 700,
         usePortrait: true,
         mobileScrollSupport: true,
