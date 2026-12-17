@@ -17,11 +17,10 @@ export function HomeColophon() {
         </a>
         .
         <span className="block text-balance">
-          It&rsquo;s a blend of two open-source typefaces, Crimson Text and Tinos.
+          It&rsquo;s a mutt of two open-source typefaces, Crimson Text and Tinos.
         </span>
         <span className="block text-balance">
-          I am an avid reader, and it was inspired by the default text in PDFs you download online — a mutt of
-          Times New Roman, Palatino Linotype, and Bookman Old Style.
+          I am an avid reader, and it was inspired by the default text in PDFs you download online.
         </span>
       </p>
     </footer>

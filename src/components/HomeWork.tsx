@@ -18,6 +18,20 @@ type HomeProject = {
 /** Product case studies, strongest first: the first row sits right under the intro. */
 const PRODUCT: HomeProject[] = [
   {
+    title: "scral",
+    summary: "A public archive of writing, prompted by hand-curated pictures.",
+    meta: "2026 · Design & development",
+    image: "/images/home-selected/scral.webp",
+    href: workHref("scral"),
+  },
+  {
+    title: "Chirpet",
+    summary: "A sky of paper birds that hear the room: talk or play music, and the flock answers.",
+    meta: "2026 · Design & development",
+    image: "/images/projects/chirpet/listening-poster.webp",
+    href: workHref("chirpet"),
+  },
+  {
     title: "plore",
     summary: "A weekly bucket list of real-world challenges for your friend group.",
     meta: "Team project · COGS 123",
@@ -32,25 +46,11 @@ const PRODUCT: HomeProject[] = [
     href: workHref("graduaid"),
   },
   {
-    title: "scral",
-    summary: "A public archive of writing, prompted by hand-curated pictures.",
-    meta: "2026 · Design & development",
-    image: "/images/home-selected/scral.webp",
-    href: workHref("scral"),
-  },
-  {
     title: "Cursor Pet",
     summary: "A pixel-art desktop pet that walks, flies and celebrates as your Cursor and Claude Code agents work.",
     meta: "2026 · Design & development",
     image: "/images/projects/cursor-pet/both-cats-cloud.png",
     href: workHref("cursor-pet"),
-  },
-  {
-    title: "Chirpet",
-    summary: "A sky of paper birds that hear the room: talk or play music, and the flock answers.",
-    meta: "2026 · Design & development",
-    image: "/images/projects/chirpet/listening-poster.webp",
-    href: workHref("chirpet"),
   },
   {
     title: "Secretaryat",
