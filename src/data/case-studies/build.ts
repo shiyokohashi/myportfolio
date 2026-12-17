@@ -129,27 +129,6 @@ export const BUILD_CHAPTERS: Record<string, CaseStudyChapter[]> = {
         },
       ],
     },
-    {
-      label: "From the notebook",
-      headline: "Where it started",
-      takeaway:
-        "Notes on what it means to be human, lists of feelings, and the first S marks, before the final one.",
-      columns: 3,
-      media: [
-        {
-          src: "/images/notebook/scral.webp",
-          alt: "scral notes and sketches: lists of feelings, notes on what it means to be human, and S lettermark explorations",
-          width: 1383,
-          height: 1182,
-        },
-        {
-          src: "/images/notebook/scral-mark-final.png",
-          alt: "Final scral mark: a single sweeping S, like a pen stroke",
-          width: 982,
-          height: 662,
-        },
-      ],
-    },
   ],
 
   "cursor-pet": [
