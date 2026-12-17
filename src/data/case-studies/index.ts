@@ -22,10 +22,16 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
   "brisbane-2032": BRISBANE_CASE_STUDY,
 };
 
+/** Only these have real results to show (playtests, numbers); the rest end at Design. */
+const WITH_IMPACT = new Set(["plore", "triton-trading-group"]);
+
 /**
  * Every project page is a case study (question, summary, Discovery, Design,
- * Impact). Ones not written out by hand are laid out from their existing page.
+ * and Impact where there are results). Ones not written out by hand are laid
+ * out from their existing page.
  */
 export function getCaseStudy(work: PortfolioWork): CaseStudy {
-  return CASE_STUDIES[work.slug] ?? caseStudyFromWork(work, WORK_COPY[work.slug]);
+  const study = CASE_STUDIES[work.slug] ?? caseStudyFromWork(work, WORK_COPY[work.slug]);
+  if (WITH_IMPACT.has(work.slug)) return study;
+  return { ...study, acts: study.acts.filter((act) => act.title !== "Impact") };
 }
