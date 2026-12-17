@@ -89,19 +89,8 @@ export function HomeGallery({ paintings, children }: HomeGalleryProps) {
     observer.observe(gallery);
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("pagehide", flush);
-    // Scrolling down from the desktop is free; one gesture up from the selected projects returns to it.
-    const removeWheelStep = addWheelStep(
-      () => gallery.offsetHeight,
-      () => {
-        const next = main.querySelector<HTMLElement>(".home-selected");
-        if (!next?.offsetHeight) return null;
-        const rect = next.getBoundingClientRect();
-        const top = window.scrollY + rect.top;
-        // Taller than the screen: start at its top instead.
-        if (rect.height >= window.innerHeight) return Math.round(top);
-        return Math.round(top + rect.height / 2 - window.innerHeight / 2);
-      },
-    );
+    // Below the desktop, scrolling is free: only the gallery and the desktop snap.
+    const removeWheelStep = addWheelStep(() => gallery.offsetHeight);
 
     return () => {
       stopRestore();

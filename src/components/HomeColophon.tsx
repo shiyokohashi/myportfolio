@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function HomeColophon() {
   return (
     <footer className={cn("relative z-40 pb-12 pt-4", SITE_SURFACE, PAGE_GUTTER)}>
-      <p className="mx-auto max-w-md text-balance text-center font-display text-base leading-relaxed text-zinc-600">
+      <p className="mx-auto max-w-lg text-balance text-center font-display text-base leading-relaxed text-zinc-600">
         The headings are set in Scral Serif, the typeface I made for{" "}
         <a
           href="https://scral.app"
@@ -15,7 +15,8 @@ export function HomeColophon() {
         >
           scral
         </a>
-        . It was inspired by the default text in PDFs you download online.
+        . I am an avid reader, and it was inspired by the default text in PDFs you download online — a mutt of
+        Times New Roman, Palatino Linotype, and Bookman Old Style.
       </p>
     </footer>
   );

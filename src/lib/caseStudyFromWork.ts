@@ -101,6 +101,8 @@ function coverOf(work: PortfolioWork): CaseStudyMedia {
 
 /** Copy written for a page laid out from its existing project page. */
 export type WorkCopy = {
+  /** A cover picture to use instead of the first picture in the sections. */
+  cover?: { src: string; width: number; height: number };
   question: string;
   origin?: string;
   problem?: string;
@@ -162,7 +164,9 @@ export function caseStudyFromWork(work: PortfolioWork, copy?: WorkCopy): CaseStu
   // The cover is the first picture of the work, shown whole, and isn't repeated
   // below. A video-only hero (aeon) or a thumbnail is the fallback.
   let cover = coverOf(work);
-  if (!work.editorialHero) {
+  if (copy?.cover) {
+    cover = { ...copy.cover, alt: plainTitle(work.title) };
+  } else if (!work.editorialHero) {
     const chapter = design.find((c) => c.media?.some((m) => m.width && m.height));
     const first = chapter?.media?.find((m) => m.width && m.height);
     if (chapter && first) {

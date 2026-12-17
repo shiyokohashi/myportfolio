@@ -7,6 +7,36 @@ import type { WorkCopy } from "@/lib/caseStudyFromWork";
  * results here that the old pages didn't already state.
  */
 export const WORK_COPY: Record<string, WorkCopy> = {
+  "cursor-pet": {
+    cover: { src: "/images/projects/cursor-pet/both-cats-cloud.png", width: 1022, height: 606 },
+    question: "What if waiting on an AI agent felt like keeping a pet company?",
+    problem:
+      "Coding agents work in the background, and it's easy to miss the moment one finishes or stops to ask for approval. A status line in an editor is easy to ignore, and it's gone once the editor closes.",
+    howItWorks: ["An agent starts working, and she walks", "It needs you, and she flies up", "It finishes, and she celebrates"],
+    outcome: "Two pets running as their own Mac apps",
+    research: {
+      headline: "Agent status, as a feeling",
+      takeaway: "Cursor and Claude Code already report when an agent starts, needs you and finishes. Cursor Pet turns those hooks into something you notice without reading.",
+    },
+    approach: "A pet with a job",
+    headlines: {
+      "Two cats": "Two cats, one status",
+      "The cloud": "A home to park on",
+      "How she reacts": "Every event has a move",
+      "Pixel sheets": "Frame by frame",
+    },
+    takeaways: {
+      "How she reacts": "Each agent event maps to one move, so you can read her from across the screen.",
+    },
+    results: {
+      headline: "A companion that stays on screen",
+      takeaway: "She runs as her own Mac app, so she keeps you posted after Cursor closes, across several sessions at once.",
+    },
+    next: {
+      headline: "More moves",
+      takeaway: "Next I'd give the pets more reactions, and see which ones people actually notice while they work.",
+    },
+  },
   tabl: {
     question: "What if your creative work lived on a desk you could see, instead of in folders you forget?",
     problem:

@@ -148,6 +148,69 @@ export const PROJECTS: PortfolioWork[] = [
     ],
   },
   {
+    slug: "cursor-pet",
+    title: "Cursor Pet",
+    summary: "A pixel-art desktop pet that reacts when Cursor and Claude Code agents start and finish.",
+    description: [
+      "Cursor Pet is a floating desktop companion: an angel-winged tabby who walks while an agent is working, flies up when it needs you, and celebrates when it's done. She runs as her own Mac app, so she stays on screen after Cursor closes.",
+      "She listens to Cursor and Claude Code hooks. With several sessions at once she flies if any of them needs you, walks if any is working, and celebrates when the last one finishes. Between jobs she idles, then curls up to sleep.",
+      "A second pet, Bat Pet, is a black-and-white bat-winged cat who reads the same status and reacts alongside her. Both have a cloud home to park on.",
+    ],
+    year: "2026",
+    role: "Design & development",
+    tags: ["Desktop", "Pixel art", "Electron", "AI tools"],
+    color: "#c9b8a4",
+    thumbnail: "/images/projects/cursor-pet/both-cats-cloud.png",
+    thumbnailFit: "contain",
+    detailLayout: "editorial",
+    sections: [
+      {
+        title: "Two cats",
+        description: "The tabby with angel wings is the original; Bat Pet runs as her own app next to her.",
+        layout: "wide",
+        itemsLayout: "grid",
+        items: [
+          { title: "Cursor Pet — angel wings", image: "/images/projects/cursor-pet/cat-idle.png", width: 468, height: 388 },
+          { title: "Bat Pet — bat wings", image: "/images/projects/cursor-pet/bat-idle.png", width: 512, height: 376 },
+        ],
+      },
+      {
+        title: "The cloud",
+        description:
+          "Her home. Drop her on it and she parks there instead of roaming, and goes wherever the cloud goes. It's painted in code: five soft lobes lit from the upper left, with a flat underside.",
+        layout: "narrow",
+        items: [{ image: "/images/projects/cursor-pet/cloud.webp", width: 1048, height: 620 }],
+      },
+      {
+        title: "How she reacts",
+        layout: "contained",
+        descriptionGroups: [
+          {
+            heading: "Agent event → what she does",
+            entries: [
+              { title: "Prompt submitted, tool running", description: "Walks." },
+              { title: "Needs your approval", description: "Flies up — “run!”, with a count when several sessions are waiting." },
+              { title: "Finished", description: "Celebrates, then idles and falls asleep." },
+              { title: "Error", description: "Looks surprised, then idles." },
+            ],
+          },
+        ],
+        items: [],
+      },
+      {
+        title: "Pixel sheets",
+        description:
+          "Every animation is a strip of square frames: idle, walk, sleep, happy, surprised, prepare to jump, fly up and celebrate. Bat Pet's sprites were cut from her sheet and redrawn as 2×2-pixel art.",
+        layout: "wide",
+        itemsLayout: "grid",
+        items: [
+          { title: "Cursor Pet — sprite reference", image: "/images/projects/cursor-pet/sprite-reference.webp", width: 1600, height: 2041 },
+          { title: "Bat Pet — sheet", image: "/images/projects/cursor-pet/bat-sheet.webp", width: 1122, height: 1402 },
+        ],
+      },
+    ],
+  },
+  {
     slug: "tabl",
     title: "tabl",
     summary:
