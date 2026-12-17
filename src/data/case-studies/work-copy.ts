@@ -20,6 +20,7 @@ export const WORK_COPY: Record<string, WorkCopy> = {
     },
     approach: "Birds, not bars",
     headlines: {
+      Mood: "The sky follows the music",
       "Day and night": "Two skies",
       "The flock": "Seven birds, cut to fly",
       Plumage: "Feathers that catch the light",

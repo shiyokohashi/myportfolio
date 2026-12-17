@@ -192,6 +192,15 @@ export const PROJECTS: PortfolioWork[] = [
         ],
       },
       {
+        title: "Mood",
+        description:
+          "When it's quiet, the sky drifts through four blues. Music moves it along a real sunset, from blue through lavender and pink to orange; the livelier and more major the song, the further it goes. Dark, driving music in a minor key pulls it toward wine instead. Each change takes about ten seconds, and the birds take on more of the sky's color as it warms.",
+        layout: "wide",
+        items: [
+          { title: "Sky colors by mood, from Chirpet's own palette", image: "/images/projects/chirpet/mood-colors.webp", width: 1760, height: 330 },
+        ],
+      },
+      {
         title: "How it listens",
         layout: "contained",
         descriptionGroups: [
