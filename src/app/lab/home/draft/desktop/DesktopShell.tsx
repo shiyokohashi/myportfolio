@@ -157,7 +157,8 @@ function fitSecretaryatWindow(canvasWidth: number, canvasHeight: number) {
   };
 }
 
-const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ABOUT.connect.email)}`;
+/** A plain mailto, so it opens whatever mail app the visitor uses (not only Gmail). */
+const MAILTO_URL = `mailto:${ABOUT.connect.email}`;
 
 const INITIAL_APP_WINDOWS: Record<AppId, WindowState> = {
   secretaryat: { open: false, minimized: false, zIndex: 10 },
@@ -1007,7 +1008,7 @@ export function DesktopShell({
       return;
     }
     if (id === "gmail") {
-      window.open(GMAIL_COMPOSE_URL, "_blank", "noopener,noreferrer");
+      window.location.href = MAILTO_URL;
       return;
     }
     if (id === "resume") {
@@ -1302,8 +1303,7 @@ export function DesktopShell({
 
   const dockLinks: DockLink[] = useMemo(
     () => [
-      { id: "linkedin", label: "LinkedIn" },
-      { id: "gmail", label: "Gmail" },
+      // Contact (email, LinkedIn) lives in plain sight at the top of the page; the dock keeps to apps.
       {
         id: "resume",
         label: ABOUT.connect.resume.label,
