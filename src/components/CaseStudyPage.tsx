@@ -32,7 +32,22 @@ function Text({ copy, as: Tag = "p", className }: { copy?: Copy; as?: "p" | "h1"
       </Tag>
     );
   }
-  return <Tag className={className}>{copy}</Tag>;
+  return <Tag className={className}>{withLinks(copy)}</Tag>;
+}
+
+/** Turns `[words](https://…)` in copy into links that open in a new tab. */
+function withLinks(text: string): ReactNode {
+  const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+    if (!link) return part;
+    return (
+      <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:opacity-70">
+        {link[1]}
+      </a>
+    );
+  });
 }
 
 function Media({ item, priority }: { item: CaseStudyMedia; priority?: boolean }) {
