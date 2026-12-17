@@ -37,12 +37,12 @@ function Text({ copy, as: Tag = "p", className }: { copy?: Copy; as?: "p" | "h1"
 
 function Media({ item, priority }: { item: CaseStudyMedia; priority?: boolean }) {
   const remote = item.src.startsWith("http");
-  // A picture with its own size is shown whole, on a soft panel, at its own shape.
+  // A picture with its own size is shown whole, at its own shape.
   const whole = Boolean(item.width && item.height);
   if (whole && !item.video) {
     return (
       <figure className="min-w-0">
-        <div className="overflow-hidden rounded-xl bg-zinc-100/70 p-4 ring-1 ring-black/5">
+        <div>
           <Image
             src={item.src}
             alt={item.alt}
@@ -50,7 +50,7 @@ function Media({ item, priority }: { item: CaseStudyMedia; priority?: boolean })
             height={item.height}
             priority={priority}
             sizes="(max-width: 1024px) 100vw, 1100px"
-            className="mx-auto h-auto max-h-[640px] w-auto max-w-full"
+            className="mx-auto h-auto max-h-[640px] w-auto max-w-full rounded-lg"
             style={{ maxWidth: `min(100%, ${item.width}px)` }}
           />
         </div>
@@ -62,7 +62,7 @@ function Media({ item, priority }: { item: CaseStudyMedia; priority?: boolean })
     <figure className={cn("min-w-0", item.phone && "mx-auto w-full max-w-[220px]")}>
       <div
         className={cn(
-          "relative overflow-hidden bg-zinc-100 ring-1 ring-black/5",
+          "relative overflow-hidden bg-zinc-100",
           item.phone ? "aspect-[393/798] rounded-[28px]" : "aspect-[16/10] rounded-xl",
         )}
       >
