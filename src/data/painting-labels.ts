@@ -14,4 +14,12 @@ export const ROTATING_PAINTINGS = new Set([
  *
  *   "horse-faces": "What I was thinking about when I painted this.",
  */
-export const PAINTING_NOTES: Record<string, string> = {};
+export const PAINTING_NOTES: Record<string, string> = {
+  "horse-faces": "My mother and I: in all lives & this one too.",
+  "untitled-2025":
+    "You'll notice this is the only painting with green. It's because I never learned acrylics until much later, and I could never quite figure out how to mix green with oils.",
+  "getting-ready-2023": // Girl Dinner
+    "One of my very first paintings, taken of my friends on my 17th birthday. My senior thesis for AP Art was “What's in the Kitchen.” I still stand by the heart of the home being the kitchen.",
+  "portrait-mode": // Diptych: Momdonna
+    "If the kitchen is the heart of the home, then my mother is the equivalent for our family. (My art teacher wasn't too happy when I submitted this for my theme.)",
+};

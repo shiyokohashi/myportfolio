@@ -51,6 +51,15 @@ export const PAINTINGS: PortfolioWork[] = [
     images: ["/images/banner/portrait-mode.png"],
   },
   {
+    slug: "getting-ready-2023",
+    title: "Girl Dinner",
+    summary: "2023 · 30×40 · Oil on canvas",
+    group: "Paintings",
+    description: ["2023 · 30×40 · Oil on canvas"],
+    thumbnail: "/images/paintings/getting-ready.jpeg",
+    images: ["/images/paintings/getting-ready.jpeg"],
+  },
+  {
     slug: "portrait-mode",
     title: "Diptych: Momdonna",
     summary: "2023 · 22×28 · Oil on canvas",
@@ -76,14 +85,5 @@ export const PAINTINGS: PortfolioWork[] = [
     description: ["2024 · 24×36 · Oil on canvas"],
     thumbnail: "/images/paintings/teething.jpeg",
     images: ["/images/paintings/teething.jpeg"],
-  },
-  {
-    slug: "getting-ready-2023",
-    title: "Girl Dinner",
-    summary: "2023 · 30×40 · Oil on canvas",
-    group: "Paintings",
-    description: ["2023 · 30×40 · Oil on canvas"],
-    thumbnail: "/images/paintings/getting-ready.jpeg",
-    images: ["/images/paintings/getting-ready.jpeg"],
   },
 ];
