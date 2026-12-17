@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s · Shiyo Ohashi",
   },
   description:
-    "I build brands, visual identities, and digital experiences. Available for freelance & ongoing creative work.",
+    "Product designer who builds. I design and ship apps, tools and brands, from first sketch to working code.",
 };
 
 export default function RootLayout({

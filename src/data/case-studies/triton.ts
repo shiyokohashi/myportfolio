@@ -17,7 +17,7 @@ const poster = (path: string, alt: string, caption?: string, width = 819, height
  * template asks for that the old page didn't have.
  */
 export const TRITON_CASE_STUDY: CaseStudy = {
-  slug: "triton-trading-group",
+  slug: "triton-finance-group",
   hero: {
     eyebrow: "Triton Finance Group · Brand & marketing, 2025–26",
     question: "How do you make a student finance club the one everyone wants to apply to?",
@@ -47,7 +47,7 @@ export const TRITON_CASE_STUDY: CaseStudy = {
   },
   metrics: [
     { value: "1,600+", label: "Followers" },
-    { value: "200+", label: "Applications" },
+    { value: "300+", label: "Applications" },
     { value: "250K", label: "Monthly views", note: "A 3,400% lift in social reach." },
   ],
   acts: [
@@ -183,10 +183,10 @@ export const TRITON_CASE_STUDY: CaseStudy = {
           label: "Results",
           headline: "1,600+ followers, 250K views a month",
           takeaway:
-            "The system grew the org to 1,600+ followers and generated 200+ applications, while increasing social reach by 3,400% to 250K monthly views — built with a 20-person cross-functional team across marketing, design, and operations.",
+            "The system grew the org to 1,600+ followers and generated 300+ applications, while increasing social reach by 3,400% to 250K monthly views — built with a 20-person cross-functional team across marketing, design, and operations.",
           stats: [
             { value: "1,600+", label: "Followers" },
-            { value: "200+", label: "Applications" },
+            { value: "300+", label: "Applications" },
             { value: "3,400%", label: "Lift in social reach" },
           ],
         },

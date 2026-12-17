@@ -18,12 +18,12 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
   scral: SCRAL_CASE_STUDY,
   secretaryat: SECRETARYAT_CASE_STUDY,
   deskkeeper: DESKKEEPER_CASE_STUDY,
-  "triton-trading-group": TRITON_CASE_STUDY,
+  "triton-finance-group": TRITON_CASE_STUDY,
   "brisbane-2032": BRISBANE_CASE_STUDY,
 };
 
 /** Only these have real results to show (playtests, numbers); the rest end at Design. */
-const WITH_IMPACT = new Set(["plore", "triton-trading-group"]);
+const WITH_IMPACT = new Set(["plore", "triton-finance-group"]);
 
 /**
  * Every project page is a case study (question, summary, Discovery, Design,

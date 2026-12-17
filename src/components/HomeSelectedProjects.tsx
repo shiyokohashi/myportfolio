@@ -53,10 +53,10 @@ const SELECTED: SelectedProject[] = [
   },
   {
     title: "Triton Finance Group",
-    summary: "Grew the club to 1,600+ followers and 200+ applications, with 250K monthly views and a 3,400% lift in social reach.",
+    summary: "Grew the club to 1,600+ followers and 300+ applications, with 250K monthly views and a 3,400% lift in social reach.",
     meta: "2025–26 · Chief Marketing Officer",
     image: "/images/home-selected/triton.webp",
-    href: workHref("triton-trading-group"),
+    href: workHref("triton-finance-group"),
   },
 ];
 
