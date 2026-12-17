@@ -566,6 +566,13 @@
   color: rgba(29, 29, 31, 0.68);
 }
 
+.welcome-window__list {
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  list-style: none;
+}
+
 .desktop-folder-icon {
   position: absolute;
   display: flex;

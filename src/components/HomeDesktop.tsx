@@ -14,8 +14,12 @@ export function HomeDesktop() {
           wallpaper="chirpet"
           location="San Francisco – San Diego"
           welcome={{
-            title: "Welcome!",
-            body: "Scroll to see selected works, or play around on this page.",
+            title: "I bring whimsy to tech.",
+            body: [
+              "↓ Scroll down for featured work",
+              "↑ Scroll up for paintings",
+              "Or just play around on this page",
+            ],
             reopenLabel: "Welcome",
           }}
         />
