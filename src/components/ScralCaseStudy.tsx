@@ -1,20 +1,10 @@
 import Image from "next/image";
-import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
 import { ProjectNavigation } from "@/components/ProjectNavigation";
 import { PAGE_GUTTER } from "@/lib/layout";
 import { cn } from "@/lib/utils";
 import type { PortfolioWork } from "@/types/portfolio";
-
-/** scral's own typeface (OFL, see src/fonts/OFL-ScralSerif.txt). */
-const scralSerif = localFont({
-  src: "../fonts/ScralSerif-Regular.woff2",
-  weight: "400",
-  display: "swap",
-  // Only this page uses it, so don't preload it on the other project pages.
-  preload: false,
-});
 
 const IMG = "/images/projects/scral";
 
@@ -119,7 +109,7 @@ const BUILD_NOTES = [
 export function ScralCaseStudy({ work, prev, next, navBasePath }: ScralCaseStudyProps) {
   return (
     <main
-      className={cn("relative z-10 bg-white pb-32 pt-28 sm:pb-40 sm:pt-32", scralSerif.className)}
+      className={cn("relative z-10 bg-white pb-32 pt-28 sm:pb-40 sm:pt-32", "font-display")}
     >
       <div className={cn("mx-auto max-w-6xl", PAGE_GUTTER)}>
         <header>

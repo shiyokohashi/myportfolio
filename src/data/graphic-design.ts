@@ -3,11 +3,11 @@ import type { PortfolioWork } from "@/types/portfolio";
 /** Shared — listed under both /projects and /graphic-design. */
 export const TRITON_TRADING_GROUP: PortfolioWork = {
   slug: "triton-trading-group",
-  title: "Triton Trading Group (2025–26)",
+  title: "Triton Finance Group (2025–26)",
   summary:
-    "Grew TTG to 700+ followers and 200+ applications — with 250K monthly views and a 3,400% lift in social reach.",
+    "Grew TFG to 700+ followers and 200+ applications — with 250K monthly views and a 3,400% lift in social reach.",
   description: [
-    "As Chief Marketing Officer and Head of Graphic Design at Triton Trading Group, UCSD's premier pre-professional finance organization, I lead branding, social, and recruitment campaigns across campus and digital channels.",
+    "As Chief Marketing Officer and Head of Graphic Design at Triton Finance Group, UCSD's premier pre-professional finance organization, I lead branding, social, and recruitment campaigns across campus and digital channels.",
     "The system grew the org to 700+ followers and generated 200+ applications, while increasing social reach by 3,400% to 250K monthly views — built with a 20-person cross-functional team across marketing, design, and operations.",
     "Work spans identity, social recaps, portfolio headers, Fall 2026 and Spring 2026 recruitment, and a tabling banner — designed to stay cohesive from Instagram to LinkedIn to in-person outreach.",
   ],
@@ -77,7 +77,7 @@ export const TRITON_TRADING_GROUP: PortfolioWork = {
     {
       title: "Bimonthly quant recap",
       description:
-        "Recap graphics for LinkedIn and Instagram, giving followers a snapshot of what TTG's quant team has been working on.",
+        "Recap graphics for LinkedIn and Instagram, giving followers a snapshot of what TFG's quant team has been working on.",
       itemsLayout: "grid-3",
       items: [
         {
@@ -111,7 +111,7 @@ export const TRITON_TRADING_GROUP: PortfolioWork = {
     {
       title: "Monthly portfolio",
       description:
-        "Header illustrations for TTG's monthly portfolio recap posts on the organization blog.",
+        "Header illustrations for TFG's monthly portfolio recap posts on the organization blog.",
       itemsLayout: "grid-3",
       items: [
         {
@@ -183,7 +183,7 @@ export const TRITON_TRADING_GROUP: PortfolioWork = {
         {
           title: "The cards",
           description:
-            "Campaign visual pairing TTG's playing-card motif with market chart imagery.",
+            "Campaign visual pairing TFG's playing-card motif with market chart imagery.",
           image: `/images/projects/triton-trading/recruitment/asset-05.png`,
           width: 1080,
           height: 1350,

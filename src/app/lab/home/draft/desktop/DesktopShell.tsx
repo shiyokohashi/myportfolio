@@ -4,8 +4,10 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 
 import { ABOUT } from "@/data/about";
 import { HOME_INTRO } from "@/data/home";
+import { ChirpetWallpaper, type ChirpetHandle } from "@/components/ChirpetWallpaper";
 import { PROJECTS } from "@/data/projects";
 import { workHref } from "@/data/works";
+import { renderedScale } from "@/lib/renderedScale";
 import { AboutWindowContents } from "./AboutWindowContents";
 import { DeskkeeperApp } from "../deskkeeper/DeskkeeperApp";
 import { DesktopDock, type DockApp, type DockLink } from "./DesktopDock";
@@ -18,6 +20,7 @@ import { FolderWindowContents } from "./FolderWindowContents";
 import { HorseEscapeOverlay, type HorseEscapePayload } from "./HorseEscapeOverlay";
 import { DesktopMenuBar } from "./DesktopMenuBar";
 import { ResumeWindowContents } from "./ResumeWindowContents";
+import { RecdWindowContents } from "./RecdWindowContents";
 import { ScralWindowContents } from "./ScralWindowContents";
 
 import { DesktopBottomChrome } from "./DesktopBottomChrome";
@@ -25,7 +28,7 @@ import { DesktopHoverTipProvider } from "./DesktopHoverTip";
 
 import "./desktop.css";
 
-type AppId = "secretaryat" | "deskkeeper" | "tabl" | "scral";
+type AppId = "secretaryat" | "deskkeeper" | "tabl" | "scral" | "recd";
 
 type WindowState = {
   open: boolean;
@@ -96,9 +99,23 @@ const APP_CONFIG: Record<
     x: 160,
     y: 36,
   },
+  recd: {
+    label: "recd",
+    icon: "/images/projects/recd/icon.png",
+    title: "recd",
+    hint: "Coming soon",
+    width: 720,
+    height: 480,
+    minWidth: 420,
+    minHeight: 320,
+    x: 240,
+    y: 60,
+  },
 };
 
-const APP_IDS = Object.keys(APP_CONFIG) as AppId[];
+/** tabl and recd are kept for later but not on the desktop. */
+const HIDDEN_APPS: AppId[] = ["tabl", "recd"];
+const APP_IDS = (Object.keys(APP_CONFIG) as AppId[]).filter((id) => !HIDDEN_APPS.includes(id));
 
 const SECRETARYAT_AUTO_OPEN_KEY = "secretaryat-desktop-auto-opened";
 const SECRETARYAT_AUTO_OPEN_DELAY_MS = 1000;
@@ -125,6 +142,13 @@ function fitSecretaryatWindow(canvasWidth: number, canvasHeight: number) {
   width = Math.round(Math.max(minWidth, Math.min(width, availableWidth)) * SECRETARYAT_FIT_SCALE);
   height = Math.round(Math.max(minHeight, Math.min(height, availableHeight)) * SECRETARYAT_FIT_SCALE);
 
+  // A phone is narrower than the window's minimum: fill the width instead.
+  if (canvasWidth < ICON_GRID_MAX_WIDTH) {
+    width = canvasWidth - 16;
+    height = Math.min(Math.round(width / SECRETARYAT_ASPECT) + 80, canvasHeight - 140);
+    return { x: 8, y: 8, width, height };
+  }
+
   return {
     x: Math.max(SECRETARYAT_SIDE_INSET, Math.round((canvasWidth - width) / 2)),
     y: SECRETARYAT_TOP_INSET + Math.round((availableHeight - height) / 2),
@@ -140,6 +164,7 @@ const INITIAL_APP_WINDOWS: Record<AppId, WindowState> = {
   deskkeeper: { open: false, minimized: false, zIndex: 11 },
   tabl: { open: false, minimized: false, zIndex: 12 },
   scral: { open: false, minimized: false, zIndex: 13 },
+  recd: { open: false, minimized: false, zIndex: 14 },
 };
 
 const INITIAL_FOLDER_WINDOWS: Record<FolderId, WindowState> = {
@@ -165,6 +190,10 @@ const INITIAL_APP_SIZES = {
     width: APP_CONFIG.scral.width,
     height: APP_CONFIG.scral.height,
   },
+  recd: {
+    width: APP_CONFIG.recd.width,
+    height: APP_CONFIG.recd.height,
+  },
 } as const;
 
 const INITIAL_FOLDER_SIZES = Object.fromEntries(
@@ -176,24 +205,61 @@ const INITIAL_APP_POSITIONS = {
   deskkeeper: { x: APP_CONFIG.deskkeeper.x, y: APP_CONFIG.deskkeeper.y },
   tabl: { x: APP_CONFIG.tabl.x, y: APP_CONFIG.tabl.y },
   scral: { x: APP_CONFIG.scral.x, y: APP_CONFIG.scral.y },
+  recd: { x: APP_CONFIG.recd.x, y: APP_CONFIG.recd.y },
 } as const;
 
 const INITIAL_FOLDER_WINDOW_POSITIONS = Object.fromEntries(
   FOLDER_IDS.map((id) => [id, { x: DESKTOP_FOLDERS[id].windowX, y: DESKTOP_FOLDERS[id].windowY }]),
 ) as Record<FolderId, { x: number; y: number }>;
 
-function computeFolderIconPositions(canvasWidth: number): Record<FolderId, { x: number; y: number }> {
+/** Room under the lowest folder for its label and the iterations link. */
+const FOLDER_BOTTOM_CLEARANCE = 170;
+
+function computeFolderIconPositions(
+  canvasWidth: number,
+  canvasHeight: number,
+): Record<FolderId, { x: number; y: number }> {
+  // On a short desktop the column moves up as one, keeping its spacing.
+  const lowest = Math.max(...FOLDER_IDS.map((id) => DESKTOP_FOLDERS[id].iconY));
+  const lift = Math.max(0, lowest - (canvasHeight - FOLDER_BOTTOM_CLEARANCE));
   return FOLDER_IDS.reduce(
     (acc, id) => {
       const folder = DESKTOP_FOLDERS[id];
       acc[id] = {
         x: canvasWidth - folder.iconRight - 80,
-        y: folder.iconY,
+        y: Math.max(8, folder.iconY - lift),
       };
       return acc;
     },
     {} as Record<FolderId, { x: number; y: number }>,
   );
+}
+
+/** Narrower than this, the scattered icons would overlap or run off the side. */
+const ICON_GRID_MAX_WIDTH = 640;
+const ICON_GRID = { columns: 3, top: 20, side: 10, rowHeight: 104 };
+
+/** Phones: every icon in a three-column grid, projects first, then the folders on their own row. */
+function computeIconGrid(canvasWidth: number) {
+  const slots = DESKTOP_PROJECT_IDS.length;
+  const { columns, top, side, rowHeight } = ICON_GRID;
+  const cell = (canvasWidth - side * 2) / columns;
+  const place = (index: number, iconWidth: number) => ({
+    x: Math.round(side + cell * (index % columns) + (cell - iconWidth) / 2),
+    y: top + Math.floor(index / columns) * rowHeight,
+  });
+  // About me takes the cell after the projects, so the folders start on the row after it.
+  const folderStart = Math.ceil((slots + 1) / columns) * columns;
+  return {
+    // Takes the cell left over after the projects.
+    about: place(slots, 92),
+    projects: Object.fromEntries(
+      DESKTOP_PROJECT_IDS.map((id, index) => [id, place(index, 92)]),
+    ) as Record<DesktopProjectId, { x: number; y: number }>,
+    folders: Object.fromEntries(
+      FOLDER_IDS.map((id, index) => [id, place(folderStart + index, 80)]),
+    ) as Record<FolderId, { x: number; y: number }>,
+  };
 }
 
 const INITIAL_FOLDER_ICON_Z: Record<FolderId, number> = {
@@ -251,6 +317,74 @@ const ABOUT_FILE_DEFAULT = {
   minHeight: 260,
 };
 
+/** With the sky, "About me" joins the project icons, in the gap they leave, and shows a photo. */
+const ABOUT_ICON_ON_SKY = { x: 96, y: 420 };
+const ABOUT_SIZE_ON_SKY = { width: 440, height: 520 };
+
+/** The dock icon that lets the birds in the wallpaper hear the room. */
+const CHIRPET_ID = "chirpet";
+
+/** The sky's three switches, above the dock. */
+function ChirpetControls({
+  listening,
+  asking,
+  onListen,
+  lines,
+  onLines,
+  night,
+  onNight,
+}: {
+  listening: boolean;
+  asking: boolean;
+  onListen: () => void;
+  lines: boolean;
+  onLines: () => void;
+  night: boolean;
+  onNight: () => void;
+}) {
+  return (
+    <div className="chirpet-controls" role="group" aria-label="The birds">
+      <button type="button" aria-pressed={listening} disabled={asking} onClick={onListen}>
+        <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
+          <rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" />
+          <path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2" strokeLinecap="round" />
+        </svg>
+        {listening ? "Stop listening" : asking ? "Opening the mic…" : "Listen"}
+      </button>
+      <button type="button" aria-pressed={lines} onClick={onLines}>
+        <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
+          <path d="M1.5 8c1.5-4 3-4 4.3 0s2.9 4 4.4 0 2.8-4 4.3 0" strokeLinecap="round" />
+        </svg>
+        {lines ? "Hide visualizer" : "Visualize your audio"}
+      </button>
+      <button type="button" aria-pressed={night} onClick={onNight}>
+        <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
+          {night ? (
+            <>
+              <circle cx="8" cy="8" r="3" />
+              <path
+                d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"
+                strokeLinecap="round"
+              />
+            </>
+          ) : (
+            <path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1Z" strokeLinejoin="round" />
+          )}
+        </svg>
+        {night ? "Day mode" : "Night mode"}
+      </button>
+    </div>
+  );
+}
+
+const CHIRPET_HINT = "Let the birds hear you. Talk, or play some music.";
+const CHIRPET_ERRORS: Record<string, string> = {
+  NotAllowedError: "The microphone is blocked. Allow it in your browser, then click Chirpet again.",
+  NotFoundError: "No microphone was found.",
+  insecure: "The microphone needs a secure address.",
+  loading: "The birds are still on their way. Try again in a moment.",
+};
+
 const WELCOME_WINDOW_DEFAULT = {
   width: 420,
   height: 200,
@@ -302,6 +436,10 @@ type DesktopShellProps = {
   showMenuBar?: boolean;
   showAboutFile?: boolean;
   showIterations?: boolean;
+  /** What's behind the icons: the photo, or a live sky with Chirpet's birds. */
+  wallpaper?: "photo" | "chirpet";
+  /** A place name in the top corner of the screen. */
+  location?: string;
 };
 
 export function DesktopShell({
@@ -309,7 +447,16 @@ export function DesktopShell({
   showMenuBar = false,
   showAboutFile = false,
   showIterations = false,
+  wallpaper = "photo",
+  location,
 }: DesktopShellProps) {
+  const hasSky = wallpaper === "chirpet";
+  const [lines, setLines] = useState(false);
+  const [night, setNight] = useState(false);
+
+  const chirpetRef = useRef<ChirpetHandle>(null);
+  const [chirpetState, setChirpetState] = useState<"off" | "asking" | "on">("off");
+  const [notice, setNotice] = useState("");
   const [appWindows, setAppWindows] = useState(INITIAL_APP_WINDOWS);
   const [folderWindows, setFolderWindows] = useState(INITIAL_FOLDER_WINDOWS);
   const [appSizes, setAppSizes] = useState(INITIAL_APP_SIZES);
@@ -343,21 +490,23 @@ export function DesktopShell({
     minimized: false,
     zIndex: 13,
   });
-  const [aboutSize, setAboutSize] = useState({
-    width: ABOUT_FILE_DEFAULT.width,
-    height: ABOUT_FILE_DEFAULT.height,
-  });
+  const [aboutSize, setAboutSize] = useState(
+    hasSky
+      ? ABOUT_SIZE_ON_SKY
+      : { width: ABOUT_FILE_DEFAULT.width, height: ABOUT_FILE_DEFAULT.height },
+  );
   const [aboutPosition, setAboutPosition] = useState({
     x: ABOUT_FILE_DEFAULT.windowX,
-    y: ABOUT_FILE_DEFAULT.windowY,
+    // The taller window with the photo starts higher, to clear the dock.
+    y: hasSky ? 44 : ABOUT_FILE_DEFAULT.windowY,
   });
-  const [aboutIconPosition, setAboutIconPosition] = useState({
-    x: ABOUT_FILE_DEFAULT.iconX,
-    y: ABOUT_FILE_DEFAULT.iconY,
-  });
+  const [aboutIconPosition, setAboutIconPosition] = useState(
+    hasSky ? ABOUT_ICON_ON_SKY : { x: ABOUT_FILE_DEFAULT.iconX, y: ABOUT_FILE_DEFAULT.iconY },
+  );
   const [aboutIconZ, setAboutIconZ] = useState(0);
+  // The sky's desktop starts clear: no Welcome card in the way.
   const [welcomeWindow, setWelcomeWindow] = useState<WindowState>({
-    open: true,
+    open: !hasSky,
     minimized: false,
     zIndex: 20,
   });
@@ -412,6 +561,7 @@ export function DesktopShell({
   const stableIframeRef = useRef<HTMLIFrameElement>(null);
   const stableWindowRef = useRef(stableWindow);
   const canvasRef = useRef<HTMLDivElement>(null);
+  const iconsPlacedRef = useRef(false);
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
 
   appSizesRef.current = appSizes;
@@ -429,7 +579,37 @@ export function DesktopShell({
         width: canvas.clientWidth,
         height: canvas.clientHeight,
       });
-      setFolderIconPositions((prev) => prev ?? computeFolderIconPositions(canvas.clientWidth));
+      // Once only, so icons the visitor has moved stay where they put them.
+      if (iconsPlacedRef.current || !canvas.clientWidth) return;
+      iconsPlacedRef.current = true;
+      if (canvas.clientWidth < ICON_GRID_MAX_WIDTH) {
+        const grid = computeIconGrid(canvas.clientWidth);
+        setProjectIconPositions(grid.projects);
+        setFolderIconPositions(grid.folders);
+        setAboutIconPosition(grid.about);
+        setAboutPosition({ x: 8, y: 8 });
+        setAboutSize((size) => ({
+          width: Math.min(size.width, canvas.clientWidth - 16),
+          height: Math.min(size.height, canvas.clientHeight - 140),
+        }));
+        // The dock's app windows are wider than a phone: fit them to it too.
+        setAppPositions((prev) =>
+          Object.fromEntries(Object.keys(prev).map((id) => [id, { x: 8, y: 8 }])) as typeof prev,
+        );
+        setAppSizes((prev) =>
+          Object.fromEntries(
+            Object.entries(prev).map(([id, size]) => [
+              id,
+              {
+                width: Math.min(size.width, canvas.clientWidth - 16),
+                height: Math.min(size.height, canvas.clientHeight - 140),
+              },
+            ]),
+          ) as typeof prev,
+        );
+      } else {
+        setFolderIconPositions(computeFolderIconPositions(canvas.clientWidth, canvas.clientHeight));
+      }
     };
 
     syncCanvas();
@@ -568,8 +748,8 @@ export function DesktopShell({
     }));
   }, []);
 
-  const openProjectInTab = useCallback((slug: string) => {
-    window.open(workHref(slug), "_blank", "noopener,noreferrer");
+  const openProjectInTab = useCallback((slug: string, href?: string) => {
+    window.open(href ?? workHref(slug), "_blank", "noopener,noreferrer");
   }, []);
 
   const bringProjectToFront = useCallback((id: DesktopProjectId) => {
@@ -613,6 +793,15 @@ export function DesktopShell({
 
   const openResume = useCallback(() => {
     const zIndex = nextZIndex();
+    // Taller than a small display, so keep the bottom edge reachable.
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const height = canvas.clientHeight - RESUME_WINDOW_DEFAULT.y - 16;
+      setResumeSize((prev) => ({
+        ...prev,
+        height: Math.max(RESUME_WINDOW_DEFAULT.minHeight, Math.min(prev.height, height)),
+      }));
+    }
     setResumeWindow((prev) => ({
       ...prev,
       open: true,
@@ -698,6 +887,40 @@ export function DesktopShell({
     }));
   }, []);
 
+  // The Welcome card can be dragged anywhere; a click elsewhere on the desktop puts it away.
+  const welcomeRef = useRef<HTMLElement>(null);
+  const [welcomeOffset, setWelcomeOffset] = useState({ x: 0, y: 0 });
+  const welcomeDrag = useRef<{ x: number; y: number; scale: number } | null>(null);
+
+  const startWelcomeDrag = useCallback((event: React.PointerEvent<HTMLElement>) => {
+    if (event.button !== 0 || (event.target as HTMLElement).closest("button")) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    welcomeDrag.current = { x: event.clientX, y: event.clientY, scale: renderedScale(event.currentTarget) };
+  }, []);
+
+  const moveWelcome = useCallback((event: React.PointerEvent<HTMLElement>) => {
+    const drag = welcomeDrag.current;
+    if (!drag) return;
+    const dx = (event.clientX - drag.x) / drag.scale;
+    const dy = (event.clientY - drag.y) / drag.scale;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    setWelcomeOffset((at) => ({ x: at.x + dx, y: at.y + dy }));
+  }, []);
+
+  const endWelcomeDrag = useCallback(() => {
+    welcomeDrag.current = null;
+  }, []);
+
+  const closeWelcomeFromOutside = useCallback(
+    (event: React.PointerEvent<HTMLElement>) => {
+      if (!welcomeWindow.open || welcomeWindow.minimized) return;
+      if (welcomeRef.current?.contains(event.target as Node)) return;
+      closeWelcome();
+    },
+    [closeWelcome, welcomeWindow.minimized, welcomeWindow.open],
+  );
+
   const minimizeWelcome = useCallback(() => {
     setWelcomeWindow((prev) => ({
       ...prev,
@@ -705,7 +928,42 @@ export function DesktopShell({
     }));
   }, []);
 
+  const stopChirpet = useCallback(() => {
+    chirpetRef.current?.stop();
+    setChirpetState("off");
+    setNotice("");
+  }, []);
+
+  const toggleChirpet = useCallback(async () => {
+    if (chirpetState === "asking") return;
+    if (chirpetState === "on") {
+      stopChirpet();
+      return;
+    }
+    setChirpetState("asking");
+    setNotice("");
+    try {
+      await chirpetRef.current?.listen();
+      setChirpetState("on");
+      setNotice("Chirpet is listening. Talk, or play some music.");
+    } catch (error) {
+      const { name, message } = error as Error;
+      setChirpetState("off");
+      setNotice(CHIRPET_ERRORS[name] ?? CHIRPET_ERRORS[message] ?? "The microphone did not open.");
+    }
+  }, [chirpetState, stopChirpet]);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(""), 7000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
   const launchApp = useCallback((id: string) => {
+    if (id === CHIRPET_ID) {
+      void toggleChirpet();
+      return;
+    }
     if (id === "linkedin") {
       window.open(ABOUT.connect.linkedin.href, "_blank", "noopener,noreferrer");
       return;
@@ -734,7 +992,7 @@ export function DesktopShell({
         [appId]: { ...current, minimized: false, zIndex },
       };
     });
-  }, [openResume]);
+  }, [openResume, toggleChirpet]);
 
   const openFolder = useCallback((id: FolderId) => {
     const zIndex = nextZIndex();
@@ -827,12 +1085,22 @@ export function DesktopShell({
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
+      const displayScale = renderedScale(canvasRef.current);
       if (event.data?.type === "secretaryat-window") {
         if (event.data.action === "minimize") minimizeApp("secretaryat");
         if (event.data.action === "close") closeApp("secretaryat");
         if (event.data.action === "toggle-stable") toggleStableWindow();
         if (event.data.action === "escape-horse" && event.data.payload) {
-          setEscapePayload(event.data.payload as HorseEscapePayload);
+          // The app reports where the horse is in its own frame; place it on the page.
+          const payload = event.data.payload as HorseEscapePayload;
+          const frame = secretaryatIframeRef.current;
+          const rect = frame?.getBoundingClientRect();
+          const scale = renderedScale(frame);
+          setEscapePayload({
+            ...payload,
+            viewportX: (rect?.left ?? 0) + payload.viewportX * scale,
+            viewportY: (rect?.top ?? 0) + payload.viewportY * scale,
+          });
         }
         if (event.data.action === "resize-start") {
           resizeSession.current = {
@@ -862,10 +1130,10 @@ export function DesktopShell({
         }
         if (event.data.action === "drag" && dragSession.current) {
           const session = dragSession.current;
-          const nextX = session.originX + ((event.data.clientX ?? session.clientX) - session.clientX);
+          const nextX = session.originX + ((event.data.clientX ?? session.clientX) - session.clientX) / displayScale;
           const nextY = Math.max(
             8,
-            session.originY + ((event.data.clientY ?? session.clientY) - session.clientY),
+            session.originY + ((event.data.clientY ?? session.clientY) - session.clientY) / displayScale,
           );
           setAppPositions((prev) => ({
             ...prev,
@@ -905,10 +1173,10 @@ export function DesktopShell({
       }
       if (event.data.action === "drag" && stableDragSession.current) {
         const session = stableDragSession.current;
-        const nextX = session.originX + ((event.data.clientX ?? session.clientX) - session.clientX);
+        const nextX = session.originX + ((event.data.clientX ?? session.clientX) - session.clientX) / displayScale;
         const nextY = Math.max(
           8,
-          session.originY + ((event.data.clientY ?? session.clientY) - session.clientY),
+          session.originY + ((event.data.clientY ?? session.clientY) - session.clientY) / displayScale,
         );
         setStablePosition({ x: nextX, y: nextY });
       }
@@ -968,8 +1236,8 @@ export function DesktopShell({
   }, []);
 
   const dockApps: DockApp[] = useMemo(
-    () =>
-      APP_IDS.map((id) => ({
+    () => [
+      ...APP_IDS.map((id) => ({
         id,
         label: APP_CONFIG[id].label,
         icon: APP_CONFIG[id].icon,
@@ -977,7 +1245,21 @@ export function DesktopShell({
         open: appWindows[id].open,
         minimized: appWindows[id].minimized,
       })),
-    [appWindows],
+      ...(hasSky
+        ? [
+            {
+              id: CHIRPET_ID,
+              label: "Chirpet",
+              icon: "/images/projects/chirpet/icon.png",
+              hint: chirpetState === "on" ? "Stop listening" : CHIRPET_HINT,
+              open: chirpetState === "on",
+              minimized: false,
+              pressed: chirpetState === "on",
+            },
+          ]
+        : []),
+    ],
+    [appWindows, chirpetState, hasSky],
   );
 
   const dockLinks: DockLink[] = useMemo(
@@ -996,11 +1278,17 @@ export function DesktopShell({
   return (
     <DesktopHoverTipProvider>
     <div
-      className={`desktop-shell${showMenuBar ? " desktop-shell--menubar" : ""}`}
+      className={`desktop-shell${showMenuBar ? " desktop-shell--menubar" : ""}${hasSky ? " desktop-shell--sky" : ""}${hasSky && night ? " desktop-shell--night" : ""}`}
       id="top"
       aria-label="Desktop portfolio homepage"
+      onPointerDownCapture={closeWelcomeFromOutside}
     >
+      {hasSky ? (
+        // Out of sight, the microphone goes off too: its light in the dock can't be seen.
+        <ChirpetWallpaper ref={chirpetRef} onHidden={stopChirpet} night={night} lines={lines} />
+      ) : null}
       {showMenuBar ? <DesktopMenuBar /> : null}
+      {location ? <p className="desktop-location">{location}</p> : null}
       <div ref={canvasRef} className="desktop-shell__canvas">
         {folderIconPositions
           ? FOLDER_IDS.map((id) => {
@@ -1026,10 +1314,10 @@ export function DesktopShell({
 
         {showAboutFile ? (
           <DesktopFileIcon
-            label="About me.txt"
-            thumb=""
-            hint={HOME_INTRO.positioning}
-            variant="text"
+            label={hasSky ? "About me" : "About me.txt"}
+            thumb={hasSky ? "/images/home-draft/wallpaper.png" : ""}
+            hint={hasSky ? undefined : HOME_INTRO.positioning}
+            variant={hasSky ? "image" : "text"}
             x={aboutIconPosition.x}
             y={aboutIconPosition.y}
             zIndex={aboutIconZ}
@@ -1055,8 +1343,8 @@ export function DesktopShell({
               x={iconPosition.x}
               y={iconPosition.y}
               zIndex={projectIconZ[id]}
-              onOpen={() => openProjectInTab(project.slug)}
-              onOpenInTab={() => openProjectInTab(project.slug)}
+              onOpen={() => openProjectInTab(project.slug, project.href)}
+              onOpenInTab={() => openProjectInTab(project.slug, project.href)}
               onFocus={() => bringProjectIconToFront(id)}
               onPositionChange={(x, y) => updateProjectIconPosition(id, x, y)}
               boundsWidth={canvasSize.width}
@@ -1144,14 +1432,10 @@ export function DesktopShell({
                 }))
               }
             >
-              {id === "tabl" ? (
-                <iframe
-                  title="tabl"
-                  className="desktop-window__iframe"
-                  src="/apps/tabl/index.html"
-                />
-              ) : id === "scral" ? (
+              {id === "scral" ? (
                 <ScralWindowContents />
+              ) : id === "recd" ? (
+                <RecdWindowContents />
               ) : (
                 <DeskkeeperApp />
               )}
@@ -1273,19 +1557,25 @@ export function DesktopShell({
             onPositionChange={(x, y) => setAboutPosition({ x, y })}
             onSizeChange={(width, height) => setAboutSize({ width, height })}
           >
-            <AboutWindowContents />
+            <AboutWindowContents showPhoto={hasSky} />
           </DesktopWindow>
         ) : null}
 
         {welcomeWindow.open && !welcomeWindow.minimized ? (
           <div className="desktop-welcome-layer" role="presentation">
             <section
+              ref={welcomeRef}
               className="desktop-window desktop-window--welcome desktop-window--welcome-chrome"
               aria-label="Welcome"
               style={{
                 width: WELCOME_WINDOW_DEFAULT.width,
                 height: WELCOME_WINDOW_DEFAULT.height,
+                translate: `${welcomeOffset.x}px ${welcomeOffset.y}px`,
               }}
+              onPointerDown={startWelcomeDrag}
+              onPointerMove={moveWelcome}
+              onPointerUp={endWelcomeDrag}
+              onPointerCancel={endWelcomeDrag}
             >
               <div className="desktop-window__controls desktop-window__controls--overlay">
                 <button
@@ -1312,7 +1602,28 @@ export function DesktopShell({
         ) : null}
       </div>
 
-      <DesktopDock apps={dockApps} links={dockLinks} onLaunch={launchApp} />
+      <p className="desktop-notice" role="status" data-shown={notice ? "" : undefined}>
+        {notice}
+      </p>
+
+      <DesktopDock
+        apps={dockApps}
+        links={dockLinks}
+        onLaunch={launchApp}
+        above={
+          hasSky ? (
+            <ChirpetControls
+              listening={chirpetState === "on"}
+              asking={chirpetState === "asking"}
+              onListen={() => void toggleChirpet()}
+              lines={lines}
+              onLines={() => setLines((on) => !on)}
+              night={night}
+              onNight={() => setNight((on) => !on)}
+            />
+          ) : null
+        }
+      />
 
       {showIterations ? <DesktopBottomChrome /> : null}
 

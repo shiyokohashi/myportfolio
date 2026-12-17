@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 import { bindDesktopHoverTip, useDesktopHoverTip } from "./DesktopHoverTip";
 
@@ -11,6 +12,8 @@ export type DockApp = {
   hint?: string;
   open: boolean;
   minimized: boolean;
+  /** For an icon that switches something on and off instead of opening a window. */
+  pressed?: boolean;
 };
 
 export type DockLinkId = "linkedin" | "gmail" | "resume";
@@ -26,6 +29,8 @@ type DesktopDockProps = {
   apps: DockApp[];
   links: DockLink[];
   onLaunch: (id: string) => void;
+  /** Drawn centred just above the dock. */
+  above?: ReactNode;
 };
 
 function LinkedInIcon() {
@@ -72,11 +77,12 @@ function DockLinkIcon({ id }: { id: DockLinkId }) {
   return <ResumeIcon />;
 }
 
-export function DesktopDock({ apps, links, onLaunch }: DesktopDockProps) {
+export function DesktopDock({ apps, links, onLaunch, above }: DesktopDockProps) {
   const hoverTip = useDesktopHoverTip();
 
   return (
     <nav className="desktop-dock" aria-label="Dock">
+      {above}
       <ul className="desktop-dock__list">
         {apps.map((app) => {
           const tipHandlers = bindDesktopHoverTip(app.hint, hoverTip, false, "dock");
@@ -87,6 +93,7 @@ export function DesktopDock({ apps, links, onLaunch }: DesktopDockProps) {
               className={`desktop-dock__app${app.open && !app.minimized ? " is-running" : ""}`}
               onClick={() => onLaunch(app.id)}
               aria-label={app.label}
+              aria-pressed={app.pressed}
             >
               <span
                 className="desktop-dock__icon-wrap"
@@ -100,7 +107,6 @@ export function DesktopDock({ apps, links, onLaunch }: DesktopDockProps) {
                   width={52}
                   height={52}
                   className="desktop-dock__icon"
-                  unoptimized
                 />
               </span>
               <span className="desktop-dock__label">{app.label}</span>

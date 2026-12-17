@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 export type HorseEscapePayload = {
   strip: string;
@@ -154,11 +155,13 @@ export function HorseEscapeOverlay({ payload, onDone }: HorseEscapeOverlayProps)
     };
   }, [onDone, payload]);
 
-  return (
+  // On <body>, so the horse runs off the MacBook and across the whole page.
+  return createPortal(
     <div className="horse-escape-overlay" aria-hidden>
       <div ref={horseRef} className="horse-escape-overlay__horse" hidden>
         <canvas ref={canvasRef} className="horse-escape-overlay__sprite" />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

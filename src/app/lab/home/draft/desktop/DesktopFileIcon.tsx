@@ -1,6 +1,9 @@
 "use client";
 
+import Image, { getImageProps } from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+
+import { renderedScale } from "@/lib/renderedScale";
 
 import { bindDesktopHoverTip, useDesktopHoverTip } from "./DesktopHoverTip";
 
@@ -72,6 +75,7 @@ export function DesktopFileIcon({
     originX: x,
     originY: y,
     pointerId: -1,
+    scale: 1,
   });
 
   const onPointerDown = useCallback(
@@ -85,6 +89,7 @@ export function DesktopFileIcon({
         originX: x,
         originY: y,
         pointerId: event.pointerId,
+        scale: renderedScale(rootRef.current),
       };
       rootRef.current?.setPointerCapture(event.pointerId);
     },
@@ -103,8 +108,8 @@ export function DesktopFileIcon({
       dragRef.current.moved = true;
       setIsDragging(true);
       const next = clampPosition(
-        dragRef.current.originX + dx,
-        dragRef.current.originY + dy,
+        dragRef.current.originX + dx / dragRef.current.scale,
+        dragRef.current.originY + dy / dragRef.current.scale,
         boundsWidth,
         boundsHeight,
       );
@@ -129,8 +134,8 @@ export function DesktopFileIcon({
         const dx = event.clientX - dragRef.current.startX;
         const dy = event.clientY - dragRef.current.startY;
         const next = clampPosition(
-          dragRef.current.originX + dx,
-          dragRef.current.originY + dy,
+          dragRef.current.originX + dx / dragRef.current.scale,
+          dragRef.current.originY + dy / dragRef.current.scale,
           boundsWidth,
           boundsHeight,
         );
@@ -194,7 +199,7 @@ export function DesktopFileIcon({
             ref={videoRef}
             className="desktop-file-icon__thumb desktop-file-icon__thumb--video"
             src={thumbVideo}
-            poster={thumb || undefined}
+            poster={thumb ? getImageProps({ src: thumb, alt: "", width: 168, height: 124 }).props.src : undefined}
             muted
             loop
             playsInline
@@ -203,9 +208,11 @@ export function DesktopFileIcon({
             onDragStart={(event) => event.preventDefault()}
           />
         ) : thumb ? (
-          <img
+          <Image
             src={thumb}
             alt=""
+            width={168}
+            height={124}
             className="desktop-file-icon__thumb"
             draggable={false}
             onDragStart={(event) => event.preventDefault()}

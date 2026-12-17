@@ -225,6 +225,7 @@
     const dragRegion = document.querySelector(".chrome .drag-region");
     if (!dragRegion) return;
 
+    // Screen positions: this frame moves with the drag, so clientX would lag behind.
     let dragging = false;
 
     const stop = (event) => {
@@ -234,7 +235,7 @@
         dragRegion.releasePointerCapture(event.pointerId);
       }
       window.parent.postMessage(
-        { type: embeddedWindowType, action: "drag-end", clientX: event.clientX, clientY: event.clientY },
+        { type: embeddedWindowType, action: "drag-end", clientX: event.screenX, clientY: event.screenY },
         "*",
       );
     };
@@ -244,7 +245,7 @@
       dragging = true;
       dragRegion.setPointerCapture(event.pointerId);
       window.parent.postMessage(
-        { type: embeddedWindowType, action: "drag-start", clientX: event.clientX, clientY: event.clientY },
+        { type: embeddedWindowType, action: "drag-start", clientX: event.screenX, clientY: event.screenY },
         "*",
       );
       event.preventDefault();
@@ -253,7 +254,7 @@
     dragRegion.addEventListener("pointermove", (event) => {
       if (!dragging) return;
       window.parent.postMessage(
-        { type: embeddedWindowType, action: "drag", clientX: event.clientX, clientY: event.clientY },
+        { type: embeddedWindowType, action: "drag", clientX: event.screenX, clientY: event.screenY },
         "*",
       );
     });

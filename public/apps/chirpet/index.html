@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Chirpet</title>
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #9bcae3; }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .45s; }
+  [data-ready] .layer { opacity: 1; }
+  .grain { background-size: 300px; }
+  body { transition: background-color 1.2s; }
+  body[data-night] { background: #121315; }
+  [data-ready][data-night] .grain { opacity: .5; }
+  .flock canvas { display: block; }
+  .lines { pointer-events: none; font-family: Helvetica, "Helvetica Neue", Arial, sans-serif; }
+</style>
+<body><script type="module" src="app.js"></script></body>
+</html>

@@ -56,7 +56,6 @@ function FolderItemThumb({ item }: { item: FolderItem }) {
             width={88}
             height={88}
             className="folder-window__thumb"
-            unoptimized
           />
         ) : (
           <span className="folder-window__thumb-placeholder" aria-hidden />

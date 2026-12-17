@@ -13,6 +13,9 @@ import { createPortal } from "react-dom";
 
 type TipPlacement = "top" | "bottom" | "left" | "right";
 
+/** Half the widest tip (max-width 240px in desktop.css). */
+const TIP_HALF_WIDTH = 120;
+
 type TipState = {
   text: string;
   x: number;
@@ -37,9 +40,10 @@ function pickTipPlacement(rect: DOMRect, variant: "default" | "dock"): TipPlacem
   const fitsLeft = spaceLeft >= TIP_ESTIMATED_WIDTH + gap + 8;
   const fitsRight = spaceRight >= TIP_ESTIMATED_WIDTH + gap + 8;
 
+  // Dock tips go under the dock, where they don't cover the desktop.
   if (variant === "dock") {
-    if (fitsAbove) return "top";
     if (fitsBelow) return "bottom";
+    if (fitsAbove) return "top";
     if (fitsRight) return "right";
     if (fitsLeft) return "left";
     return "top";
@@ -113,12 +117,25 @@ export function DesktopHoverTipProvider({ children }: { children: ReactNode }) {
       if (!text.trim()) return;
       hideTip();
       timerRef.current = window.setTimeout(() => {
-        const rect = anchor.getBoundingClientRect();
+        // Measure a desktop icon whole, name included, so its tip never covers the name.
+        const own = (anchor.closest(".desktop-file-icon, .desktop-folder-icon") ?? anchor).getBoundingClientRect();
+        // A dock tip is measured from the bottom of the whole dock, not the icon.
+        const dock = variant === "dock" ? anchor.closest(".desktop-dock__list") : null;
+        const rect = dock
+          ? new DOMRect(own.left, own.top, own.width, dock.getBoundingClientRect().bottom - own.top)
+          : own;
         const placement = pickTipPlacement(rect, variant);
         const anchorPoint = getTipAnchor(rect, placement);
+        // A tip above or below an icon near the screen's edge slides inward to stay on it.
+        const screen = anchor.closest(".desktop-shell")?.getBoundingClientRect();
+        let x = anchorPoint.x;
+        if (screen && (placement === "top" || placement === "bottom")) {
+          const half = TIP_HALF_WIDTH;
+          x = Math.min(Math.max(x, screen.left + half), screen.right - half);
+        }
         setTip({
           text,
-          x: anchorPoint.x,
+          x,
           y: anchorPoint.y,
           placement,
           variant,

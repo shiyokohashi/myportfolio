@@ -1,0 +1,22 @@
+import { PAGE_GUTTER, SITE_SURFACE } from "@/lib/layout";
+import { cn } from "@/lib/utils";
+
+/** The last line of the homepage: where the heading typeface comes from. */
+export function HomeColophon() {
+  return (
+    <footer className={cn("relative z-40 pb-12 pt-4", SITE_SURFACE, PAGE_GUTTER)}>
+      <p className="mx-auto max-w-md text-balance text-center font-display text-base leading-relaxed text-zinc-600">
+        The headings are set in Scral Serif, the typeface I made for{" "}
+        <a
+          href="https://scral.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-zinc-900 underline underline-offset-4 transition-opacity hover:opacity-70"
+        >
+          scral
+        </a>
+        . It was inspired by the default text in PDFs you download online.
+      </p>
+    </footer>
+  );
+}
