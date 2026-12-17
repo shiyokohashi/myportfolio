@@ -20,7 +20,7 @@ export const SCRAL_CASE_STUDY: CaseStudy = {
   },
   overview: {
     name: "scral",
-    definition: "An archive of pictures that hold a feeling, and a place to put that feeling into words.",
+    definition: "A public archive of writing, prompted by hand-curated pictures.",
     origin: "We've lost the art of writing ourselves, for ourselves.",
     problem: "Feeds reward reacting fast. There are few places that ask you to slow down with one picture and put what you see into words.",
     howItWorks: [

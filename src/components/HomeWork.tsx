@@ -33,7 +33,7 @@ const PRODUCT: HomeProject[] = [
   },
   {
     title: "scral",
-    summary: "An archive of pictures that hold a feeling, and a place to put that feeling into words.",
+    summary: "A public archive of writing, prompted by hand-curated pictures.",
     meta: "2026 · Design & development",
     image: "/images/home-selected/scral.webp",
     href: workHref("scral"),

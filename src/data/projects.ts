@@ -19,7 +19,7 @@ export const PROJECTS: PortfolioWork[] = [
     slug: "scral",
     title: "scral",
     summary:
-      "An archive of pictures that hold a feeling, and a place to put that feeling into words.",
+      "A public archive of writing, prompted by hand-curated pictures.",
     description: [
       "scral is a hand-picked archive of pictures. Look at one, write what it holds for you, then read what others noticed.",
     ],
