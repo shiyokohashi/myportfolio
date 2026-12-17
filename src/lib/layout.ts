@@ -48,7 +48,7 @@ export const HOME_GRID_GAP_COMPACT =
 
 /** Subtle card media hover — lift + soft shadow; pair with image scale inside. */
 export const HOME_CARD_MEDIA =
-  "overflow-hidden rounded-lg bg-zinc-100 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-18px_rgba(24,24,27,0.35)]";
+  "overflow-hidden bg-zinc-100 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-18px_rgba(24,24,27,0.35)]";
 
 export const HOME_CARD_MEDIA_IMG =
   "object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]";

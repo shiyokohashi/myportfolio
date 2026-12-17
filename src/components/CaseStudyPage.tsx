@@ -50,7 +50,7 @@ function Media({ item, priority }: { item: CaseStudyMedia; priority?: boolean })
             height={item.height}
             priority={priority}
             sizes="(max-width: 1024px) 100vw, 1100px"
-            className="mx-auto h-auto max-h-[640px] w-auto max-w-full rounded-lg"
+            className="mx-auto h-auto max-h-[640px] w-auto max-w-full"
             style={{ maxWidth: `min(100%, ${item.width}px)` }}
           />
         </div>
@@ -63,7 +63,7 @@ function Media({ item, priority }: { item: CaseStudyMedia; priority?: boolean })
       <div
         className={cn(
           "relative overflow-hidden bg-zinc-100",
-          item.phone ? "aspect-[393/798] rounded-[28px]" : "aspect-[16/10] rounded-xl",
+          item.phone ? "aspect-[393/798]" : "aspect-[16/10]",
         )}
       >
         {item.video ? (
@@ -151,7 +151,7 @@ function Chapter({ chapter }: { chapter: CaseStudyChapter }) {
       {chapter.quotes?.length ? (
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {chapter.quotes.map((quote) => (
-            <li key={quote.text} className="rounded-lg bg-[#f6f3ec] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+            <li key={quote.text} className="bg-[#f6f3ec] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
               <p className="font-display text-lg leading-snug text-zinc-900">“{quote.text}”</p>
               {quote.source ? <p className="mt-3 text-xs text-zinc-500">{quote.source}</p> : null}
             </li>
@@ -235,7 +235,7 @@ export function CaseStudyPage({ study, prev, next, navBasePath = "/projects", co
           <Text copy={hero.question} as="h1" className="mt-4 max-w-4xl font-display text-4xl leading-[1.1] text-zinc-900 sm:text-5xl" />
           <ul className="mt-8 flex flex-wrap gap-2">
             {hero.skills.map((skill) => (
-              <li key={skill} className="rounded-full border border-zinc-300 px-3 py-1 text-xs text-zinc-600">
+              <li key={skill} className="border border-zinc-300 px-3 py-1 text-xs text-zinc-600">
                 {skill}
               </li>
             ))}
@@ -277,7 +277,7 @@ export function CaseStudyPage({ study, prev, next, navBasePath = "/projects", co
                           →
                         </span>
                       ) : null}
-                      <span className="rounded-lg border border-zinc-200 bg-white px-4 py-3 text-sm leading-snug text-zinc-900">
+                      <span className="border border-zinc-200 bg-white px-4 py-3 text-sm leading-snug text-zinc-900">
                         {step}
                       </span>
                     </li>

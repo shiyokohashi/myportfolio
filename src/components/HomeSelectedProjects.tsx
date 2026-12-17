@@ -63,7 +63,7 @@ const SELECTED: SelectedProject[] = [
 function CardBody({ project }: { project: SelectedProject }) {
   return (
     <>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-zinc-100">
+      <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100">
         <Image
           src={project.image}
           alt=""
