@@ -108,6 +108,15 @@ export function HomeSelectedProjects() {
             </li>
           ))}
         </ul>
+        <div className="mt-14 flex justify-center sm:mt-16">
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-900 hover:bg-zinc-900 hover:text-white"
+          >
+            View all projects
+            <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+          </Link>
+        </div>
       </div>
     </section>
   );
