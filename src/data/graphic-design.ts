@@ -5,10 +5,10 @@ export const TRITON_TRADING_GROUP: PortfolioWork = {
   slug: "triton-trading-group",
   title: "Triton Finance Group (2025–26)",
   summary:
-    "Grew TFG to 700+ followers and 200+ applications — with 250K monthly views and a 3,400% lift in social reach.",
+    "Grew TFG to 1,600+ followers and 200+ applications — with 250K monthly views and a 3,400% lift in social reach.",
   description: [
     "As Chief Marketing Officer and Head of Graphic Design at Triton Finance Group, UCSD's premier pre-professional finance organization, I lead branding, social, and recruitment campaigns across campus and digital channels.",
-    "The system grew the org to 700+ followers and generated 200+ applications, while increasing social reach by 3,400% to 250K monthly views — built with a 20-person cross-functional team across marketing, design, and operations.",
+    "The system grew the org to 1,600+ followers and generated 200+ applications, while increasing social reach by 3,400% to 250K monthly views — built with a 20-person cross-functional team across marketing, design, and operations.",
     "Work spans identity, social recaps, portfolio headers, Fall 2026 and Spring 2026 recruitment, and a tabling banner — designed to stay cohesive from Instagram to LinkedIn to in-person outreach.",
   ],
   year: "2025–26",

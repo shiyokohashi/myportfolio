@@ -46,7 +46,7 @@ export const TRITON_CASE_STUDY: CaseStudy = {
     outcome: "Social reach up 3,400% to 250K monthly views",
   },
   metrics: [
-    { value: "700+", label: "Followers" },
+    { value: "1,600+", label: "Followers" },
     { value: "200+", label: "Applications" },
     { value: "250K", label: "Monthly views", note: "A 3,400% lift in social reach." },
   ],
@@ -71,7 +71,18 @@ export const TRITON_CASE_STUDY: CaseStudy = {
           label: "One system",
           headline: "One look, every channel",
           takeaway:
-            "Work spans identity, social recaps, portfolio headers, Spring 2026, Fall 2026 and Winter 2027 recruitment, and a tabling banner — designed to stay cohesive from Instagram to LinkedIn to in-person outreach.",
+            "Work spans the rebrand to TFG, social recaps, portfolio headers, Spring 2026, Fall 2026 and Winter 2027 recruitment, and a tabling banner — designed to stay cohesive from Instagram to LinkedIn to in-person outreach.",
+        },
+        {
+          label: "Rebrand",
+          headline: "From a seal to a monogram",
+          takeaway: "When Triton Trading Group became Triton Finance Group, the busy seal gave way to a TFG monogram that holds up small, in one colour, on any background.",
+          columns: 3,
+          media: [
+            { src: `${IMG}/rebrand/before-seal.webp`, alt: "The old Triton Trading Group seal", caption: "Before: the Triton Trading Group seal.", width: 1200, height: 1200 },
+            { src: `${IMG}/rebrand/monogram-navy.webp`, alt: "The TFG monogram in navy", caption: "After: the TFG monogram.", width: 1200, height: 1200 },
+            { src: `${IMG}/rebrand/monogram-reversed.webp`, alt: "The TFG monogram reversed out of navy", caption: "Reversed, for dark grounds.", width: 1200, height: 1200 },
+          ],
         },
         {
           label: "Spring Recruitment 2026",
@@ -165,11 +176,11 @@ export const TRITON_CASE_STUDY: CaseStudy = {
       chapters: [
         {
           label: "Results",
-          headline: "700+ followers, 250K views a month",
+          headline: "1,600+ followers, 250K views a month",
           takeaway:
-            "The system grew the org to 700+ followers and generated 200+ applications, while increasing social reach by 3,400% to 250K monthly views — built with a 20-person cross-functional team across marketing, design, and operations.",
+            "The system grew the org to 1,600+ followers and generated 200+ applications, while increasing social reach by 3,400% to 250K monthly views — built with a 20-person cross-functional team across marketing, design, and operations.",
           stats: [
-            { value: "700+", label: "Followers" },
+            { value: "1,600+", label: "Followers" },
             { value: "200+", label: "Applications" },
             { value: "3,400%", label: "Lift in social reach" },
           ],
