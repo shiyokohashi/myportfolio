@@ -38,7 +38,13 @@
   right: 8%;
   width: clamp(170px, 28%, 300px);
   height: auto;
-  pointer-events: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.pet-stage[data-cloud-dragging] .pet-stage__cloud {
+  cursor: grabbing;
 }
 
 .pet-stage__cat {

@@ -7,7 +7,7 @@ import "./pet-playground.css";
 /**
  * The Cursor Pet tabby, live on her case study. She roams on her own (walks,
  * rests, naps, now and then flies somewhere new), and can be dragged onto her
- * cloud to park there, or off it again. The buttons play the agent events the
+ * cloud to park there, or off it again; the cloud can be dragged too. The buttons play the agent events the
  * real app listens for. Sprites are the app's own strips of 142px frames.
  */
 type SheetName =
@@ -15,6 +15,8 @@ type SheetName =
   | "happy"
   | "walkRight"
   | "walkLeft"
+  | "runRight"
+  | "runLeft"
   | "sleep"
   | "surprised"
   | "celebrate"
@@ -27,18 +29,22 @@ const SHEETS: Record<SheetName, { src: string; frames: number; fps: number; scal
   happy: { src: "/pet/cat/happy.png", frames: 6, fps: 5, scale: 1 },
   walkRight: { src: "/pet/cat/walk.png", frames: 6, fps: 9, scale: 1 },
   walkLeft: { src: "/pet/cat/walk_left.png", frames: 6, fps: 9, scale: 1 },
+  runRight: { src: "/pet/cat/walk.png", frames: 6, fps: 18, scale: 1 },
+  runLeft: { src: "/pet/cat/walk_left.png", frames: 6, fps: 18, scale: 1 },
   sleep: { src: "/pet/cat/sleep.png", frames: 6, fps: 2, scale: 0.78 },
   surprised: { src: "/pet/cat/surprised.png", frames: 6, fps: 4, scale: 1 },
   celebrate: { src: "/pet/cat/celebrate.png", frames: 6, fps: 7, scale: 1 },
   prepareJump: { src: "/pet/cat/prepare_jump.png", frames: 8, fps: 11, scale: 1.08 },
   flyUp: { src: "/pet/cat/fly_up.png", frames: 8, fps: 11, scale: 1.12 },
-  celebrateHover: { src: "/pet/cat/celebrate_hover.png", frames: 6, fps: 8, scale: 1.18 },
+  celebrateHover: { src: "/pet/cat/celebrate_hover.png", frames: 8, fps: 8, scale: 1.18 },
 };
 
 /** Her paws sit this far up from the bottom of a 142px frame. */
 const PAW_INSET = 8 / 142;
 /** Walking speed, in px per second. */
 const SPEED = 80;
+/** Running speed, while an agent works. */
+const RUN_SPEED = 210;
 /** After this many rests in a row she curls up for a nap. */
 const NAP_AFTER = 3;
 /** How far down the cloud picture her paws rest when she's parked. */
@@ -65,6 +71,7 @@ export function PetPlayground() {
   const [mode, setModeState] = useState<Mode>("roam");
   const [parked, setParked] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [cloudDragging, setCloudDragging] = useState(false);
   const setModeRef = useRef<(next: Mode) => void>(() => {});
 
   useEffect(() => {
@@ -127,6 +134,17 @@ export function PetPlayground() {
       setModeState(next);
       modeUntil = next === "done" ? performance.now() + 2600 : 0;
       if (next !== "roam") flight = null;
+      if (next === "working" || next === "waiting") {
+        // Work to do: she leaves her cloud.
+        if (isParked) park(false);
+        if (next === "working" && y < floorY() - 4) fall = { v: 0 };
+        targetX = x;
+        restUntil = 0;
+      } else if (!isParked && !drag && (flight ? !flight.park : y < floorY() - 4)) {
+        // Back to normal: she stops flying and drops to the ground.
+        flight = null;
+        fall = { v: 0 };
+      }
     };
     setModeRef.current = setMode;
 
@@ -217,6 +235,38 @@ export function PetPlayground() {
       }
     };
 
+    // ---- dragging the cloud (she rides along if she's on it) ----
+    let cloudDrag: { id: number; offX: number; offY: number } | null = null;
+    const placeCloud = (left: number, top: number) => {
+      const maxLeft = stage.clientWidth - cloud.offsetWidth;
+      const maxTop = stage.clientHeight - cloud.offsetHeight - 50;
+      cloud.style.left = `${Math.round(Math.min(Math.max(0, maxLeft), Math.max(0, left)))}px`;
+      cloud.style.top = `${Math.round(Math.min(Math.max(0, maxTop), Math.max(0, top)))}px`;
+      cloud.style.right = "auto";
+    };
+    const onCloudDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const rect = stage.getBoundingClientRect();
+      cloudDrag = { id: e.pointerId, offX: e.clientX - rect.left - cloud.offsetLeft, offY: e.clientY - rect.top - cloud.offsetTop };
+      cloud.setPointerCapture(e.pointerId);
+      setCloudDragging(true);
+    };
+    const onCloudMove = (e: PointerEvent) => {
+      if (!cloudDrag || e.pointerId !== cloudDrag.id) return;
+      const rect = stage.getBoundingClientRect();
+      placeCloud(e.clientX - rect.left - cloudDrag.offX, e.clientY - rect.top - cloudDrag.offY);
+    };
+    const onCloudUp = (e: PointerEvent) => {
+      if (!cloudDrag || e.pointerId !== cloudDrag.id) return;
+      cloudDrag = null;
+      setCloudDragging(false);
+    };
+    cloud.addEventListener("pointerdown", onCloudDown);
+    cloud.addEventListener("pointermove", onCloudMove);
+    cloud.addEventListener("pointerup", onCloudUp);
+    cloud.addEventListener("pointercancel", onCloudUp);
+
     actor.addEventListener("pointerdown", onDown);
     actor.addEventListener("pointermove", onMove);
     actor.addEventListener("pointerup", onUp);
@@ -227,6 +277,7 @@ export function PetPlayground() {
 
     // Keep her in bounds, and on her seat, when the stage changes size.
     const ro = new ResizeObserver(() => {
+      if (cloud.style.right === "auto") placeCloud(cloud.offsetLeft, cloud.offsetTop);
       if (isParked && !flight) {
         const s = seat();
         x = s.x;
@@ -285,10 +336,18 @@ export function PetPlayground() {
         else if (hover || now < pokeUntil) setSheet("happy");
         else setSheet(now - restUntil > 12000 ? "sleep" : "idle");
       } else if (mode === "waiting") {
-        // Hovers in place, waiting for you.
-        setSheet("flyUp");
-        const lift = 40 + Math.sin(now / 260) * 10;
-        y += (floorY() - lift - y) * Math.min(1, dt * 6);
+        // Flies all over the stage until you come back.
+        fall = null;
+        const top = size() * 0.95 + 50;
+        const low = Math.max(top, floorY() - 50);
+        flyTo(minX + Math.random() * (maxX() - minX), top + Math.random() * (low - top), now, false);
+        const f = flight as Flight | null;
+        if (f) {
+          const dist = Math.hypot(f.toX - f.fromX, f.toY - f.fromY);
+          f.duration = 650 + Math.min(700, dist * 1.3);
+          f.peak = 20 + Math.random() * 30;
+          f.start = now - 0.12 * f.duration; // skip the crouch: she's already airborne
+        }
       } else if (mode === "done") {
         y += (floorY() - y) * Math.min(1, dt * 10);
         setSheet("celebrate");
@@ -301,7 +360,9 @@ export function PetPlayground() {
           setSheet(rests >= NAP_AFTER ? "sleep" : "idle");
         } else if (Math.abs(targetX - x) < 2) {
           if (mode === "working") {
-            targetX = minX + Math.random() * (maxX() - minX);
+            // Laps: run to the far side, then back.
+            const mid = (minX + maxX()) / 2;
+            targetX = x < mid ? maxX() - Math.random() * 40 : minX + Math.random() * 40;
           } else if (!still && flights < rests && Math.random() < 0.35) {
             // Now and then, fly somewhere new instead of walking.
             flights = rests;
@@ -314,8 +375,9 @@ export function PetPlayground() {
           }
         } else {
           const dir = Math.sign(targetX - x);
-          x += dir * Math.min(Math.abs(targetX - x), SPEED * (mode === "working" ? 1.3 : 1) * dt);
-          setSheet(dir > 0 ? "walkRight" : "walkLeft");
+          const running = mode === "working";
+          x += dir * Math.min(Math.abs(targetX - x), (running ? RUN_SPEED : SPEED) * dt);
+          setSheet(running ? (dir > 0 ? "runRight" : "runLeft") : dir > 0 ? "walkRight" : "walkLeft");
         }
       }
 
@@ -359,6 +421,10 @@ export function PetPlayground() {
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      cloud.removeEventListener("pointerdown", onCloudDown);
+      cloud.removeEventListener("pointermove", onCloudMove);
+      cloud.removeEventListener("pointerup", onCloudUp);
+      cloud.removeEventListener("pointercancel", onCloudUp);
       actor.removeEventListener("pointerdown", onDown);
       actor.removeEventListener("pointermove", onMove);
       actor.removeEventListener("pointerup", onUp);
@@ -372,7 +438,7 @@ export function PetPlayground() {
   const bubble = BUBBLES[mode];
 
   return (
-    <div className="pet-stage" ref={stageRef} data-dragging={dragging || undefined}>
+    <div className="pet-stage" ref={stageRef} data-dragging={dragging || undefined} data-cloud-dragging={cloudDragging || undefined}>
       <p className="pet-stage__hint">{parked ? "Drag her off the cloud" : "Drag her onto her cloud"}</p>
 
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -404,7 +470,7 @@ export function PetPlayground() {
         ))}
       </div>
       <p className="sr-only" aria-live="polite">
-        {mode === "working" ? "She's walking: an agent is working." : mode === "waiting" ? "She's flying up: an agent needs you." : mode === "done" ? "She's celebrating: the agent finished." : ""}
+        {mode === "working" ? "She's running: an agent is working." : mode === "waiting" ? "She's flying around: an agent needs you." : mode === "done" ? "She's celebrating: the agent finished." : ""}
       </p>
     </div>
   );

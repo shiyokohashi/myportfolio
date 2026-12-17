@@ -108,7 +108,7 @@ export type WorkCopy = {
   problem?: string;
   howItWorks: [string, string, string];
   outcome: string;
-  research: { headline: string; takeaway: string; body?: string };
+  research?: { headline: string; takeaway: string; body?: string };
   /** Headline for the "Approach" part (the old page's later paragraphs). */
   approach?: string;
   process?: string;
@@ -202,21 +202,22 @@ export function caseStudyFromWork(work: PortfolioWork, copy?: WorkCopy): CaseStu
     },
     metrics: [],
     acts: [
-      {
-        title: "Discovery",
+      // A project with written copy but no research section skips Discovery.
+      ...(copy && !copy.research ? [] : [{
+        title: "Discovery" as const,
         chapters: [
           {
             label: "Research",
-            headline: copy?.research.headline ?? todo(`A headline for what you learned before designing ${name}`),
-            takeaway: copy?.research.takeaway ?? todo("One sentence: what you looked at or who you talked to, and what it led to."),
+            headline: copy?.research?.headline ?? todo(`A headline for what you learned before designing ${name}`),
+            takeaway: copy?.research?.takeaway ?? todo("One sentence: what you looked at or who you talked to, and what it led to."),
             body: copy
-              ? copy.research.body
+              ? copy.research?.body
                 ? [copy.research.body]
                 : undefined
               : [todo("The research, references or brief behind the work. Add real quotes if you have them.")],
           },
         ],
-      },
+      }]),
       { title: "Design", chapters: design },
       {
         title: "Impact",
