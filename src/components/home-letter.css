@@ -1,0 +1,385 @@
+/* Homepage contact: an envelope, the letter inside it, and the paper plane. */
+
+.home-letter {
+  --env-w: min(540px, 86vw);
+  --env-h: calc(var(--env-w) * 0.648);
+  --letter-w: min(430px, 78vw);
+  --letter-h: max(calc(var(--letter-w) * 1.294), 440px);
+  /* How much of the letter stays tucked in while it's being written. */
+  --tuck: 46px;
+  --open-ms: 1150ms;
+  position: relative;
+  z-index: 40;
+  overflow: clip;
+  padding-block: clamp(5rem, 12vh, 8rem) clamp(5rem, 12vh, 8rem);
+  background: #fbfbfd;
+}
+
+/* Makes room above the envelope for the letter to rise into. */
+.envelope-space {
+  padding-top: clamp(2.5rem, 7vh, 4.5rem);
+  transition: padding-top 700ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.envelope-space.is-out {
+  padding-top: calc(var(--letter-h) + 2rem);
+}
+
+.envelope {
+  position: relative;
+  width: var(--env-w);
+  height: var(--env-h);
+  margin-inline: auto;
+  perspective: 1400px;
+  perspective-origin: 50% 20%;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope:has(.envelope__open:hover) {
+  transform: translateY(-5px) rotate(-0.6deg);
+}
+
+.envelope__back,
+.envelope__pocket,
+.envelope__slot,
+.envelope__open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.envelope__back {
+  overflow: hidden;
+  border-radius: 5px;
+  background: #cdbf9f;
+  box-shadow:
+    0 1px 2px rgb(40 30 20 / 0.2),
+    0 10px 18px -6px rgb(40 30 20 / 0.24),
+    0 30px 50px -18px rgb(40 30 20 / 0.28);
+}
+
+.envelope__back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(30 18 10 / 0.5), rgb(30 18 10 / 0.2) 40%);
+}
+
+.envelope__lining {
+  object-fit: cover;
+}
+
+/* ---- Flap ---- */
+
+.envelope__flap {
+  --tip: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%);
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 62%;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  /* Closing waits for the letter to go back in first. */
+  transition:
+    transform 480ms cubic-bezier(0.65, 0, 0.35, 1) 560ms,
+    z-index 0s 800ms;
+  pointer-events: none;
+}
+
+.envelope.is-open .envelope__flap {
+  z-index: 1;
+  transform: rotateX(180deg);
+  transition:
+    transform 480ms cubic-bezier(0.65, 0, 0.35, 1),
+    z-index 0s 240ms;
+}
+
+.envelope__flap-outside,
+.envelope__flap-inside {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.envelope__flap-outside {
+  filter: drop-shadow(0 2px 3px rgb(74 56 34 / 0.34));
+}
+
+.envelope__flap-outside > div,
+.envelope__flap-inside > div {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--tip);
+  background: linear-gradient(180deg, #eadfc7, #f2e9d6);
+}
+
+.envelope__flap-inside {
+  transform: rotateX(180deg);
+}
+
+/* Upside down relative to the outside, so the fold is along its bottom edge. */
+.envelope__flap-inside > div {
+  transform: scaleY(-1);
+}
+
+.envelope__flap-inside .envelope__lining {
+  transform: scaleY(-1);
+  /* A margin of plain paper around the lining, like a real one. */
+  clip-path: polygon(50% 8%, 96% 100%, 4% 100%);
+}
+
+.envelope__stamp {
+  position: absolute;
+  bottom: -13%;
+  left: 50%;
+  width: 16.5%;
+  padding: 1.1%;
+  backface-visibility: hidden;
+  background: #fffdf8;
+  /* Perforated edge. */
+  --hole: 4px;
+  mask:
+    radial-gradient(circle, transparent 1.7px, #000 2px) calc(var(--hole) * -1) calc(var(--hole) * -1) / calc(var(--hole) * 2) calc(var(--hole) * 2) round,
+    linear-gradient(#000 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat;
+  transform: translate(-50%, 0) translateZ(0.5px) rotate(4deg);
+}
+
+.envelope__stamp img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Letter ---- */
+
+/* Hides whatever is below the envelope's bottom edge; open on the other sides. */
+.envelope__slot {
+  z-index: 2;
+  clip-path: inset(-200vh -20vw 0 -20vw);
+  pointer-events: none;
+}
+
+.letter {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: var(--letter-w);
+  height: var(--letter-h);
+  margin-left: calc(var(--letter-w) / -2);
+  padding: 2.25rem 2.25rem calc(var(--tuck) + 1.25rem);
+  background: #fffdf8;
+  box-shadow: 0 1px 2px rgb(40 30 20 / 0.14), 0 8px 22px -8px rgb(40 30 20 / 0.24);
+  transform: translateY(0);
+  transition: transform 620ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.envelope.is-open .letter {
+  transform: translateY(calc(-1 * (var(--letter-h) - var(--tuck) + 10px)));
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1) 400ms;
+  pointer-events: auto;
+}
+
+[data-stage="lifting"] .envelope.is-open .letter,
+[data-stage="flying"] .envelope.is-open .letter {
+  transform: translateY(calc(-1 * (var(--letter-h) + 18px)));
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-stage="flying"] .letter {
+  visibility: hidden;
+}
+
+/* It flew off, so there's no letter to slide back in. */
+[data-stage="sent"] .letter {
+  visibility: hidden;
+  transition: none;
+}
+
+.letter__greeting {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: rgb(24 24 27);
+}
+
+.letter textarea,
+.letter input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  /* Phones zoom in on fields with smaller text than this. */
+  font-size: 1rem;
+  line-height: 1.75rem;
+  color: rgb(39 39 42);
+  outline: none;
+}
+
+.letter ::placeholder {
+  color: rgb(113 113 122);
+  opacity: 1;
+}
+
+.letter__message {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.75rem;
+  resize: none;
+  scrollbar-width: thin;
+  caret-color: #b3261e;
+}
+
+.letter__from {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  color: rgb(39 39 42);
+}
+
+.letter__from input {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 1px solid rgb(24 24 27 / 0.2);
+}
+
+.letter__from input:focus {
+  border-bottom-color: rgb(24 24 27);
+}
+
+.letter__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  transition: opacity 200ms;
+}
+
+[data-stage="lifting"] .letter__actions {
+  opacity: 0;
+}
+
+.letter__close {
+  min-height: 44px;
+  color: rgb(82 82 91);
+  cursor: pointer;
+}
+
+.letter__close:hover {
+  color: rgb(24 24 27);
+}
+
+.letter__missing {
+  flex: 1;
+  text-align: right;
+  line-height: 1.3;
+  color: #a3221b;
+}
+
+.letter__send {
+  flex: none;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 3px;
+  background: rgb(24 24 27);
+  color: #fffdf8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms;
+}
+
+.letter__send:hover {
+  background: rgb(63 63 70);
+}
+
+/* ---- Front of the envelope ---- */
+
+.envelope__pocket {
+  z-index: 3;
+  border-radius: 0 0 5px 5px;
+  pointer-events: none;
+}
+
+.envelope__open {
+  z-index: 5;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.envelope__open:focus-visible,
+.letter button:focus-visible,
+.home-letter__links :is(a, button):focus-visible {
+  outline: 2px solid rgb(24 24 27 / 0.7);
+  outline-offset: 4px;
+}
+
+/* ---- Below the envelope ---- */
+
+.home-letter__foot {
+  margin-top: 2.75rem;
+  font-size: 0.9375rem;
+  text-align: center;
+  color: rgb(82 82 91);
+}
+
+.home-letter__status {
+  text-wrap: balance;
+  outline: none;
+}
+
+.home-letter__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.75rem;
+  margin-top: 0.5rem;
+}
+
+.home-letter__links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: rgb(24 24 27);
+  text-decoration: underline;
+  text-decoration-color: rgb(24 24 27 / 0.25);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.home-letter__links :is(a, button):hover {
+  text-decoration-color: currentColor;
+}
+
+.letter-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .letter {
+    padding: 1.5rem 1.375rem calc(var(--tuck) + 0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope,
+  .envelope-space,
+  .envelope__flap,
+  .envelope.is-open .envelope__flap,
+  .letter,
+  .envelope.is-open .letter {
+    transition: none;
+  }
+}

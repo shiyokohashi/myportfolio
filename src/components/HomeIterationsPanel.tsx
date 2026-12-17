@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import {
   HOME_ITERATIONS,
@@ -85,7 +86,12 @@ function IterationRow({ iteration }: { iteration: HomeIteration }) {
   );
 }
 
-export function HomeIterationsPanel({ variant = "default" }: { variant?: "default" | "desktop" }) {
+export function HomeIterationsPanel({
+  variant = "default",
+}: {
+  /** desktop: in the corner of a desktop. page: a plain link in the page's flow. */
+  variant?: "default" | "desktop" | "page";
+}) {
   const isDesktop = variant === "desktop";
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
@@ -115,13 +121,16 @@ export function HomeIterationsPanel({ variant = "default" }: { variant?: "defaul
         className={cn(
           isDesktop
             ? "desktop-iterations-trigger"
-            : "absolute bottom-[clamp(1rem,3vw,1.5rem)] right-[clamp(1rem,3vw,1.5rem)] z-[2] border-0 bg-transparent p-0 font-sans text-[10px] font-medium tracking-[0.02em] text-zinc-500 transition hover:text-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus-visible:ring-offset-2",
+            : variant === "page"
+              ? "border-0 bg-transparent p-0 font-sans text-xs text-zinc-500 underline decoration-zinc-300 underline-offset-[3px] transition hover:text-zinc-800 hover:decoration-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus-visible:ring-offset-2"
+              : "absolute bottom-[clamp(1rem,3vw,1.5rem)] right-[clamp(1rem,3vw,1.5rem)] z-[2] border-0 bg-transparent p-0 font-sans text-[10px] font-medium tracking-[0.02em] text-zinc-500 transition hover:text-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus-visible:ring-offset-2",
         )}
       >
         See past iterations
       </button>
 
-      {open ? (
+      {/* On <body>: inside the scaled MacBook display, "fixed" would mean the display. */}
+      {open ? createPortal(
         <div
           className={cn(
             "fixed inset-0 flex items-end justify-center bg-black/30 p-4 backdrop-blur-[1px] sm:items-center",
@@ -133,7 +142,7 @@ export function HomeIterationsPanel({ variant = "default" }: { variant?: "defaul
           aria-labelledby="home-iterations-title"
         >
           <div
-            className="max-h-[min(88vh,720px)] w-full max-w-lg overflow-y-auto rounded-xl border border-zinc-200/80 bg-[#faf9f7] p-5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.35)] sm:p-6"
+            className="max-h-[min(88vh,720px)] w-full max-w-lg overflow-y-auto rounded-xl border border-zinc-200/80 bg-[#fbfbfd] p-5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.35)] sm:p-6"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-5 flex items-start justify-between gap-4">
@@ -166,7 +175,8 @@ export function HomeIterationsPanel({ variant = "default" }: { variant?: "defaul
               ))}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );

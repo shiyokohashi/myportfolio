@@ -7,7 +7,7 @@ export const HOME_INTRO = {
   positioning:
     "Designer building brands, identities & digital experiences.",
   proof:
-    "Currently: leading creative & marketing at Triton Trading Group, creating community as an Adobe Student Ambassador, and studying Cognitive Science & Design at UC San Diego.",
+    "Currently: leading creative & marketing at Triton Finance Group, creating community as an Adobe Student Ambassador, and studying Cognitive Science & Design at UC San Diego.",
   primaryCta: {
     label: "Email",
     href: `mailto:${ABOUT.connect.email}`,
@@ -59,7 +59,7 @@ export const HOME_SELECTED_WORK = {
       featured: true,
     },
     {
-      title: "Triton Trading Group",
+      title: "Triton Finance Group",
       roles: "Brand · Marketing · Creative Direction",
       blurb:
         "700+ followers, 200+ applications, and a 3,400% reach lift to 250K monthly views.",

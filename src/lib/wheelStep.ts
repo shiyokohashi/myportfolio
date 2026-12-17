@@ -15,15 +15,23 @@ const MIN_TRAVEL_PX = 30;
  * flicks are unchanged.
  *
  * `getHeight` returns the gallery's height: it starts at 0 and the desktop follows.
+ * `getNext`, if given, is where the section under the desktop sits. Scrolling down
+ * into it is free; one gesture up from it goes back to the desktop.
  */
-export function addWheelStep(getHeight: () => number) {
+export function addWheelStep(getHeight: () => number, getNext?: () => number | null) {
   let endTimer = 0;
   let restTimer = 0;
   // Where the page last settled, or is being sent. Browsers can scroll before
   // the wheel event arrives, so scrollY at that point is already too late.
   let restY = window.scrollY;
   let targetY: number | null = null;
-  let gesture: { fromDesktop: boolean; travel: number; notched: boolean; scrolled: boolean } | null = null;
+  let gesture: {
+    fromDesktop: boolean;
+    fromNext: boolean;
+    travel: number;
+    notched: boolean;
+    scrolled: boolean;
+  } | null = null;
 
   const onScroll = () => {
     if (gesture) gesture.scrolled = true;
@@ -50,9 +58,23 @@ export function addWheelStep(getHeight: () => number) {
     if (!height) return;
     if (!ended.notched && Math.abs(ended.travel) < MIN_TRAVEL_PX) return;
 
-    // Only up from the desktop or down from the gallery.
     const up = ended.travel < 0;
-    if (ended.travel === 0 || up !== ended.fromDesktop) return;
+    if (ended.travel === 0) return;
+
+    // Up from the next thing: back to the desktop, unless the gesture already got there.
+    if (ended.fromNext) {
+      if (!up || window.scrollY <= height + 1) return;
+      restY = height;
+      targetY = height;
+      window.scrollTo({ top: height, behavior: scrollBehavior() });
+      return;
+    }
+
+    // Down from the desktop is free scrolling.
+    if (ended.fromDesktop && !up) return;
+
+    // Otherwise only up from the desktop or down from the gallery.
+    if (up !== ended.fromDesktop) return;
     const top = up ? 0 : height;
     if (up ? window.scrollY <= 1 : window.scrollY >= height - 1) return;
 
@@ -68,9 +90,14 @@ export function addWheelStep(getHeight: () => number) {
 
     if (!gesture) {
       const height = getHeight();
-      // Below the desktop, scrolling is free.
-      if (!height || restY > height + 1) return;
-      gesture = { fromDesktop: restY > height / 2, travel: 0, notched: false, scrolled: false };
+      if (!height) return;
+      // Between the desktop and the section under it, up goes back to the desktop.
+      // Loose, since pictures loading in can shift the page a little.
+      const next = getNext?.() ?? null;
+      const fromNext = next !== null && restY > height + 1 && restY < next + window.innerHeight / 4;
+      // Below that, scrolling is free.
+      if (restY > height + 1 && !fromNext) return;
+      gesture = { fromDesktop: !fromNext && restY > height / 2, fromNext, travel: 0, notched: false, scrolled: false };
     }
 
     // macOS reports a slow notch as only a few pixels, but wheelDelta (or line

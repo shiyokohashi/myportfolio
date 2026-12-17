@@ -1,0 +1,158 @@
+/* Homepage MacBook. Everything is measured against --screen, the width of the display. */
+
+.mac-desk {
+  position: relative;
+  z-index: 30;
+  overflow: hidden;
+  padding: 28px 0 72px;
+  background: #fbfbfd;
+}
+
+/* Lines up with the computer's right edge; it shares the computer's measurements below. */
+.mac-desk__below {
+  margin: 22px auto 0;
+  text-align: right;
+}
+
+.mac,
+.mac-desk__below {
+  /* The whole display fits one screen, with a little wall showing below it. */
+  --screen: min(calc(100vw - 96px), calc((100vh - 72px) / 0.65));
+  --screen: min(calc(100vw - 96px), calc((100svh - 72px) / 0.65));
+  --screen-h: calc(var(--screen) * 0.625);
+  --bezel: calc(var(--screen) * 0.0125);
+  --lid: calc(var(--screen) + 2 * var(--bezel));
+  /* Two lengths in, a plain number out. */
+  --mac-scale: tan(atan2(var(--screen), 1200px));
+  position: relative;
+  width: var(--lid);
+  margin-inline: auto;
+}
+
+.mac__lid {
+  position: relative;
+  z-index: 1;
+  padding: var(--bezel);
+  border-radius: calc(var(--screen) * 0.02);
+  background: #0b0b0c;
+  /* The aluminium edge around the glass. */
+  box-shadow:
+    0 0 0 1px #2a2a2c,
+    0 0 0 3px #b9babd,
+    0 0 0 3.5px #8d8e92,
+    0 18px 36px -10px rgb(40 30 20 / 0.35);
+}
+
+.mac__screen {
+  position: relative;
+  width: var(--screen);
+  height: var(--screen-h);
+  overflow: hidden;
+  /* Keeps the desktop's layers under the notch. */
+  isolation: isolate;
+  border-radius: calc(var(--screen) * 0.009);
+  background: #c8c4bc;
+}
+
+.mac__display {
+  width: 1200px;
+  height: 750px;
+  transform: scale(var(--mac-scale));
+  transform-origin: 0 0;
+}
+
+/* The desktop was written to fill the window; here it fills the display. */
+.mac__display .desktop-shell {
+  height: 100%;
+  min-height: 0;
+}
+
+/* The icons start below the camera notch, clear of the notes line drawn across the top. */
+.mac__display .desktop-shell__canvas {
+  height: calc(100% - 30px);
+  min-height: 0;
+  margin-top: 30px;
+  padding: 0;
+}
+
+.mac__notch {
+  position: absolute;
+  top: calc(var(--bezel) - 1px);
+  left: 50%;
+  z-index: 2;
+  width: calc(var(--screen) * 0.115);
+  height: calc(var(--screen) * 0.021);
+  border-radius: 0 0 calc(var(--screen) * 0.007) calc(var(--screen) * 0.007);
+  background: #0b0b0c;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.mac__notch::after {
+  content: "";
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  width: calc(var(--screen) * 0.0055);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #35425a, #14161c 70%);
+  transform: translateX(-50%);
+}
+
+/* ---- Close-up for phones, portrait tablets and very short windows. ---- */
+
+@media (max-width: 900px), (max-height: 560px) {
+  .mac-desk {
+    padding: 12px 0 56px;
+  }
+
+  .mac,
+  .mac-desk__below {
+    --bezel: 9px;
+    --screen: calc(100vw - 2 * var(--bezel) - 14px);
+    --screen-h: max(540px, calc(100vh - 12px - 2 * var(--bezel) - 28px));
+    --screen-h: max(540px, calc(100svh - 12px - 2 * var(--bezel) - 28px));
+  }
+
+  .mac__lid {
+    border-radius: 18px;
+  }
+
+  .mac__screen {
+    border-radius: 9px;
+  }
+
+  .mac__display {
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  /* Under the dock, which is nearly as wide as the screen here. */
+  .mac__display .desktop-iterations-trigger {
+    right: 14px;
+    bottom: 7px;
+  }
+
+  .mac__notch {
+    width: 104px;
+    height: 20px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .mac__notch::after {
+    width: 6px;
+  }
+}
+
+/* Matches the icon grid in DesktopShell: the welcome card sits below it. */
+@media (max-width: 640px) {
+  .mac__display .desktop-welcome-layer {
+    align-items: flex-end;
+  }
+
+  .mac__display .desktop-window--welcome {
+    max-height: 150px;
+  }
+}

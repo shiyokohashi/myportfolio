@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
 import localFont from "next/font/local";
 
 import { ScrollChrome } from "@/components/ScrollChrome";
@@ -10,30 +9,17 @@ import { cn } from "@/lib/utils";
 
 import "./globals.css";
 
-/** Display / headings — Analogist (single cut; bold synthesizes for legibility). */
-const analogist = localFont({
-  src: [
-    {
-      path: "../fonts/Analogist.otf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../fonts/Analogist.otf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-analogist",
+/**
+ * Display / headings: Scral Serif (OFL, see src/fonts/OFL-ScralSerif.txt). It has one
+ * weight; naming the whole range stops browsers from faking a bold.
+ */
+const scralSerif = localFont({
+  src: "../fonts/ScralSerif-Regular.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-scral-serif",
   display: "swap",
   adjustFontFallback: "Times New Roman",
-});
-
-/** Clean UI / body sans. */
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
 });
 
 export const metadata: Metadata = {
@@ -53,11 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(
-        "h-full overflow-x-hidden antialiased",
-        analogist.variable,
-        manrope.variable,
-      )}
+      className={cn("h-full overflow-x-hidden antialiased", scralSerif.variable)}
     >
       <body className="relative min-h-full overflow-x-hidden bg-transparent font-sans text-zinc-900 antialiased">
         <HorseSpeedProvider>

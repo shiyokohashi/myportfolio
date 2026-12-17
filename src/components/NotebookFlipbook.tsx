@@ -20,7 +20,7 @@ const TILTS = [-1.2, 0.9, -0.6, 1.1, -0.8];
 
 function Print({ print }: { print: NotebookPrint }) {
   const piece = print.video ? (
-    // Started by the flipbook once cloned; see startLoops().
+    // Started by the flipbook once cloned; see loadWhenSeen().
     <video
       src={print.video}
       poster={print.image}
@@ -32,6 +32,7 @@ function Print({ print }: { print: NotebookPrint }) {
   ) : (
     // eslint-disable-next-line @next/next/no-img-element -- cloned into the flipbook DOM
     <img
+      loading="lazy"
       src={print.image}
       alt={print.alt}
       draggable={false}
@@ -72,7 +73,7 @@ function PageFace({ page, index }: { page: NotebookPage; index: number }) {
               {group.map((line) => {
                 const style = { marginLeft: `${line.x * 100}%`, width: `${line.w * 100}%` };
                 // eslint-disable-next-line @next/next/no-img-element -- cloned into the flipbook DOM
-                const img = <img src={line.image} alt={line.alt} draggable={false} />;
+                const img = <img loading="lazy" src={line.image} alt={line.alt} draggable={false} />;
                 return line.href ? (
                   <a
                     key={line.image}
@@ -117,7 +118,7 @@ function PageFace({ page, index }: { page: NotebookPage; index: number }) {
               {row.map((item) => {
                 const style = { aspectRatio: item.ratio, ["--nb-tilt" as string]: `${TILTS[n++ % TILTS.length]}deg` };
                 return item.video ? (
-                  // Started by the flipbook once cloned; see startLoops().
+                  // Started by the flipbook once cloned; see loadWhenSeen().
                   <video
                     key={item.video}
                     src={item.video}
@@ -131,6 +132,7 @@ function PageFace({ page, index }: { page: NotebookPage; index: number }) {
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element -- cloned into the flipbook DOM
                   <img
+                    loading="lazy"
                     key={item.image}
                     src={item.image}
                     alt={item.alt}
@@ -155,7 +157,7 @@ function PageFace({ page, index }: { page: NotebookPage; index: number }) {
         <div className="nb-stack">
           {page.image ? (
             // eslint-disable-next-line @next/next/no-img-element -- cloned into the flipbook DOM
-            <img src={page.image} alt={page.alt ?? ""} draggable={false} className="nb-stack-sketch" />
+            <img loading="lazy" src={page.image} alt={page.alt ?? ""} draggable={false} className="nb-stack-sketch" />
           ) : null}
           {Array.isArray(page.print) ? (
             <div className="nb-print-row">
@@ -177,6 +179,7 @@ function PageFace({ page, index }: { page: NotebookPage; index: number }) {
       {page.image ? (
         // eslint-disable-next-line @next/next/no-img-element -- cloned into the flipbook DOM
         <img
+          loading="lazy"
           src={page.image}
           alt={page.alt ?? ""}
           draggable={false}
@@ -193,17 +196,55 @@ function PageFace({ page, index }: { page: NotebookPage; index: number }) {
 }
 
 /**
- * React sets `muted` as a property, which cloneNode drops — so cloned clips are
- * configured and started here instead of relying on autoplay attributes.
+ * Pictures and clips wait until they're needed. The open spread loads at once; the
+ * rest follow when the book comes on screen, so pages are ready before they're turned.
+ *
+ * React sets `muted` as a property, which cloneNode drops, so cloned clips are
+ * configured here instead of relying on autoplay attributes. Each plays only while
+ * its page is showing.
  */
-function startLoops(root: HTMLElement) {
-  for (const video of Array.from(root.querySelectorAll<HTMLVideoElement>("video[data-loop]"))) {
+function loadWhenSeen(root: HTMLElement) {
+  const clips = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const video = target as HTMLVideoElement;
+      if (isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }
+  });
+  for (const video of root.querySelectorAll<HTMLVideoElement>("video[data-loop]")) {
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
-    video.preload = "auto";
-    video.play().catch(() => {});
+    clips.observe(video);
   }
+
+  // Until page-flip stacks them, every page is laid out in full and even lazy
+  // pictures would load, so the later ones give up their address for now.
+  const waiting = Array.from(root.children)
+    .slice(2)
+    .flatMap((leaf) => Array.from(leaf.querySelectorAll("img")));
+  for (const image of waiting) {
+    image.dataset.src = image.src;
+    image.removeAttribute("src");
+  }
+
+  const book = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    book.disconnect();
+    for (const image of waiting) {
+      image.loading = "eager";
+      image.src = image.dataset.src!;
+    }
+  });
+
+  return {
+    /** Call once the pages are stacked and the book has its real size. */
+    start: () => book.observe(root),
+    stop: () => {
+      clips.disconnect();
+      book.disconnect();
+    },
+  };
 }
 
 /** Open notebook with draggable page-curl flips (StPageFlip). */
@@ -226,7 +267,7 @@ export function NotebookFlipbook({ className }: { className?: string }) {
     host.className = "nb-book";
     for (const child of Array.from(template.children)) host.appendChild(child.cloneNode(true));
     mount.appendChild(host);
-    startLoops(host);
+    const loading = loadWhenSeen(host);
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -252,10 +293,12 @@ export function NotebookFlipbook({ className }: { className?: string }) {
       });
       flip.loadFromHTML(host.querySelectorAll<HTMLElement>(".nb-leaf"));
       flipRef.current = flip;
+      loading.start();
     });
 
     return () => {
       cancelled = true;
+      loading.stop();
       flipRef.current?.destroy();
       flipRef.current = null;
       host.remove();

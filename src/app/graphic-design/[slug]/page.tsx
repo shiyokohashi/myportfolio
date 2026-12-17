@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { BrisbaneCaseStudy } from "@/components/BrisbaneCaseStudy";
-import { WorkDetail } from "@/components/WorkDetail";
+import { CaseStudyPage } from "@/components/CaseStudyPage";
+import { getCaseStudy } from "@/data/case-studies";
 import { GRAPHIC_DESIGN } from "@/data/graphic-design";
 import { getWorkBySlug, getWorkSlugs, getAdjacentWorks } from "@/lib/portfolio";
 
@@ -22,11 +22,5 @@ export default async function GraphicDesignWorkPage({
   if (!work) notFound();
 
   const { prev, next } = getAdjacentWorks(GRAPHIC_DESIGN, slug);
-  const nav = { prev, next, navBasePath: "/graphic-design" as const };
-
-  if (slug === "brisbane-2032") {
-    return <BrisbaneCaseStudy work={work} {...nav} />;
-  }
-
-  return <WorkDetail work={work} {...nav} />;
+  return <CaseStudyPage study={getCaseStudy(work)} prev={prev} next={next} navBasePath="/graphic-design" />;
 }

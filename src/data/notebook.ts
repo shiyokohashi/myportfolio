@@ -239,7 +239,7 @@ const PROJECTS: NotebookProject[] = [
     },
   },
   {
-    name: "TTG Recruitment",
+    name: "TFG Recruitment",
     href: "/graphic-design/triton-trading-group",
     sketch: {
       image: "/images/notebook/ttg-recruitment.webp",

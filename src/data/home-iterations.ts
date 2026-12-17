@@ -13,9 +13,18 @@ export type HomeIteration = {
 
 export const HOME_ITERATIONS: HomeIteration[] = [
   {
+    id: "macbook-letter",
+    title: "MacBook desktop with a letter",
+    badge: "Previous",
+    description:
+      "The desktop on a MacBook screen, my paintings, the notebook, and a \"Let's talk\" envelope at the bottom that folds into a paper airplane.",
+    image: "/images/home-iterations/macbook-letter.png",
+    liveHref: "/lab/home/letter",
+    liveLabel: "Try live",
+  },
+  {
     id: "glass-corridor",
     title: "Glass horse corridor",
-    badge: "Previous",
     description:
       "The last live homepage — a 3D horse galloping through a glass corridor. Scroll to fade into the rest of the page.",
     video: "/videos/glass-corridor.mov",

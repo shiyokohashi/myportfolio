@@ -13,8 +13,8 @@ import { useSmoothBackgroundSaturation } from "@/hooks/useSmoothBackgroundSatura
  */
 export function VideoBackground() {
   const pathname = usePathname();
-  const showGrassBackground =
-    pathname === "/" || pathname.startsWith("/lab/home/");
+  // Not on "/", where the page covers it completely.
+  const showGrassBackground = pathname.startsWith("/lab/home/");
   const { speedRef } = useHorseSpeed();
   const videoRef = useRef<HTMLVideoElement>(null);
 

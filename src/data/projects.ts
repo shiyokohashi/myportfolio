@@ -3,6 +3,19 @@ import type { PortfolioWork } from "@/types/portfolio";
 /** Webdev & Apps — the /projects archive. Branding work lives in graphic-design.ts. */
 export const PROJECTS: PortfolioWork[] = [
   {
+    slug: "plore",
+    title: "plore",
+    summary: "A weekly bucket list of real-world challenges for your friend group.",
+    description: ["A weekly bucket list of real-world challenges for your friend group."],
+    role: "Ideation, research & presentation",
+    tags: ["Mobile", "Social computing", "Research"],
+    thumbnail: "/images/home-selected/plore.webp",
+    mediaAspect: { width: 1280, height: 800 },
+    externalUrl: "https://plore-ivory.vercel.app/",
+    // The page itself is CaseStudyPage with src/data/case-studies/plore.ts.
+    sections: [],
+  },
+  {
     slug: "scral",
     title: "scral",
     summary:

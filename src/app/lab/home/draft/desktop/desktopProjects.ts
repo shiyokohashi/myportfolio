@@ -3,10 +3,9 @@ import { getCarouselDisplaySrc, getVideoPoster, isVideoSrc } from "@/lib/media";
 
 export type DesktopProjectId =
   | "aeon"
-  | "graduaid"
-  | "imployed"
   | "triton-trading-group"
-  | "brisbane-2032";
+  | "brisbane-2032"
+  | "plore";
 
 export type DesktopProjectConfig = {
   id: DesktopProjectId;
@@ -15,6 +14,8 @@ export type DesktopProjectConfig = {
   thumb: string;
   thumbVideo?: string;
   hint: string;
+  /** Opens this address instead of a page on this site. */
+  href?: string;
   iconX: number;
   iconY: number;
   windowX: number;
@@ -34,7 +35,8 @@ function projectThumb(slug: string): string {
 function projectVideoThumb(slug: string): string | undefined {
   const project = findWork(slug);
   if (!project?.thumbnail || !isVideoSrc(project.thumbnail)) return undefined;
-  return project.thumbnail;
+  // The first seconds at icon size: the full videos run to 42 MB.
+  return project.thumbnail.replace("/videos/", "/videos/icons/");
 }
 
 function projectHint(slug: string): string {
@@ -49,8 +51,8 @@ export const DESKTOP_PROJECTS: Record<DesktopProjectId, DesktopProjectConfig> = 
     thumb: projectThumb("aeon"),
     thumbVideo: projectVideoThumb("aeon"),
     hint: projectHint("aeon"),
-    iconX: 56,
-    iconY: 108,
+    iconX: 64,
+    iconY: 116,
     windowX: 88,
     windowY: 72,
     width: 760,
@@ -58,45 +60,14 @@ export const DESKTOP_PROJECTS: Record<DesktopProjectId, DesktopProjectConfig> = 
     minWidth: 420,
     minHeight: 320,
   },
-  graduaid: {
-    id: "graduaid",
-    label: "Graduaid",
-    slug: "graduaid",
-    thumb: projectThumb("graduaid"),
-    hint: projectHint("graduaid"),
-    iconX: 228,
-    iconY: 196,
-    windowX: 160,
-    windowY: 96,
-    width: 780,
-    height: 560,
-    minWidth: 440,
-    minHeight: 320,
-  },
-  imployed: {
-    id: "imployed",
-    label: "Imployed",
-    slug: "imployed",
-    thumb: projectThumb("imployed"),
-    thumbVideo: projectVideoThumb("imployed"),
-    hint: projectHint("imployed"),
-    iconX: 88,
-    iconY: 292,
-    windowX: 120,
-    windowY: 148,
-    width: 760,
-    height: 540,
-    minWidth: 420,
-    minHeight: 320,
-  },
   "triton-trading-group": {
     id: "triton-trading-group",
-    label: "Triton Trading",
+    label: "Triton Finance",
     slug: "triton-trading-group",
     thumb: projectThumb("triton-trading-group"),
     hint: projectHint("triton-trading-group"),
-    iconX: 312,
-    iconY: 128,
+    iconX: 228,
+    iconY: 196,
     windowX: 200,
     windowY: 64,
     width: 740,
@@ -110,8 +81,8 @@ export const DESKTOP_PROJECTS: Record<DesktopProjectId, DesktopProjectConfig> = 
     slug: "brisbane-2032",
     thumb: projectThumb("brisbane-2032"),
     hint: projectHint("brisbane-2032"),
-    iconX: 176,
-    iconY: 408,
+    iconX: 236,
+    iconY: 262,
     windowX: 140,
     windowY: 120,
     width: 760,
@@ -119,6 +90,27 @@ export const DESKTOP_PROJECTS: Record<DesktopProjectId, DesktopProjectConfig> = 
     minWidth: 420,
     minHeight: 320,
   },
+  plore: {
+    id: "plore",
+    label: "plore",
+    slug: "plore",
+    thumb: "/images/projects/plore/thumb.png",
+    hint: "A weekly bucket list of real-world challenges for your friend group.",
+    href: "https://plore-ivory.vercel.app/",
+    iconX: 74,
+    iconY: 562,
+    windowX: 180,
+    windowY: 90,
+    width: 760,
+    height: 540,
+    minWidth: 420,
+    minHeight: 320,
+  },
 };
 
-export const DESKTOP_PROJECT_IDS = Object.keys(DESKTOP_PROJECTS) as DesktopProjectId[];
+/** plore and Triton sit in Selected projects under the desktop, so not on it as well. */
+const OFF_DESKTOP: DesktopProjectId[] = ["plore", "triton-trading-group"];
+
+export const DESKTOP_PROJECT_IDS = (Object.keys(DESKTOP_PROJECTS) as DesktopProjectId[]).filter(
+  (id) => !OFF_DESKTOP.includes(id),
+);

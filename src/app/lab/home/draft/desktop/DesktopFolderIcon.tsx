@@ -1,8 +1,11 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import { useCallback, useRef, useState } from "react";
 
 import { GlassFolder } from "../GlassFolder";
+import { renderedScale } from "@/lib/renderedScale";
+
 import { bindDesktopHoverTip, useDesktopHoverTip } from "./DesktopHoverTip";
 
 const DRAG_THRESHOLD = 5;
@@ -64,6 +67,7 @@ export function DesktopFolderIcon({
     originX: x,
     originY: y,
     pointerId: -1,
+    scale: 1,
   });
 
   const onPointerDown = useCallback(
@@ -77,6 +81,7 @@ export function DesktopFolderIcon({
         originX: x,
         originY: y,
         pointerId: event.pointerId,
+        scale: renderedScale(rootRef.current),
       };
       rootRef.current?.setPointerCapture(event.pointerId);
     },
@@ -95,8 +100,8 @@ export function DesktopFolderIcon({
       dragRef.current.moved = true;
       setIsDragging(true);
       const next = clampPosition(
-        dragRef.current.originX + dx,
-        dragRef.current.originY + dy,
+        dragRef.current.originX + dx / dragRef.current.scale,
+        dragRef.current.originY + dy / dragRef.current.scale,
         boundsWidth,
         boundsHeight,
       );
@@ -123,8 +128,8 @@ export function DesktopFolderIcon({
         const dx = event.clientX - dragRef.current.startX;
         const dy = event.clientY - dragRef.current.startY;
         const next = clampPosition(
-        dragRef.current.originX + dx,
-        dragRef.current.originY + dy,
+        dragRef.current.originX + dx / dragRef.current.scale,
+        dragRef.current.originY + dy / dragRef.current.scale,
         boundsWidth,
         boundsHeight,
       );
@@ -163,7 +168,12 @@ export function DesktopFolderIcon({
         onMouseLeave={tipHandlers.onMouseLeave}
         onPointerDown={tipHandlers.onPointerDown}
       >
-        <GlassFolder peekUrl={peekUrl} size="grid" />
+        <GlassFolder
+          peekUrl={
+            peekUrl ? getImageProps({ src: peekUrl, alt: "", width: 168, height: 124 }).props.src : null
+          }
+          size="grid"
+        />
       </span>
       <span className="desktop-folder-icon__label">{label}</span>
     </div>

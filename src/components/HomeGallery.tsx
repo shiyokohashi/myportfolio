@@ -36,7 +36,6 @@ type HomeGalleryProps = {
 export function HomeGallery({ paintings, children }: HomeGalleryProps) {
   const mainRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLElement>(null);
-  const toGalleryRef = useRef<HTMLButtonElement>(null);
   const [initialLoad, setInitialLoad] = useState(0);
 
   // Client navigation: position against the desktop-first layout before paint.
@@ -90,7 +89,19 @@ export function HomeGallery({ paintings, children }: HomeGalleryProps) {
     observer.observe(gallery);
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("pagehide", flush);
-    const removeWheelStep = addWheelStep(() => gallery.offsetHeight);
+    // Scrolling down from the desktop is free; one gesture up from the selected projects returns to it.
+    const removeWheelStep = addWheelStep(
+      () => gallery.offsetHeight,
+      () => {
+        const next = main.querySelector<HTMLElement>(".home-selected");
+        if (!next?.offsetHeight) return null;
+        const rect = next.getBoundingClientRect();
+        const top = window.scrollY + rect.top;
+        // Taller than the screen: start at its top instead.
+        if (rect.height >= window.innerHeight) return Math.round(top);
+        return Math.round(top + rect.height / 2 - window.innerHeight / 2);
+      },
+    );
 
     return () => {
       stopRestore();
@@ -125,16 +136,10 @@ export function HomeGallery({ paintings, children }: HomeGalleryProps) {
       ?.focus({ preventScroll: true });
   };
 
-  const goToDesktop = () => {
-    mainRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
-    toGalleryRef.current?.focus({ preventScroll: true });
-  };
-
   return (
     <div className="home-stack">
       <div ref={mainRef} id={HOME_MAIN_ID} className="home-stack__main">
         <button
-          ref={toGalleryRef}
           type="button"
           className="home-gallery__skip"
           onClick={goToGallery}
@@ -152,14 +157,7 @@ export function HomeGallery({ paintings, children }: HomeGalleryProps) {
         suppressHydrationWarning
       >
         <PaintingCarousel paintings={paintings} initialLoad={initialLoad} />
-        <div className="home-gallery__bar">
-          <button type="button" className="home-gallery__back" onClick={goToDesktop}>
-            Desktop
-            <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M3 6 8 11 13 6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </div>
+        <div className="home-gallery__bar" />
       </section>
 
       <InlineScript html={homeScrollScript()} />

@@ -2,6 +2,8 @@
 
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 
+import { renderedScale } from "@/lib/renderedScale";
+
 type ResizeEdge = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
 
 type DesktopWindowProps = {
@@ -111,13 +113,14 @@ export function DesktopWindow({
   frameless = false,
   className,
 }: DesktopWindowProps) {
-  const dragRef = useRef({ active: false, startX: 0, startY: 0, originX: x, originY: y });
+  const dragRef = useRef({ active: false, startX: 0, startY: 0, originX: x, originY: y, scale: 1 });
   const resizeRef = useRef({
     active: false,
     edge: "se" as ResizeEdge,
     startX: 0,
     startY: 0,
     origin: { width, height, x, y },
+    scale: 1,
   });
   const [position, setPosition] = useState({ x, y });
   const [size, setSize] = useState({ width, height });
@@ -141,6 +144,7 @@ export function DesktopWindow({
         startY: event.clientY,
         originX: position.x,
         originY: position.y,
+        scale: renderedScale(event.currentTarget),
       };
       event.currentTarget.setPointerCapture(event.pointerId);
     },
@@ -158,8 +162,8 @@ export function DesktopWindow({
   const onTitlePointerMove = useCallback((event: React.PointerEvent<HTMLElement>) => {
     if (!dragRef.current.active) return;
     setPosition({
-      x: dragRef.current.originX + (event.clientX - dragRef.current.startX),
-      y: Math.max(8, dragRef.current.originY + (event.clientY - dragRef.current.startY)),
+      x: dragRef.current.originX + (event.clientX - dragRef.current.startX) / dragRef.current.scale,
+      y: Math.max(8, dragRef.current.originY + (event.clientY - dragRef.current.startY) / dragRef.current.scale),
     });
   }, []);
 
@@ -169,8 +173,8 @@ export function DesktopWindow({
       dragRef.current.active = false;
       event.currentTarget.releasePointerCapture(event.pointerId);
       if (wasActive && onPositionChange) {
-        const nextX = dragRef.current.originX + (event.clientX - dragRef.current.startX);
-        const nextY = Math.max(8, dragRef.current.originY + (event.clientY - dragRef.current.startY));
+        const nextX = dragRef.current.originX + (event.clientX - dragRef.current.startX) / dragRef.current.scale;
+        const nextY = Math.max(8, dragRef.current.originY + (event.clientY - dragRef.current.startY) / dragRef.current.scale);
         onPositionChange(nextX, nextY);
       }
     },
@@ -202,6 +206,7 @@ export function DesktopWindow({
           x: position.x,
           y: position.y,
         },
+        scale: renderedScale(event.currentTarget.parentElement),
       };
       event.currentTarget.setPointerCapture(event.pointerId);
     },
@@ -211,8 +216,8 @@ export function DesktopWindow({
   const onResizePointerMove = useCallback(
     (event: React.PointerEvent<HTMLElement>) => {
       if (!resizeRef.current.active) return;
-      const dx = event.clientX - resizeRef.current.startX;
-      const dy = event.clientY - resizeRef.current.startY;
+      const dx = (event.clientX - resizeRef.current.startX) / resizeRef.current.scale;
+      const dy = (event.clientY - resizeRef.current.startY) / resizeRef.current.scale;
       const next = applyResize(
         resizeRef.current.edge,
         dx,
