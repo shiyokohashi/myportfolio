@@ -71,7 +71,16 @@ export const TRITON_CASE_STUDY: CaseStudy = {
           label: "One system",
           headline: "One look, every channel",
           takeaway:
-            "Work spans the rebrand to TFG, social recaps, portfolio headers, Spring 2026, Fall 2026 and Winter 2027 recruitment, and a tabling banner — designed to stay cohesive from Instagram to LinkedIn to in-person outreach.",
+            "Work spans the rebrand to TFG, social recaps, portfolio headers, Winter 2027, Fall 2026 and Spring 2026 recruitment, and a tabling banner — designed to stay cohesive from Instagram to LinkedIn to in-person outreach.",
+        },
+        {
+          label: "Sketches",
+          headline: "Lettered by hand first",
+          takeaway:
+            "The monogram started as a notebook page of T, F and G lettering: some built around a trident, most working out how the three letters could share one stem.",
+          media: [
+            { src: `${IMG}/rebrand/sketches.webp`, alt: "Notebook page of hand-drawn TFG monogram explorations", caption: "Early monogram sketches, from my notebook.", width: 1224, height: 1560 },
+          ],
         },
         {
           label: "Rebrand",
@@ -85,16 +94,15 @@ export const TRITON_CASE_STUDY: CaseStudy = {
           ],
         },
         {
-          label: "Spring Recruitment 2026",
-          headline: "WE WANT YOU",
-          takeaway: "Spring 2026 recruitment collateral for info sessions, social, and on-campus outreach.",
-          columns: 3,
+          label: "Winter Recruitment 2027 (preliminary)",
+          headline: "Bullish on this quarter",
+          takeaway: "Early drafts for winter recruitment: a teaser, the info night, and the schedule.",
+          columns: 4,
           media: [
-            poster("recruitment/asset-02.png", "WE WANT YOU poster", "WE WANT YOU: hero graphic for the FP&A track, built around a bold call-to-action.", 1080, 1350),
-            poster("recruitment/asset-03.png", "What we're looking for poster", "What we're looking for: qualifications and expectations for Financial Planning & Analysis applicants.", 1080, 1350),
-            poster("recruitment/asset-05.png", "The cards poster", "The cards: TFG's playing-card motif with market chart imagery.", 1080, 1350),
-            poster("recruitment/asset-01.png", "Recruitment schedule", "Recruitment schedule: tabling, info nights, and invite-only events.", 1275, 1650),
-            poster("recruitment/asset-04.png", "Schedule cards", "Schedule cards: a two-week calendar with QR codes for applications, the website, and Instagram.", 1275, 1650),
+            poster("recruitment-winter-2027/bullish.webp", "Bullish on this quarter teaser", "Bullish on this quarter: the teaser, announcing that recruitment is coming soon.", 1080, 1350),
+            poster("recruitment-winter-2027/info-night.webp", "Info Night poster", "Info Night: business casual, with location and time to come.", 1080, 1350),
+            poster("recruitment-winter-2027/schedule-newspaper.webp", "Recruitment schedule newspaper poster", "Recruitment schedule: the announcement, as a newspaper headline.", 1080, 1350),
+            poster("recruitment-winter-2027/schedule.webp", "Winter Recruitment 27 schedule", "The schedule: tabling, socials, the info night, and invite-only stock pitch night and interviews.", 1080, 1350),
           ],
         },
         {
@@ -116,25 +124,16 @@ export const TRITON_CASE_STUDY: CaseStudy = {
           ],
         },
         {
-          label: "Winter Recruitment 2027 (preliminary)",
-          headline: "Bullish on this quarter",
-          takeaway: "Early drafts for winter recruitment: a teaser, the info night, and the schedule.",
-          columns: 4,
+          label: "Spring Recruitment 2026",
+          headline: "WE WANT YOU",
+          takeaway: "Spring 2026 recruitment collateral for info sessions, social, and on-campus outreach.",
+          columns: 3,
           media: [
-            poster("recruitment-winter-2027/bullish.webp", "Bullish on this quarter teaser", "Bullish on this quarter: the teaser, announcing that recruitment is coming soon.", 1080, 1350),
-            poster("recruitment-winter-2027/info-night.webp", "Info Night poster", "Info Night: business casual, with location and time to come.", 1080, 1350),
-            poster("recruitment-winter-2027/schedule-newspaper.webp", "Recruitment schedule newspaper poster", "Recruitment schedule: the announcement, as a newspaper headline.", 1080, 1350),
-            poster("recruitment-winter-2027/schedule.webp", "Winter Recruitment 27 schedule", "The schedule: tabling, socials, the info night, and invite-only stock pitch night and interviews.", 1080, 1350),
-          ],
-        },
-        {
-          label: "One-pager",
-          headline: "The whole club on one page",
-          takeaway: "Mission, divisions, backers and where we're at, on one long page: Fall 2026's version, and a concept for winter.",
-          columns: 2,
-          media: [
-            poster("recruitment-fall-2026/one-pager.webp", "Fall 2026 one-pager", "Fall 2026: Geisel Library on a dark page.", 833, 2000),
-            poster("recruitment-winter-2027/one-pager.webp", "Winter 2027 one-pager concept", "Winter 2027 concept: members on Wall Street, framed by the TFG monogram.", 833, 2000),
+            poster("recruitment/asset-02.png", "WE WANT YOU poster", "WE WANT YOU: hero graphic for the FP&A track, built around a bold call-to-action.", 1080, 1350),
+            poster("recruitment/asset-03.png", "What we're looking for poster", "What we're looking for: qualifications and expectations for Financial Planning & Analysis applicants.", 1080, 1350),
+            poster("recruitment/asset-05.png", "The cards poster", "The cards: TFG's playing-card motif with market chart imagery.", 1080, 1350),
+            poster("recruitment/asset-01.png", "Recruitment schedule", "Recruitment schedule: tabling, info nights, and invite-only events.", 1275, 1650),
+            poster("recruitment/asset-04.png", "Schedule cards", "Schedule cards: a two-week calendar with QR codes for applications, the website, and Instagram.", 1275, 1650),
           ],
         },
         {
@@ -166,8 +165,14 @@ export const TRITON_CASE_STUDY: CaseStudy = {
         {
           label: "Tabling banner",
           headline: "The table people stop at",
-          takeaway: "Vertical banner for recruitment tabling.",
-          media: [poster("banner.png", "The vertical tabling banner", undefined, 480, 1152)],
+          takeaway:
+            "The vertical banner for recruitment tabling: mission, divisions, backers and where we're at, redrawn with each campaign.",
+          columns: 3,
+          media: [
+            poster("banner.png", "The Triton Trading Group tabling banner", "Before the rebrand: Triton Trading Group.", 480, 1152),
+            poster("recruitment-fall-2026/one-pager.webp", "Fall 2026 tabling banner", "Fall 2026: Geisel Library on a dark page.", 833, 2000),
+            poster("recruitment-winter-2027/one-pager.webp", "Winter 2027 tabling banner concept", "Winter 2027 concept: members on Wall Street, framed by the TFG monogram.", 833, 2000),
+          ],
         },
       ],
     },
