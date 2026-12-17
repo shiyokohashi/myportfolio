@@ -440,7 +440,7 @@ export const PROJECTS: PortfolioWork[] = [
     color: "#7aa7e8",
     thumbnail: "/videos/enro-demo-loop.mp4",
     mediaAspect: { width: 1280, height: 788 },
-    externalUrl: "https://public-lemon-six-37.vercel.app/",
+    externalUrl: "https://public-lemon-six-37.vercel.app/demo/#story",
     detailLayout: "editorial",
     sections: [
       {
@@ -454,6 +454,18 @@ export const PROJECTS: PortfolioWork[] = [
             height: 788,
           },
         ],
+      },
+      {
+        title: "The story",
+        description: "The demo room walks through one commitment: leave La Jolla Crossroads by 6:00 for a 6:30 at Price Center. A forecast shows how a few minutes' delay ripples into arriving late, and the phone previews Enro's call.",
+        layout: "full",
+        items: [{ image: "/images/projects/enro/story.webp", width: 1920, height: 1388 }],
+      },
+      {
+        title: "Change the moment",
+        description: "Pick a staged phone signal (still, picked up, shaking, walking, outside) and see what Enro can actually conclude from it.",
+        layout: "full",
+        items: [{ image: "/images/projects/enro/moment.webp", width: 1920, height: 284 }],
       },
       {
         title: "Logo sketches",

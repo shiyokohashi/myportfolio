@@ -18,6 +18,8 @@ const out = path.resolve(here, "../../public/apps/chirpet");
 await rm(out, { recursive: true, force: true });
 
 const rigs = [];
+/** Every picture the birds load, so the page can ask for them up front. */
+const pictures = [];
 for (const id of (await readdir(path.join(chirpet, "public/birds"))).sort()) {
   const from = path.join(chirpet, "public/birds", id);
   const rig = JSON.parse(
@@ -36,6 +38,7 @@ for (const id of (await readdir(path.join(chirpet, "public/birds"))).sort()) {
     await (name === "source" ? picture : picture.resize(Math.round(width / 2)))
       .webp({ quality: name === "source" ? 84 : 78, alphaQuality: 90 })
       .toFile(path.join(to, `${name}.webp`));
+    pictures.push(`birds/${id}/${name}.webp`);
   }
   // `credit` is a working note about where the picture came from, not for the page.
   delete rig.credit;
@@ -103,6 +106,8 @@ await writeFile(
 <html lang="en">
 <meta charset="utf-8">
 <title>Chirpet</title>
+<link rel="modulepreload" href="app.js">
+${pictures.map((src) => `<link rel="preload" as="image" href="${src}">`).join("\n")}
 <style>
   html, body { height: 100%; margin: 0; overflow: hidden; background: #9bcae3; }
   .layer { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .45s; }
