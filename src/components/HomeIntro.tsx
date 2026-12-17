@@ -35,9 +35,9 @@ export function HomeIntro({ layout = "corridor" }: { layout?: "corridor" | "desk
         {isDesktop ? (
           <>
             {/* The notebook carries the bio, index and contact; keep the heading for screen readers and SEO. */}
-            <h1 id="intro-heading" className="sr-only">
+            <h2 id="intro-heading" className="sr-only">
               {HOME_INTRO.name}
-            </h1>
+            </h2>
             <NotebookFlipbook className="mt-12 mb-10 sm:mt-20 sm:mb-14" />
           </>
         ) : (

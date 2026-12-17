@@ -101,8 +101,8 @@ const OPENING: NotebookPage = {
         alt: "Contact @ shiyo.ohashi@gmail.com",
         x: 0.023,
         w: 0.495,
-        // Opens a new message to me in the visitor's Gmail.
-        href: "https://mail.google.com/mail/?view=cm&fs=1&to=shiyo.ohashi@gmail.com",
+        // Opens a new message to me in the visitor's own mail app.
+        href: "mailto:shiyo.ohashi@gmail.com",
       },
     ],
   ],
