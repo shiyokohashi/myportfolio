@@ -71,7 +71,7 @@ export const TRITON_CASE_STUDY: CaseStudy = {
           label: "One system",
           headline: "One look, every channel",
           takeaway:
-            "Work spans identity, social recaps, portfolio headers, Fall 2026 and Spring 2026 recruitment, and a tabling banner — designed to stay cohesive from Instagram to LinkedIn to in-person outreach.",
+            "Work spans identity, social recaps, portfolio headers, Spring 2026, Fall 2026 and Winter 2027 recruitment, and a tabling banner — designed to stay cohesive from Instagram to LinkedIn to in-person outreach.",
         },
         {
           label: "Spring Recruitment 2026",
@@ -102,6 +102,28 @@ export const TRITON_CASE_STUDY: CaseStudy = {
             poster("recruitment-fall-2026/what-is-ttg.jpg", "What is TTG"),
             poster("recruitment-fall-2026/gbm-1.jpg", "First general body meeting"),
             poster("recruitment-fall-2026/our-community.jpg", "Our community"),
+          ],
+        },
+        {
+          label: "Winter Recruitment 2027 (preliminary)",
+          headline: "Bullish on this quarter",
+          takeaway: "Early drafts for winter recruitment: a teaser, the info night, and the schedule.",
+          columns: 4,
+          media: [
+            poster("recruitment-winter-2027/bullish.webp", "Bullish on this quarter teaser", "Bullish on this quarter: the teaser, announcing that recruitment is coming soon.", 1080, 1350),
+            poster("recruitment-winter-2027/info-night.webp", "Info Night poster", "Info Night: business casual, with location and time to come.", 1080, 1350),
+            poster("recruitment-winter-2027/schedule-newspaper.webp", "Recruitment schedule newspaper poster", "Recruitment schedule: the announcement, as a newspaper headline.", 1080, 1350),
+            poster("recruitment-winter-2027/schedule.webp", "Winter Recruitment 27 schedule", "The schedule: tabling, socials, the info night, and invite-only stock pitch night and interviews.", 1080, 1350),
+          ],
+        },
+        {
+          label: "One-pager",
+          headline: "The whole club on one page",
+          takeaway: "Mission, divisions, backers and where we're at, on one long page: Fall 2026's version, and a concept for winter.",
+          columns: 2,
+          media: [
+            poster("recruitment-fall-2026/one-pager.webp", "Fall 2026 one-pager", "Fall 2026: Geisel Library on a dark page.", 833, 2000),
+            poster("recruitment-winter-2027/one-pager.webp", "Winter 2027 one-pager concept", "Winter 2027 concept: members on Wall Street, framed by the TFG monogram.", 833, 2000),
           ],
         },
         {
