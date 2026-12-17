@@ -11,7 +11,7 @@ export const SCRAL_CASE_STUDY: CaseStudy = {
   slug: "scral",
   hero: {
     eyebrow: "scral · Design & development",
-    question: "What if there were a place to look at a picture and write what it holds, before anyone tells you what to think?",
+    question: "What does it mean to be human?",
     skills: ["Product design", "Brand & type design", "Full-stack development", "Trust & safety"],
     cover: {
       src: `${IMG}/intro.webp`,
@@ -21,7 +21,7 @@ export const SCRAL_CASE_STUDY: CaseStudy = {
   overview: {
     name: "scral",
     definition: "An archive of pictures that hold a feeling, and a place to put that feeling into words.",
-    origin: "Most places to look at pictures tell you what to feel about them first: a caption, a like count, a comment thread. I wanted a quiet place where you write your own response before reading anyone else's.",
+    origin: "We've lost the art of writing ourselves, for ourselves.",
     problem: "Feeds reward reacting fast. There are few places that ask you to slow down with one picture and put what you see into words.",
     howItWorks: [
       "Look at a hand-picked picture",
@@ -46,7 +46,9 @@ export const SCRAL_CASE_STUDY: CaseStudy = {
             "scral opens with that question, under a horse from the Lascaux cave paintings: a picture someone left on a wall, still being looked at.",
           body: [
             "Below it, the verbs keep changing: to weep, to mend, to wonder. The line always ends on “to scrawl,” with the logo as its s.",
+            "scral is a play on two words. Scrawl: to write by hand, in a hurry. Scroll: to scroll past, or the writing implement. It also brings to mind to scrap and to brawl, very human elements to me.",
           ],
+          listen: { label: "Inspired by Drag Path by Twenty One Pilots", spotifyTrack: "0TlcczkVTGpinpkGJpT81L" },
           media: [
             {
               src: `${IMG}/lascaux-horse.webp`,
@@ -73,9 +75,9 @@ export const SCRAL_CASE_STUDY: CaseStudy = {
           label: "The archive",
           headline: "Look",
           takeaway:
-            "The front page is the archive: paintings, photographs, film stills and printed pages, all picked by hand.",
+            "The front page is the archive: paintings, photographs, film stills and printed pages. All images are hand-curated and open source, from museum galleries.",
           body: [
-            "The layout is white and quiet. Under many pictures is the start of something someone wrote, so the writing is part of browsing.",
+            "The layout is white and quiet, simplistic by design. Under many pictures is the start of something someone wrote, so the writing is part of browsing.",
           ],
           media: [
             {
@@ -131,6 +133,13 @@ export const SCRAL_CASE_STUDY: CaseStudy = {
             "The whole site is set in Scral Serif, a blend of two open-source typefaces, Crimson Text and Tinos. This portfolio's headings use it too.",
           ],
           media: [
+            {
+              src: "/images/notebook/scral.webp",
+              alt: "scral notes and sketches: lists of feelings, notes on what it means to be human, and S lettermark explorations",
+              width: 1383,
+              height: 1182,
+              caption: "From the notebook: the first S marks",
+            },
             { src: `${IMG}/mark.webp`, alt: "The scral logo: a black calligraphic s drawn as one slanted stroke", width: 1536, height: 1024 },
             {
               src: `${IMG}/scral-serif.webp`,
@@ -153,10 +162,6 @@ export const SCRAL_CASE_STUDY: CaseStudy = {
             {
               label: "Credit comes first",
               text: "A picture can't be published without a rights record. Every picture has a removal request link that doesn't need an account.",
-            },
-            {
-              label: "A feed that holds still",
-              text: "Pictures keep their natural shape. New ones join the shortest column as you scroll, so nothing you're looking at moves.",
             },
             {
               label: "Tools for curators",

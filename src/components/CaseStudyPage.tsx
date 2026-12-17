@@ -136,6 +136,19 @@ function Chapter({ chapter }: { chapter: CaseStudyChapter }) {
         </div>
       ) : null}
 
+      {chapter.listen ? (
+        <figure className="mt-6 max-w-md">
+          <figcaption className="text-sm text-zinc-500">{chapter.listen.label}</figcaption>
+          <iframe
+            title={chapter.listen.label}
+            src={`https://open.spotify.com/embed/track/${chapter.listen.spotifyTrack}?utm_source=generator&theme=0`}
+            className="mt-2 block h-[80px] w-full border-0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          />
+        </figure>
+      ) : null}
+
       {chapter.points?.length ? (
         <ul className="mt-6 max-w-2xl space-y-2 text-base leading-relaxed text-zinc-600">
           {chapter.points.map((point) => (

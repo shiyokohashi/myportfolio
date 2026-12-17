@@ -55,6 +55,8 @@ export type CaseStudyChapter = {
   /** Numbers shown large, e.g. results. */
   stats?: CaseStudyStat[];
   media?: CaseStudyMedia[];
+  /** A song to play beside the text, as a Spotify player. */
+  listen?: { label: string; spotifyTrack: string };
   /** How many pictures per row on a wide screen (default 2). */
   columns?: 2 | 3 | 4;
 };
