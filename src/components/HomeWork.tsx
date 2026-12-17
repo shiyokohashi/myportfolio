@@ -46,18 +46,18 @@ const PRODUCT: HomeProject[] = [
     href: workHref("cursor-pet"),
   },
   {
-    title: "Enro",
-    summary: "Uses your phone's sensors to predict if you'll be late, then calls to get you moving.",
-    meta: "2026 · Hackathon, design & development",
-    image: "/images/projects/enro/story.webp",
-    href: workHref("enro"),
+    title: "Chirpet",
+    summary: "A sky of paper birds that hear the room: talk or play music, and the flock answers.",
+    meta: "2026 · Design & development",
+    image: "/images/projects/chirpet/listening-poster.webp",
+    href: workHref("chirpet"),
   },
   {
-    title: "Deskkeeper",
-    summary: "A Mac utility for clearing a messy desktop: preview each file, decide in seconds, and move on.",
+    title: "Secretaryat",
+    summary: "A task tracker where every task is a horse. Finish one, and it runs off the screen.",
     meta: "2026 · Product design & development",
-    image: "/images/home-selected/deskkeeper.webp",
-    href: workHref("deskkeeper"),
+    image: "/images/home-selected/secretaryat.webp",
+    href: workHref("secretaryat"),
   },
 ];
 
