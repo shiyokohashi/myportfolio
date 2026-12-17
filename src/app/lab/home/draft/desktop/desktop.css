@@ -564,6 +564,7 @@
   font-size: 15px;
   line-height: 1.45;
   color: rgba(29, 29, 31, 0.68);
+  text-wrap: balance;
 }
 
 .welcome-window__list {

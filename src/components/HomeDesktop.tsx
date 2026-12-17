@@ -15,11 +15,7 @@ export function HomeDesktop() {
           location="San Francisco – San Diego"
           welcome={{
             title: "I bring whimsy to tech.",
-            body: [
-              "↓ Scroll down for featured work",
-              "↑ Scroll up for paintings",
-              "Or just play around on this page",
-            ],
+            body: "Down for featured work, up for paintings, or just play around on this page.",
             reopenLabel: "Welcome",
           }}
         />

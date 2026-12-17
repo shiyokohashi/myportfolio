@@ -199,6 +199,8 @@ type CaseStudyPageProps = {
   next?: PortfolioWork;
   /** Where the previous and next links point, e.g. /graphic-design. */
   navBasePath?: string;
+  /** Shown in place of the cover picture, e.g. something to play with. */
+  coverSlot?: ReactNode;
 };
 
 /** A case study laid out as: question, summary, numbers, then Discovery, Design and Impact. */
@@ -221,7 +223,7 @@ function TeamFact({ team }: { team: NonNullable<CaseStudy["facts"]["team"]> }) {
   );
 }
 
-export function CaseStudyPage({ study, prev, next, navBasePath = "/projects" }: CaseStudyPageProps) {
+export function CaseStudyPage({ study, prev, next, navBasePath = "/projects", coverSlot }: CaseStudyPageProps) {
   const { hero, overview, facts, metrics, acts, links } = study;
 
   return (
@@ -239,7 +241,7 @@ export function CaseStudyPage({ study, prev, next, navBasePath = "/projects" }: 
             ))}
           </ul>
           <div className="mt-12">
-            <Media item={hero.cover} priority />
+            {coverSlot ?? <Media item={hero.cover} priority />}
           </div>
         </header>
 
