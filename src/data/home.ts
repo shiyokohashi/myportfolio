@@ -62,7 +62,7 @@ export const HOME_SELECTED_WORK = {
       title: "Triton Finance Group",
       roles: "Brand · Marketing · Creative Direction",
       blurb:
-        "700+ followers, 200+ applications, and a 3,400% reach lift to 250K monthly views.",
+        "1,600+ followers, 200+ applications, and a 3,400% reach lift to 250K monthly views.",
       href: "/projects/triton-trading-group",
       thumbnail: "/images/projects/triton-trading/recruitment-collage.png",
       thumbnailFit: "cover",
