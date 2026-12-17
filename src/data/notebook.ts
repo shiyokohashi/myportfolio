@@ -240,7 +240,7 @@ const PROJECTS: NotebookProject[] = [
   },
   {
     name: "TFG Recruitment",
-    href: "/graphic-design/triton-trading-group",
+    href: "/graphic-design/triton-finance-group",
     sketch: {
       image: "/images/notebook/ttg-recruitment.webp",
       alt: "TTG Recruitment Fall 2026 sketches: coming soon, scoreboard, schedule, golf flag",
@@ -277,7 +277,7 @@ const PROJECTS: NotebookProject[] = [
   },
   {
     name: "TFG monograms",
-    href: "/graphic-design/triton-trading-group",
+    href: "/graphic-design/triton-finance-group",
     sketch: {
       image: "/images/notebook/tfg-monograms.webp",
       alt: "TFG monogram lettering explorations",

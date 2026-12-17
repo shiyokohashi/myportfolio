@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 /** Branding work that used to live under /projects (Webdev & Apps). */
 const MOVED_TO_BRANDING = ["triton-trading-group", "brisbane-2032", "scot-scoop-news-logo", "aeon"];
 
+/** Branding pages whose address changed. */
+const RENAMED: Record<string, string> = { "triton-trading-group": "triton-finance-group" };
+
 const nextConfig: NextConfig = {
   // The birds' files keep their names between builds, so let browsers reuse them
   // for an hour and refresh them quietly after that, instead of re-asking every visit.
@@ -15,11 +18,19 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return MOVED_TO_BRANDING.map((slug) => ({
-      source: `/projects/${slug}`,
-      destination: `/graphic-design/${slug}`,
-      permanent: true,
-    }));
+    return [
+      ...MOVED_TO_BRANDING.map((slug) => ({
+        source: `/projects/${slug}`,
+        destination: `/graphic-design/${RENAMED[slug] ?? slug}`,
+        permanent: true,
+      })),
+      // Triton Trading Group became Triton Finance Group; old links still land.
+      ...Object.entries(RENAMED).map(([from, to]) => ({
+        source: `/graphic-design/${from}`,
+        destination: `/graphic-design/${to}`,
+        permanent: true,
+      })),
+    ];
   },
   images: {
     formats: ["image/avif", "image/webp"],

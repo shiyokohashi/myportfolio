@@ -3,7 +3,7 @@ import { getCarouselDisplaySrc, getVideoPoster, isVideoSrc } from "@/lib/media";
 
 export type DesktopProjectId =
   | "aeon"
-  | "triton-trading-group"
+  | "triton-finance-group"
   | "brisbane-2032"
   | "plore";
 
@@ -60,12 +60,12 @@ export const DESKTOP_PROJECTS: Record<DesktopProjectId, DesktopProjectConfig> = 
     minWidth: 420,
     minHeight: 320,
   },
-  "triton-trading-group": {
-    id: "triton-trading-group",
+  "triton-finance-group": {
+    id: "triton-finance-group",
     label: "Triton Finance",
-    slug: "triton-trading-group",
-    thumb: projectThumb("triton-trading-group"),
-    hint: projectHint("triton-trading-group"),
+    slug: "triton-finance-group",
+    thumb: projectThumb("triton-finance-group"),
+    hint: projectHint("triton-finance-group"),
     iconX: 228,
     iconY: 196,
     windowX: 200,
@@ -109,7 +109,7 @@ export const DESKTOP_PROJECTS: Record<DesktopProjectId, DesktopProjectConfig> = 
 };
 
 /** plore and Triton sit in Selected projects under the desktop, so not on it as well. */
-const OFF_DESKTOP: DesktopProjectId[] = ["plore", "triton-trading-group"];
+const OFF_DESKTOP: DesktopProjectId[] = ["plore", "triton-finance-group"];
 
 export const DESKTOP_PROJECT_IDS = (Object.keys(DESKTOP_PROJECTS) as DesktopProjectId[]).filter(
   (id) => !OFF_DESKTOP.includes(id),
