@@ -13,13 +13,13 @@ export type HomeIteration = {
 
 export const HOME_ITERATIONS: HomeIteration[] = [
   {
-    id: "macbook-letter",
-    title: "MacBook desktop with a letter",
+    id: "photo-desktop",
+    title: "Desktop on a black-and-white photo",
     badge: "Previous",
     description:
-      "The desktop on a MacBook screen, my paintings, the notebook, and a \"Let's talk\" envelope at the bottom that folds into a paper airplane.",
-    image: "/images/home-iterations/macbook-letter.png",
-    liveHref: "/lab/home/letter",
+      "The desktop before the birds: apps, folders and a dock over a black-and-white photo of me in a field.",
+    image: "/images/home-iterations/photo-desktop.webp",
+    liveHref: "/lab/home/draft",
     liveLabel: "Try live",
   },
   {
