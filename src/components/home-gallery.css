@@ -182,8 +182,9 @@ html:has(.home-gallery[data-attached]) body {
  * https://commons.wikimedia.org/wiki/File:Wayne-Thiebaud---De-Young-1_label.jpg
  */
 .wall-label {
-  min-height: calc(var(--card) / 1.41);
-  padding: 5.5% 5.2%;
+  /* A small card, sized to its few lines, like the real ones beside a painting. */
+  width: min(9.5rem, 100%);
+  padding: 0.6rem 0.7rem 0.7rem;
   background: linear-gradient(170deg, #f6f3ec, #efebe2);
   box-shadow:
     inset 0 1px 0 #fdfbf7,
