@@ -78,21 +78,6 @@ export const BUILD_CHAPTERS: Record<string, CaseStudyChapter[]> = {
         },
       ],
     },
-    {
-      label: "From the notebook",
-      headline: "Where it started",
-      takeaway: "The first flowchart for a UCSD degree and class planner, drawn in my notebook.",
-      // Small, beside the text column: a glimpse, not a spread.
-      columns: 3,
-      media: [
-        {
-          src: "/images/notebook/degree-planner.webp",
-          alt: "Notebook page: degree and class planner flowchart for UCSD",
-          width: 799,
-          height: 1400,
-        },
-      ],
-    },
   ],
 
   scral: [
