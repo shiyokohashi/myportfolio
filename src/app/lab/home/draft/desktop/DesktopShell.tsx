@@ -892,6 +892,39 @@ export function DesktopShell({
 
   // The Welcome card can be dragged anywhere; a click elsewhere on the desktop puts it away.
   const welcomeRef = useRef<HTMLElement>(null);
+  const welcomeLayerRef = useRef<HTMLDivElement>(null);
+  const welcomeShown = welcomeWindow.open && !welcomeWindow.minimized;
+
+  // On wider screens, center the welcome card in the open sky between the top
+  // of the screen and the bird controls above the dock.
+  useLayoutEffect(() => {
+    const layer = welcomeLayerRef.current;
+    if (!layer || !welcomeShown) return;
+    const wide = window.matchMedia("(min-width: 641px)");
+    const place = () => {
+      const controls = layer.parentElement?.querySelector(".chirpet-controls") ?? layer.closest(".desktop-shell")?.querySelector(".chirpet-controls");
+      if (!wide.matches || !controls) {
+        layer.style.removeProperty("padding-top");
+        layer.style.removeProperty("padding-bottom");
+        return;
+      }
+      const box = layer.getBoundingClientRect();
+      const screenTop = (layer.closest(".desktop-shell") ?? layer).getBoundingClientRect().top;
+      const scale = box.height / (layer.offsetHeight || box.height) || 1;
+      // Card middle = middle of (screen top … controls top).
+      const gap = (box.top + box.bottom - screenTop - controls.getBoundingClientRect().top) / scale;
+      layer.style.paddingTop = "0px";
+      layer.style.paddingBottom = `${Math.max(0, Math.round(gap))}px`;
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(layer);
+    wide.addEventListener("change", place);
+    return () => {
+      observer.disconnect();
+      wide.removeEventListener("change", place);
+    };
+  }, [welcomeShown]);
   const [welcomeOffset, setWelcomeOffset] = useState({ x: 0, y: 0 });
   const welcomeDrag = useRef<{ x: number; y: number; scale: number } | null>(null);
 
@@ -1581,7 +1614,7 @@ export function DesktopShell({
         ) : null}
 
         {welcomeWindow.open && !welcomeWindow.minimized ? (
-          <div className="desktop-welcome-layer" role="presentation">
+          <div ref={welcomeLayerRef} className="desktop-welcome-layer" role="presentation">
             <section
               ref={welcomeRef}
               className="desktop-window desktop-window--welcome desktop-window--welcome-chrome"

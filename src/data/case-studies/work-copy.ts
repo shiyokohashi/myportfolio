@@ -151,10 +151,6 @@ export const WORK_COPY: Record<string, WorkCopy> = {
       "Portfolio templates split work into tidy grids and separate pages. My work spans projects, paintings and journalism, and a grid made it feel like three different people.",
     howItWorks: ["Open the sketchbook", "Browse every kind of work on one spread", "Find about and resume in the margins"],
     outcome: "An earlier homepage concept that shaped this site",
-    research: {
-      headline: "One person, many kinds of work",
-      takeaway: "A sketchbook already holds everything side by side, so it became the frame.",
-    },
     approach: "Informal on purpose",
     headlines: {
       "Sketchbook spread": "Everything on one spread",
