@@ -1071,6 +1071,13 @@ body:has(.desktop-shell--night) .desktop-hover-tip {
   padding-bottom: 194px;
 }
 
+/* Wider screens: centered on the whole screen, since the card clears the dock. */
+@media (min-width: 641px) {
+  .desktop-shell--sky .desktop-welcome-layer {
+    padding-bottom: 24px;
+  }
+}
+
 .chirpet-controls {
   display: flex;
   gap: 6px;
