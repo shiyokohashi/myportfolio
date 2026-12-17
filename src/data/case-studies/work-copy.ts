@@ -20,11 +20,11 @@ export const WORK_COPY: Record<string, WorkCopy> = {
     },
     approach: "Birds, not bars",
     headlines: {
-      "Day and night": "The sky follows the music",
+      "Day and night": "Two skies",
+      Mood: "The sky follows the music",
       "The flock": "The flock",
       Plumage: "Feathers that catch the light",
       "How it listens": "The room sets the flock",
-      "On the Mac": "Behind your desktop",
     },
     takeaways: {
       "How it listens": "Every change in the room has its own answer in the sky.",

@@ -81,9 +81,9 @@ const BRANDING: HomeProject[] = [
     title: "Scot Scoop",
     summary: "An editorial monogram for Scot Scoop News, Carlmont High School's student publication.",
     meta: "2023 · Brand identity",
-    image: "/images/projects/scot-scoop/thumbnail.png",
+    // The notebook page where the monogram started.
+    image: "/images/projects/scot-scoop/brainstorm-sketches.png",
     href: workHref("scot-scoop-news-logo"),
-    contain: true,
   },
 ];
 

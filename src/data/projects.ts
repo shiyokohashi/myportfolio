@@ -154,7 +154,6 @@ export const PROJECTS: PortfolioWork[] = [
     description: [
       "Chirpet is a sky of paper birds that hear the room. Talk, or play some music, and they answer: the flock grows with the music, crowds in on a beat drop, and drifts off again as the room quiets.",
       "Each voice can get its own bird, up to four. When two people talk back and forth, their birds fly side by side. It all runs in the browser: the sound is never stored or sent.",
-      "It is the wallpaper of this site's homepage, and a small Mac app that puts the live sky behind your desktop icons.",
     ],
     year: "2026",
     role: "Design & development",
@@ -167,12 +166,20 @@ export const PROJECTS: PortfolioWork[] = [
       {
         title: "Day and night",
         description:
-          "By day the birds fly a pale blue sky. Night mode turns it soft black: the birds glow white, and each leaves a faint trace of where it has been. When it's quiet, the sky drifts through four blues. Music moves it along a real sunset, from blue through lavender and pink to orange; the livelier and more major the song, the further it goes. Dark, driving music in a minor key pulls it toward wine instead. Each change takes about ten seconds, and the birds take on more of the sky's color as it warms.",
+          "By day the birds fly a pale blue sky. Night mode turns it soft black: the birds glow white, and each leaves a faint trace of where it has been.",
         layout: "wide",
         itemsLayout: "grid",
         items: [
           { title: "Day", image: "/images/projects/chirpet/day.webp", width: 1600, height: 1000 },
           { title: "Night", image: "/images/projects/chirpet/night.webp", width: 1600, height: 1000 },
+        ],
+      },
+      {
+        title: "Mood",
+        description:
+          "When it's quiet, the sky drifts through four blues. Music moves it along a real sunset, from blue through lavender and pink to orange; the livelier and more major the song, the further it goes. Dark, driving music in a minor key pulls it toward wine instead. Each change takes about ten seconds, and the birds take on more of the sky's color as it warms.",
+        layout: "wide",
+        items: [
           { title: "Sky colors by mood, from Chirpet's own palette", image: "/images/projects/chirpet/mood-colors.webp", width: 1760, height: 330 },
         ],
       },
@@ -207,13 +214,6 @@ export const PROJECTS: PortfolioWork[] = [
             ],
           },
         ],
-        items: [],
-      },
-      {
-        title: "On the Mac",
-        description:
-          "A small menu bar app shows the live sky as the desktop background, behind the icons, with the lamp following the mouse. A Chirpet screen saver takes over when the Mac is locked; screen savers get no microphone, so those birds only drift.",
-        layout: "contained",
         items: [],
       },
     ],

@@ -169,35 +169,30 @@ export const BUILD_CHAPTERS: Record<string, CaseStudyChapter[]> = {
   chirpet: [
     {
       label: "How it's built",
-      headline: "Listen, fly, draw",
+      headline: "Built with Claude, on borrowed ears",
       takeaway:
-        "The microphone becomes numbers, the numbers steer a flock, and the flock is drawn as paper birds cut from pictures.",
+        "I built Chirpet with Claude. The listening stands on a few well-known ideas, and the sky can show its own workings.",
       points: [
-        "Next.js and React, with PixiJS drawing the sky.",
-        "Listening: the microphone, or a video's sound, becomes loudness, pitch, rhythm and bands, with its own detector for beat drops.",
-        "Flying: flight and flocking, with each behaviour added to one list.",
-        "Birds: drop a picture of a bird into the studio, and its wings, tail and head are cut out automatically.",
-        "Shared skies: a small relay lets visitors in the same room see the same birds.",
-        "On the Mac: a menu bar app shows the sky as the desktop background, and a screen saver.",
+        "Pitch: autocorrelation, which finds the repeat in each slice of sound.",
+        "Mood: the Krumhansl–Kessler key profiles, how strongly each note of the scale belongs to a major or a minor key, judged over many seconds.",
+        "Voices: WeSpeaker ResNet34, an open model from Hugging Face, tells up to four voices apart, right in the browser.",
+        "Light: modelled on Matthieu Fuller's Relief.",
       ],
-      body: [todo("How you built it: the tools you used, and what you did by hand.")],
     },
     {
-      label: "Design decisions",
-      headline: "A flock that knows the difference",
-      takeaway: "The birds answer music, voices and silence each in their own way.",
-      cards: [
+      label: "The lines",
+      headline: "Show the lines",
+      takeaway:
+        "One switch draws the workings behind the birds, in fine white.",
+      body: [
+        "A string across the top shakes with the microphone, from low notes to high, with the beat above it. Every blackbird hangs from its own note on that string, and each voice leaves a line of its rise and fall, labelled with its pitch.",
+      ],
+      media: [
         {
-          label: "Music counts for more than talk",
-          text: "A quiet room has three birds. Talking calls a few more; music with a beat calls more still, and a beat drop brings a crowd of guests at once.",
-        },
-        {
-          label: "Voices stay on your computer",
-          text: "Chirpet can give up to four voices their own birds. It tells voices apart in the browser and never stores or sends them, and it doesn't know who anyone is.",
-        },
-        {
-          label: "Your video stays yours",
-          text: "A video can drive the birds in place of the microphone. It's never uploaded: others in the room see the birds move, not the video.",
+          src: "/images/projects/chirpet/lines.webp",
+          alt: "Chirpet with its lines showing: a string across the top from low notes to high notes, 120 beats a minute, and a voice labelled with its pitch",
+          width: 1600,
+          height: 1000,
         },
       ],
     },
