@@ -4,6 +4,16 @@ import type { NextConfig } from "next";
 const MOVED_TO_BRANDING = ["triton-trading-group", "brisbane-2032", "scot-scoop-news-logo", "aeon"];
 
 const nextConfig: NextConfig = {
+  // The birds' files keep their names between builds, so let browsers reuse them
+  // for an hour and refresh them quietly after that, instead of re-asking every visit.
+  async headers() {
+    return [
+      {
+        source: "/apps/chirpet/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=604800" }],
+      },
+    ];
+  },
   async redirects() {
     return MOVED_TO_BRANDING.map((slug) => ({
       source: `/projects/${slug}`,

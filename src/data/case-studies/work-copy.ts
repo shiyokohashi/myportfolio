@@ -134,6 +134,8 @@ export const WORK_COPY: Record<string, WorkCopy> = {
     approach: "A nudge that comes early",
     headlines: {
       Demo: "A morning with Enro",
+      "The story": "A little ahead of your next move",
+      "Change the moment": "Only what the phone can know",
       "Logo sketches": "From clock face to radar",
     },
     results: {

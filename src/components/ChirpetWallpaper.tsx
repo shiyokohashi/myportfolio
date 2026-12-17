@@ -4,7 +4,6 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
-  useState,
   type Ref,
 } from "react";
 
@@ -44,7 +43,6 @@ export function ChirpetWallpaper({ ref, onHidden, night = false, lines = false }
   const frameRef = useRef<HTMLIFrameElement>(null);
   const visibleRef = useRef(true);
   const onHiddenRef = useRef(onHidden);
-  const [wanted, setWanted] = useState(false);
 
   const birds = () =>
     (frameRef.current?.contentWindow as ChirpetWindow | null)?.chirpet;
@@ -66,16 +64,19 @@ export function ChirpetWallpaper({ ref, onHidden, night = false, lines = false }
     birds()?.lines(lines);
   }, [lines]);
 
-  // The birds start as soon as the page has drawn once, without waiting for the
-  // rest of its pictures; the plain blue sky stands in until they arrive.
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setWanted(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  // The frame is in the page's first HTML, so the birds load alongside the page
+  // instead of after it; the plain blue sky stands in until they arrive.
+  const sync = () => {
+    birds()?.run(visibleRef.current);
+    if (nightRef.current) birds()?.night(true);
+    if (linesRef.current) birds()?.lines(true);
+  };
 
   useEffect(() => {
     const frame = frameRef.current;
-    if (!wanted || !frame) return;
+    if (!frame) return;
+    // It may have finished loading before this page was ready to hear about it.
+    if (frame.contentDocument?.readyState === "complete") sync();
 
     const observer = new IntersectionObserver(([entry]) => {
       const visible = entry.isIntersecting;
@@ -99,7 +100,8 @@ export function ChirpetWallpaper({ ref, onHidden, night = false, lines = false }
       observer.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
     };
-  }, [wanted]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useImperativeHandle(ref, () => ({
     async listen() {
@@ -114,20 +116,14 @@ export function ChirpetWallpaper({ ref, onHidden, night = false, lines = false }
 
   return (
     <div className="desktop-sky" aria-hidden>
-      {wanted ? (
-        <iframe
-          ref={frameRef}
-          title="Chirpet"
-          src="/apps/chirpet/index.html"
-          tabIndex={-1}
-          allow="microphone"
-          onLoad={() => {
-            birds()?.run(visibleRef.current);
-            if (nightRef.current) birds()?.night(true);
-            if (linesRef.current) birds()?.lines(true);
-          }}
-        />
-      ) : null}
+      <iframe
+        ref={frameRef}
+        title="Chirpet"
+        src="/apps/chirpet/index.html"
+        tabIndex={-1}
+        allow="microphone"
+        onLoad={sync}
+      />
     </div>
   );
 }

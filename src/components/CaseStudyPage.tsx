@@ -73,7 +73,8 @@ function Media({ item, priority }: { item: CaseStudyMedia; priority?: boolean })
             className="h-full w-full bg-zinc-950 object-contain"
             controls
             playsInline
-            preload="none"
+            // Enough to paint the first frame, so a video without a poster isn't a blank box.
+            preload={item.poster ? "none" : "metadata"}
           />
         ) : remote ? (
           // eslint-disable-next-line @next/next/no-img-element
