@@ -89,8 +89,8 @@ export const TRITON_CASE_STUDY: CaseStudy = {
           columns: 3,
           media: [
             { src: `${IMG}/rebrand/before-seal.webp`, alt: "The old Triton Trading Group seal", caption: "Before: the Triton Trading Group seal.", width: 1200, height: 1200 },
-            { src: `${IMG}/rebrand/monogram-navy.webp`, alt: "The TFG monogram in navy", caption: "After: the TFG monogram.", width: 1200, height: 1200 },
-            { src: `${IMG}/rebrand/monogram-reversed.webp`, alt: "The TFG monogram reversed out of navy", caption: "Reversed, for dark grounds.", width: 1200, height: 1200 },
+            { src: `${IMG}/rebrand/monogram-black.webp`, alt: "The TFG monogram in black on cream", caption: "After: the TFG monogram.", width: 1200, height: 1200 },
+            { src: `${IMG}/rebrand/monogram-reversed.webp`, alt: "The TFG monogram in cream on black", caption: "Reversed: cream on black.", width: 1200, height: 1200 },
           ],
         },
         {
@@ -189,12 +189,6 @@ export const TRITON_CASE_STUDY: CaseStudy = {
             { value: "200+", label: "Applications" },
             { value: "3,400%", label: "Lift in social reach" },
           ],
-        },
-        {
-          label: "Next steps",
-          headline: "Handing the system on",
-          takeaway: "Next is a written brand guide so the next team can keep the system consistent without me.",
-          body: ["I'd measure which posts actually turn into applications, so the next campaigns spend effort where it converts."],
         },
       ],
     },

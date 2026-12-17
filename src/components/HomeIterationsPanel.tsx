@@ -16,7 +16,7 @@ function IterationPreview({ iteration }: { iteration: HomeIteration }) {
   const showImage = iteration.image && !imageFailed && !iteration.video;
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-zinc-100">
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100">
       {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -142,7 +142,7 @@ export function HomeIterationsPanel({
           aria-labelledby="home-iterations-title"
         >
           <div
-            className="max-h-[min(88vh,720px)] w-full max-w-lg overflow-y-auto rounded-xl border border-zinc-200/80 bg-[#fbfbfd] p-5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.35)] sm:p-6"
+            className="max-h-[min(88vh,720px)] w-full max-w-lg overflow-y-auto border border-zinc-200/80 bg-[#fbfbfd] p-5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.35)] sm:p-6"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-5 flex items-start justify-between gap-4">
@@ -163,7 +163,7 @@ export function HomeIterationsPanel({
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className="rounded-md px-2 py-1 text-sm text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-800"
+                className="px-2 py-1 text-sm text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-800"
               >
                 ✕
               </button>

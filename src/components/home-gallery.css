@@ -306,7 +306,6 @@ html:has(.home-gallery[data-attached]) body {
   left: 50%;
   z-index: 50;
   padding: 0.625rem 1rem;
-  border-radius: 9999px;
   background: #fbfbfd;
   font-size: 0.875rem;
   color: rgb(24 24 27);
