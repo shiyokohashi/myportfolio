@@ -148,6 +148,75 @@ export const PROJECTS: PortfolioWork[] = [
     ],
   },
   {
+    slug: "chirpet",
+    title: "Chirpet",
+    summary: "A sky of paper birds that hear the room: talk or play music, and the flock answers.",
+    description: [
+      "Chirpet is a sky of paper birds that hear the room. Talk, or play some music, and they answer: the flock grows with the music, crowds in on a beat drop, and drifts off again as the room quiets.",
+      "Each voice can get its own bird, up to four. When two people talk back and forth, their birds fly side by side. It all runs in the browser: the sound is never stored or sent.",
+      "It is the wallpaper of this site's homepage, and a small Mac app that puts the live sky behind your desktop icons.",
+    ],
+    year: "2026",
+    role: "Design & development",
+    tags: ["Web", "Audio", "Generative", "macOS"],
+    color: "#a9c6dc",
+    thumbnail: "/images/projects/chirpet/day.webp",
+    detailLayout: "editorial",
+    sections: [
+      {
+        title: "Day and night",
+        description:
+          "By day the birds fly a pale blue sky. Night mode turns it soft black: the birds glow white, and each leaves a faint trace of where it has been.",
+        layout: "wide",
+        itemsLayout: "grid",
+        items: [
+          { title: "Day", image: "/images/projects/chirpet/day.webp", width: 1600, height: 1000 },
+          { title: "Night", image: "/images/projects/chirpet/night.webp", width: 1600, height: 1000 },
+        ],
+      },
+      {
+        title: "The flock",
+        description:
+          "Seven birds: a blackbird, a starling, a fork-tailed blackbird, a house martin, a brown swallow, a red-throated swallow and a sooty swift. Each is cut into wings, tail and head so it can fold and flap; a small studio page does the cutting, and lets me check and adjust it.",
+        layout: "wide",
+        items: [{ image: "/images/projects/chirpet/flock.webp", width: 1680, height: 640 }],
+      },
+      {
+        title: "Plumage",
+        description:
+          "One warm lamp hangs where the mouse is, and wanders when it's left alone. Three pictures beside each bird's artwork describe its relief, where it's glossy and where it's smooth, so the feathers catch the light.",
+        layout: "wide",
+        items: [
+          { title: "Artwork, relief, gloss and smoothness", image: "/images/projects/chirpet/maps.webp", width: 1760, height: 420 },
+        ],
+      },
+      {
+        title: "How it listens",
+        layout: "contained",
+        descriptionGroups: [
+          {
+            heading: "What the room does → what the birds do",
+            entries: [
+              { title: "Quiet", description: "Three birds drift." },
+              { title: "Music", description: "More birds fly in from the sides as it gets louder and busier, about 20 at most." },
+              { title: "A beat drop", description: "Roughly 10 to 50 guests arrive at once, depending on how hard it hits, then drift off as the music calms." },
+              { title: "Two people talking", description: "Their birds fly side by side, until the talking stops." },
+              { title: "The mood of the music", description: "The sky moves along a sunset, from blue through lilac, pink and peach to orange; dark, intense music leans toward wine. Talk and silence rest at blue." },
+            ],
+          },
+        ],
+        items: [],
+      },
+      {
+        title: "On the Mac",
+        description:
+          "A small menu bar app shows the live sky as the desktop background, behind the icons, with the lamp following the mouse. A Chirpet screen saver takes over when the Mac is locked; screen savers get no microphone, so those birds only drift.",
+        layout: "contained",
+        items: [],
+      },
+    ],
+  },
+  {
     slug: "cursor-pet",
     title: "Cursor Pet",
     summary: "A pixel-art desktop pet that reacts when Cursor and Claude Code agents start and finish.",

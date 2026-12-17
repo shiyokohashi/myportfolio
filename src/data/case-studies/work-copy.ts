@@ -7,6 +7,37 @@ import type { WorkCopy } from "@/lib/caseStudyFromWork";
  * results here that the old pages didn't already state.
  */
 export const WORK_COPY: Record<string, WorkCopy> = {
+  chirpet: {
+    cover: { src: "/images/projects/chirpet/day.webp", width: 1600, height: 1000 },
+    question: "What if you could watch the sound of a room?",
+    problem:
+      "A room's sound, who's talking and whether the music is building, is gone the moment it happens. Most audio visualizers turn it into bars and waves: accurate, but nothing you'd want to watch for long.",
+    howItWorks: ["Open the microphone", "Talk, or play some music", "The flock answers"],
+    outcome: "Live on this site's homepage, and on the Mac as a desktop background and screen saver",
+    research: {
+      headline: "Listening for more than loudness",
+      takeaway: "Chirpet reads pitch, rhythm, beat drops and the mood of the music, not just volume, so the birds can tell talk from music.",
+    },
+    approach: "Birds, not bars",
+    headlines: {
+      "Day and night": "Two skies",
+      "The flock": "Seven birds, cut to fly",
+      Plumage: "Feathers that catch the light",
+      "How it listens": "The room sets the flock",
+      "On the Mac": "Behind your desktop",
+    },
+    takeaways: {
+      "How it listens": "Every change in the room has its own answer in the sky.",
+    },
+    results: {
+      headline: "A sky that hears the room",
+      takeaway: "Chirpet runs live as this site's wallpaper, and on the Mac as a desktop background and screen saver.",
+    },
+    next: {
+      headline: "Shared skies",
+      takeaway: "Chirpet's code can already share one sky between visitors. Next I'd put that online, so friends in different places can fly in the same sky.",
+    },
+  },
   "cursor-pet": {
     cover: { src: "/images/projects/cursor-pet/both-cats-cloud.png", width: 1022, height: 606 },
     question: "What if waiting on an AI agent felt like keeping a pet company?",
