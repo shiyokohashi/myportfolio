@@ -167,12 +167,13 @@ export const PROJECTS: PortfolioWork[] = [
       {
         title: "Day and night",
         description:
-          "By day the birds fly a pale blue sky. Night mode turns it soft black: the birds glow white, and each leaves a faint trace of where it has been.",
+          "By day the birds fly a pale blue sky. Night mode turns it soft black: the birds glow white, and each leaves a faint trace of where it has been. When it's quiet, the sky drifts through four blues. Music moves it along a real sunset, from blue through lavender and pink to orange; the livelier and more major the song, the further it goes. Dark, driving music in a minor key pulls it toward wine instead. Each change takes about ten seconds, and the birds take on more of the sky's color as it warms.",
         layout: "wide",
         itemsLayout: "grid",
         items: [
           { title: "Day", image: "/images/projects/chirpet/day.webp", width: 1600, height: 1000 },
           { title: "Night", image: "/images/projects/chirpet/night.webp", width: 1600, height: 1000 },
+          { title: "Sky colors by mood, from Chirpet's own palette", image: "/images/projects/chirpet/mood-colors.webp", width: 1760, height: 330 },
         ],
       },
       {
@@ -189,15 +190,6 @@ export const PROJECTS: PortfolioWork[] = [
         layout: "wide",
         items: [
           { title: "Artwork, relief, gloss and smoothness", image: "/images/projects/chirpet/maps.webp", width: 1760, height: 420 },
-        ],
-      },
-      {
-        title: "Mood",
-        description:
-          "When it's quiet, the sky drifts through four blues. Music moves it along a real sunset, from blue through lavender and pink to orange; the livelier and more major the song, the further it goes. Dark, driving music in a minor key pulls it toward wine instead. Each change takes about ten seconds, and the birds take on more of the sky's color as it warms.",
-        layout: "wide",
-        items: [
-          { title: "Sky colors by mood, from Chirpet's own palette", image: "/images/projects/chirpet/mood-colors.webp", width: 1760, height: 330 },
         ],
       },
       {

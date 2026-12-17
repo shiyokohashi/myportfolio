@@ -11,7 +11,7 @@ export const WORK_COPY: Record<string, WorkCopy> = {
     cover: { src: "/images/projects/chirpet/day.webp", width: 1600, height: 1000 },
     question: "What if you could watch the sound of a room?",
     problem:
-      "A room's sound, who's talking and whether the music is building, is gone the moment it happens. Most audio visualizers turn it into bars and waves: accurate, but nothing you'd want to watch for long.",
+      "I was jealous of people with synesthesia, who can see sound. I wanted to be able to visualize and feel my music.",
     howItWorks: ["Open the microphone", "Talk, or play some music", "The flock answers"],
     outcome: "Live on this site's homepage, and on the Mac as a desktop background and screen saver",
     research: {
@@ -20,9 +20,8 @@ export const WORK_COPY: Record<string, WorkCopy> = {
     },
     approach: "Birds, not bars",
     headlines: {
-      Mood: "The sky follows the music",
-      "Day and night": "Two skies",
-      "The flock": "Seven birds, cut to fly",
+      "Day and night": "The sky follows the music",
+      "The flock": "The flock",
       Plumage: "Feathers that catch the light",
       "How it listens": "The room sets the flock",
       "On the Mac": "Behind your desktop",

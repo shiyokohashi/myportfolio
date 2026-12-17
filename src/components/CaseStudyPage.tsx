@@ -124,7 +124,10 @@ function Chapter({ chapter }: { chapter: CaseStudyChapter }) {
   const phones = chapter.media?.every((item) => item.phone);
   return (
     <section className="border-t border-zinc-200 pt-10">
-      <p className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">{chapter.label}</p>
+      {/* A label that only repeats the headline is left out. */}
+      {typeof chapter.headline === "string" && chapter.headline.toLowerCase() === chapter.label.toLowerCase() ? null : (
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">{chapter.label}</p>
+      )}
       <Text copy={chapter.headline} as="h3" className="mt-3 font-display text-2xl text-zinc-900 sm:text-3xl" />
       <Text copy={chapter.takeaway} className="mt-3 max-w-3xl text-lg leading-snug text-zinc-900 sm:text-xl" />
 
@@ -203,7 +206,7 @@ function Chapter({ chapter }: { chapter: CaseStudyChapter }) {
         >
           {chapter.media.map((item) => (
             // A wide strip, like a toolbar, needs the full row to stay readable.
-            <div key={item.src} className={cn(item.width && item.height && item.width / item.height > 6 && "md:col-span-2")}>
+            <div key={item.src} className={cn(item.width && item.height && item.width / item.height > 5 && "md:col-span-2")}>
               <Media item={item} />
             </div>
           ))}
