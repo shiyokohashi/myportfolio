@@ -103,7 +103,16 @@ export const GRADUAID_CASE_STUDY: CaseStudy = {
             "Planning loop: drag from pool → valid-term highlights → sidebar mutes placed courses.",
             "Conflict states: prerequisite errors (hard lock) vs. quarter availability (warning).",
           ],
-          media: [{ src: `${IMG}/slide-03.png`, alt: "Early scope notes and flow sketches", width: 665, height: 1107 }],
+          columns: 3,
+          media: [
+            {
+              src: "/images/notebook/degree-planner.webp",
+              alt: "Notebook page: degree and class planner flowchart for UCSD",
+              width: 799,
+              height: 1400,
+              caption: "From the notebook: the first flowchart",
+            },
+          ],
         },
         {
           label: "How validation works",
