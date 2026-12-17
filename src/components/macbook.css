@@ -146,10 +146,10 @@
   }
 }
 
-/* Matches the icon grid in DesktopShell: the welcome card sits below it. */
+/* Phones: the welcome card stays centered, in the open space under the icon grid. */
 @media (max-width: 640px) {
   .mac__display .desktop-welcome-layer {
-    align-items: flex-end;
+    padding-top: 240px;
   }
 
   .mac__display .desktop-window--welcome {

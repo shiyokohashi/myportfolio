@@ -13,11 +13,16 @@ export function HomeDesktop() {
           showAboutFile
           wallpaper="chirpet"
           location="San Francisco – San Diego"
+          welcome={{
+            title: "Welcome!",
+            body: "Scroll to see selected works, or play around on this page.",
+            reopenLabel: "Welcome",
+          }}
         />
       </MacBook>
-      <p className="mac-desk__below">
+      <div className="mac-desk__below">
         <HomeIterationsPanel variant="page" />
-      </p>
+      </div>
     </div>
   );
 }
