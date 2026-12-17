@@ -185,7 +185,7 @@ export const PROJECTS: PortfolioWork[] = [
       {
         title: "Plumage",
         description:
-          "One warm lamp hangs where the mouse is, and wanders when it's left alone. Three pictures beside each bird's artwork describe its relief, where it's glossy and where it's smooth, so the feathers catch the light.",
+          "One warm lamp hangs where the mouse is, and wanders when it's left alone. Three pictures beside each bird's artwork describe its relief, where it's glossy and where it's smooth, so the feathers catch the light. The lighting is modelled on Matthieu Fuller's [Relief](https://sojs.dev/Relief/).",
         layout: "wide",
         items: [
           { title: "Artwork, relief, gloss and smoothness", image: "/images/projects/chirpet/maps.webp", width: 1760, height: 420 },
