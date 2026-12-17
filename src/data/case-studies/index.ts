@@ -1,8 +1,9 @@
 import { caseStudyFromWork } from "@/lib/caseStudyFromWork";
-import type { CaseStudy } from "@/types/caseStudy";
+import type { CaseStudy, CaseStudyChapter } from "@/types/caseStudy";
 import type { PortfolioWork } from "@/types/portfolio";
 
 import { BRISBANE_CASE_STUDY } from "./brisbane";
+import { BUILD_CHAPTERS } from "./build";
 import { DESKKEEPER_CASE_STUDY } from "./deskkeeper";
 import { GRADUAID_CASE_STUDY } from "./graduaid";
 import { PLORE_CASE_STUDY } from "./plore";
@@ -31,7 +32,17 @@ const WITH_IMPACT = new Set(["plore", "triton-finance-group"]);
  * out from their existing page.
  */
 export function getCaseStudy(work: PortfolioWork): CaseStudy {
-  const study = CASE_STUDIES[work.slug] ?? caseStudyFromWork(work, WORK_COPY[work.slug]);
+  const written = CASE_STUDIES[work.slug] ?? caseStudyFromWork(work, WORK_COPY[work.slug]);
+  const study = withBuild(written, BUILD_CHAPTERS[work.slug]);
   if (WITH_IMPACT.has(work.slug)) return study;
   return { ...study, acts: study.acts.filter((act) => act.title !== "Impact") };
+}
+
+/** How it's built, its design decisions and its notebook page, right after Design. */
+function withBuild(study: CaseStudy, chapters?: CaseStudyChapter[]): CaseStudy {
+  if (!chapters?.length) return study;
+  const at = study.acts.findIndex((act) => act.title === "Design") + 1;
+  const acts = [...study.acts];
+  acts.splice(at > 0 ? at : acts.length, 0, { title: "Build", chapters });
+  return { ...study, acts };
 }

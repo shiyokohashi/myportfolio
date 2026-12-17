@@ -66,7 +66,7 @@ export type CaseStudyStat = {
 };
 
 export type CaseStudyAct = {
-  title: "Discovery" | "Design" | "Impact";
+  title: "Discovery" | "Design" | "Build" | "Impact";
   chapters: CaseStudyChapter[];
 };
 
