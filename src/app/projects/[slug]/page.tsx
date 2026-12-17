@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 
 import { CaseStudyPage } from "@/components/CaseStudyPage";
+import { ChirpetStage } from "@/components/ChirpetStage";
 import { PetPlayground } from "@/components/PetPlayground";
 import { getCaseStudy } from "@/data/case-studies";
 import { PROJECTS } from "@/data/projects";
@@ -14,6 +16,12 @@ export function generateStaticParams() {
   return getWorkSlugs(PROJECTS);
 }
 
+/** Projects whose cover is something to play with. */
+const COVERS: Record<string, ReactNode> = {
+  chirpet: <ChirpetStage />,
+  "cursor-pet": <PetPlayground />,
+};
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const work = getWorkBySlug(PROJECTS, slug);
@@ -26,7 +34,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       study={getCaseStudy(work)}
       prev={prev}
       next={next}
-      coverSlot={slug === "cursor-pet" ? <PetPlayground /> : undefined}
+      coverSlot={COVERS[slug]}
     />
   );
 }
