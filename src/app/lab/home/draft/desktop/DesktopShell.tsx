@@ -440,6 +440,8 @@ type DesktopShellProps = {
   wallpaper?: "photo" | "chirpet";
   /** A place name in the top corner of the screen. */
   location?: string;
+  /** A note that opens front and center, closes, and comes back from the top-left corner. */
+  welcome?: { title: string; body: string; reopenLabel: string };
 };
 
 export function DesktopShell({
@@ -449,6 +451,7 @@ export function DesktopShell({
   showIterations = false,
   wallpaper = "photo",
   location,
+  welcome,
 }: DesktopShellProps) {
   const hasSky = wallpaper === "chirpet";
   const [lines, setLines] = useState(false);
@@ -504,9 +507,9 @@ export function DesktopShell({
     hasSky ? ABOUT_ICON_ON_SKY : { x: ABOUT_FILE_DEFAULT.iconX, y: ABOUT_FILE_DEFAULT.iconY },
   );
   const [aboutIconZ, setAboutIconZ] = useState(0);
-  // The sky's desktop starts clear: no Welcome card in the way.
+  // The sky's desktop starts clear unless it was given a note to show.
   const [welcomeWindow, setWelcomeWindow] = useState<WindowState>({
-    open: !hasSky,
+    open: !hasSky || Boolean(welcome),
     minimized: false,
     zIndex: 20,
   });
@@ -916,6 +919,8 @@ export function DesktopShell({
     (event: React.PointerEvent<HTMLElement>) => {
       if (!welcomeWindow.open || welcomeWindow.minimized) return;
       if (welcomeRef.current?.contains(event.target as Node)) return;
+      // Its own button in the corner opens and closes it.
+      if ((event.target as HTMLElement).closest(".desktop-reopen")) return;
       closeWelcome();
     },
     [closeWelcome, welcomeWindow.minimized, welcomeWindow.open],
@@ -1289,6 +1294,20 @@ export function DesktopShell({
       ) : null}
       {showMenuBar ? <DesktopMenuBar /> : null}
       {location ? <p className="desktop-location">{location}</p> : null}
+      {welcome ? (
+        <button
+          type="button"
+          className="desktop-reopen"
+          aria-expanded={welcomeWindow.open && !welcomeWindow.minimized}
+          onClick={() => {
+            const showing = welcomeWindow.open && !welcomeWindow.minimized;
+            if (!showing) setWelcomeOffset({ x: 0, y: 0 });
+            setWelcomeWindow((prev) => ({ ...prev, open: !showing, minimized: false }));
+          }}
+        >
+          {welcome.reopenLabel}
+        </button>
+      ) : null}
       <div ref={canvasRef} className="desktop-shell__canvas">
         {folderIconPositions
           ? FOLDER_IDS.map((id) => {
@@ -1566,7 +1585,7 @@ export function DesktopShell({
             <section
               ref={welcomeRef}
               className="desktop-window desktop-window--welcome desktop-window--welcome-chrome"
-              aria-label="Welcome"
+              aria-label={welcome?.title ?? "Welcome"}
               style={{
                 width: WELCOME_WINDOW_DEFAULT.width,
                 height: WELCOME_WINDOW_DEFAULT.height,
@@ -1593,8 +1612,8 @@ export function DesktopShell({
               </div>
               <div className="desktop-window__content">
                 <div className="welcome-window">
-                  <p className="welcome-window__title">Welcome!</p>
-                  <p className="welcome-window__body">Click on apps to try them</p>
+                  <p className="welcome-window__title">{welcome?.title ?? "Welcome!"}</p>
+                  <p className="welcome-window__body">{welcome?.body ?? "Click on apps to try them"}</p>
                 </div>
               </div>
             </section>
