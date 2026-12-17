@@ -160,7 +160,8 @@ export const PROJECTS: PortfolioWork[] = [
     role: "Design & development",
     tags: ["Web", "Audio", "Generative", "macOS"],
     color: "#a9c6dc",
-    thumbnail: "/images/projects/chirpet/day.webp",
+    thumbnail: "/images/projects/chirpet/listening.mp4",
+    mediaAspect: { width: 1280, height: 800 },
     detailLayout: "editorial",
     sections: [
       {
