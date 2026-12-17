@@ -441,7 +441,7 @@ type DesktopShellProps = {
   /** A place name in the top corner of the screen. */
   location?: string;
   /** A note that opens front and center, closes, and comes back from the top-left corner. */
-  welcome?: { title: string; body: string; reopenLabel: string };
+  welcome?: { title: string; body: string | string[]; reopenLabel: string };
 };
 
 export function DesktopShell({
@@ -1613,7 +1613,15 @@ export function DesktopShell({
               <div className="desktop-window__content">
                 <div className="welcome-window">
                   <p className="welcome-window__title">{welcome?.title ?? "Welcome!"}</p>
-                  <p className="welcome-window__body">{welcome?.body ?? "Click on apps to try them"}</p>
+                  {Array.isArray(welcome?.body) ? (
+                    <ul className="welcome-window__body welcome-window__list">
+                      {welcome.body.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="welcome-window__body">{welcome?.body ?? "Click on apps to try them"}</p>
+                  )}
                 </div>
               </div>
             </section>
