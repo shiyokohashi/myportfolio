@@ -46,11 +46,11 @@ const PRODUCT: HomeProject[] = [
     href: workHref("graduaid"),
   },
   {
-    title: "Cursor Pet",
-    summary: "A pixel-art desktop pet that walks, flies and celebrates as your Cursor and Claude Code agents work.",
+    title: "Deskkeeper",
+    summary: "A Mac utility for clearing a messy desktop: preview each file, decide in seconds, and move on.",
     meta: "2026 · Design & development",
-    image: "/images/projects/cursor-pet/both-cats-cloud.png",
-    href: workHref("cursor-pet"),
+    image: "/images/home-selected/deskkeeper.webp",
+    href: workHref("deskkeeper"),
   },
   {
     title: "Secretaryat",
