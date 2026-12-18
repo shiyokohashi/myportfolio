@@ -22,4 +22,6 @@ export const PAINTING_NOTES: Record<string, string> = {
     "One of my very first paintings, taken of my friends on my 17th birthday. My senior thesis for AP Art was “What's in the Kitchen.” I still stand by the heart of the home being the kitchen.",
   "portrait-mode": // Diptych: Momdonna
     "If the kitchen is the heart of the home, then my mother is the equivalent for our family. (My art teacher wasn't too happy when I submitted this for my theme.)",
+  "girl-dinner-2023": // Diptych: And Child
+    "She was a little happier about this one.",
 };
