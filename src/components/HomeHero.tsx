@@ -15,7 +15,7 @@ export function HomeHero() {
           Shiyo Ohashi
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-snug text-zinc-800 text-balance sm:text-xl">
-          Product designer who builds, studying Cognitive Science at UC San Diego.
+          Studying Cognitive Science at UC San Diego.
         </p>
         <p className="mt-1.5 text-lg leading-snug text-zinc-500 sm:text-xl">I bring whimsy to tech.</p>
         <HomeContactLinks className="mt-7" />
