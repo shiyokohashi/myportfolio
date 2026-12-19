@@ -5,6 +5,8 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 const PORTFOLIO = "https://methis.shiyoohashi.com/portfolio";
+/** ?view keeps the tablet look-only, even for me when I'm signed in to Methis. */
+const PORTFOLIO_VIEW = `${PORTFOLIO}?view`;
 
 /**
  * A tablet lying under the notebook, showing my work as a Methis constellation.
@@ -25,7 +27,7 @@ export function MethisTablet({ className }: { className?: string }) {
       <div className="rounded-[1.6rem] bg-[#1c1c1e] p-2.5 shadow-[0_1px_2px_rgb(40_30_20/0.14),0_8px_18px_-6px_rgb(40_30_20/0.18),0_28px_56px_-18px_rgb(40_30_20/0.24)] ring-1 ring-black/40 sm:rounded-[2.2rem] sm:p-4">
         <div className="relative aspect-[3/4] overflow-hidden rounded-[1rem] bg-black sm:aspect-[3/2] sm:rounded-[1.25rem]">
           <iframe
-            src={PORTFOLIO}
+            src={PORTFOLIO_VIEW}
             title="My work as a Methis constellation"
             loading="lazy"
             className="absolute inset-0 h-full w-full border-0"
