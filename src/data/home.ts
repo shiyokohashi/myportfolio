@@ -8,6 +8,11 @@ export const HOME_INTRO = {
     "Designer building brands, identities & digital experiences.",
   proof:
     "Currently: leading creative & marketing at Triton Finance Group, creating community as an Adobe Student Ambassador, and studying Cognitive Science & Design at UC San Diego.",
+  /** "In my free time I animate, write, and read." "animate" links to the animation TikTok once its URL is set. */
+  freeTime: {
+    animateHref: "https://www.tiktok.com/t/ZPFUKcJ4q/", // Harry Potter animation
+    mindHref: "https://methis.vercel.app",
+  },
   primaryCta: {
     label: "Email",
     href: `mailto:${ABOUT.connect.email}`,

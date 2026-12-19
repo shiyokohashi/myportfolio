@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 
-import { ABOUT } from "@/data/about";
 import { HOME_INTRO } from "@/data/home";
 
 export function AboutWindowContents({ showPhoto = false }: { showPhoto?: boolean }) {
@@ -24,11 +23,20 @@ export function AboutWindowContents({ showPhoto = false }: { showPhoto?: boolean
         <p className="about-window__lead">{HOME_INTRO.positioning}</p>
       </header>
       <p className="about-window__body">{HOME_INTRO.proof}</p>
-      {ABOUT.paragraphs.map((paragraph) => (
-        <p key={paragraph} className="about-window__body">
-          {paragraph}
-        </p>
-      ))}
+      <p className="about-window__body">
+        In my free time I{" "}
+        {HOME_INTRO.freeTime.animateHref ? (
+          <a href={HOME_INTRO.freeTime.animateHref} target="_blank" rel="noopener noreferrer">
+            animate
+          </a>
+        ) : (
+          "animate"
+        )}
+        , write, and read.{" "}
+        <a href={HOME_INTRO.freeTime.mindHref} target="_blank" rel="noopener noreferrer">
+          See what&rsquo;s going on in my mind.
+        </a>
+      </p>
       <p className="about-window__links">
         <a href={HOME_INTRO.primaryCta.href}>{HOME_INTRO.primaryCta.label}</a>
         {HOME_INTRO.secondaryLinks.map((link) => (
