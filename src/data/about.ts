@@ -11,7 +11,7 @@ export const ABOUT: AboutContent = {
   connect: {
     resume: {
       label: "Resume",
-      href: "/resume.pdf",
+      href: "/Shiyo%20Ohashi%20Resume.pdf",
     },
     email: "shiyo.ohashi@gmail.com",
     linkedin: {
