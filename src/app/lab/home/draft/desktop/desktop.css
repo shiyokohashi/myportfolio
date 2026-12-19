@@ -754,6 +754,17 @@
   color: rgba(29, 29, 31, 0.68);
 }
 
+/* Links inside the copy: underlined, like the ones below. */
+.about-window__body a {
+  color: rgba(29, 29, 31, 0.82);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-window__body a:hover {
+  opacity: 0.65;
+}
+
 .about-window__links {
   display: flex;
   flex-wrap: wrap;

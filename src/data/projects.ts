@@ -35,6 +35,24 @@ export const PROJECTS: PortfolioWork[] = [
     sections: [],
   },
   {
+    slug: "methis",
+    title: "Methis",
+    summary:
+      "A night sky for the things I save: screenshots, quotes and notes, connected like constellations.",
+    description: [
+      "Methis turns saved screenshots, links and notes into stars. Drag one onto another to connect them, and write why on the line.",
+    ],
+    year: "2026",
+    role: "Design & development",
+    tags: ["Web", "Product"],
+    color: "#1c1c1e",
+    thumbnail: "/images/projects/methis/constellation.webp",
+    mediaAspect: { width: 1920, height: 1200 },
+    externalUrl: "https://methis.shiyoohashi.com/demo",
+    detailLayout: "editorial",
+    sections: [],
+  },
+  {
     slug: "secretaryat",
     title: "Secretaryat",
     summary:
