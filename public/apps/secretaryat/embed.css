@@ -12,3 +12,8 @@ html.is-embedded .stable-app {
   min-height: 100%;
   border: 1px solid rgba(28, 23, 20, 0.32);
 }
+
+html.is-page #minimize-btn,
+html.is-page #close-btn {
+  display: none;
+}

@@ -142,6 +142,15 @@ export type PortfolioWork = {
   /** Full-bleed section flow with natural image sizing */
   detailLayout?: "standard" | "editorial";
   pdfUrl?: string;
+  /** A working copy of the project, playable in a frame on its detail page. */
+  liveDemo?: {
+    src: string;
+    title: string;
+    description?: string;
+    /** Frame size on wide screens; it scales down to fit narrower ones. */
+    width: number;
+    height: number;
+  };
   externalUrl?: string;
   /** Journalism archive grouping, e.g. Editorial Cartoons */
   group?: string;
