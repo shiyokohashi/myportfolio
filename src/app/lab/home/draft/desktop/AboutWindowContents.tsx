@@ -20,7 +20,6 @@ export function AboutWindowContents({ showPhoto = false }: { showPhoto?: boolean
       ) : null}
       <header className="about-window__header">
         <h2 className="about-window__title">{HOME_INTRO.name}</h2>
-        <p className="about-window__lead">{HOME_INTRO.positioning}</p>
       </header>
       <p className="about-window__body">{HOME_INTRO.proof}</p>
       <p className="about-window__body">
