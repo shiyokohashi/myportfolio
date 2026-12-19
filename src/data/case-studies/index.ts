@@ -6,6 +6,7 @@ import { BRISBANE_CASE_STUDY } from "./brisbane";
 import { BUILD_CHAPTERS } from "./build";
 import { DESKKEEPER_CASE_STUDY } from "./deskkeeper";
 import { GRADUAID_CASE_STUDY } from "./graduaid";
+import { METHIS_CASE_STUDY } from "./methis";
 import { PLORE_CASE_STUDY } from "./plore";
 import { SCRAL_CASE_STUDY } from "./scral";
 import { SECRETARYAT_CASE_STUDY } from "./secretaryat";
@@ -17,6 +18,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
   plore: PLORE_CASE_STUDY,
   graduaid: GRADUAID_CASE_STUDY,
   scral: SCRAL_CASE_STUDY,
+  methis: METHIS_CASE_STUDY,
   secretaryat: SECRETARYAT_CASE_STUDY,
   deskkeeper: DESKKEEPER_CASE_STUDY,
   "triton-finance-group": TRITON_CASE_STUDY,

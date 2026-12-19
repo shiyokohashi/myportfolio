@@ -11,7 +11,7 @@ export const HOME_INTRO = {
   /** "In my free time I animate, write, and read." "animate" links to the animation TikTok once its URL is set. */
   freeTime: {
     animateHref: "https://www.tiktok.com/t/ZPFUKcJ4q/", // Harry Potter animation
-    mindHref: "https://methis.vercel.app",
+    mindHref: "https://methis.shiyoohashi.com",
   },
   primaryCta: {
     label: "Email",
