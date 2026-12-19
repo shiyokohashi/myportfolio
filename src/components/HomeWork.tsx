@@ -46,11 +46,11 @@ const PRODUCT: HomeProject[] = [
     href: workHref("graduaid"),
   },
   {
-    title: "Deskkeeper",
-    summary: "A Mac utility for clearing a messy desktop: preview each file, decide in seconds, and move on.",
+    title: "Methis",
+    summary: "A night sky for the things I save: screenshots, quotes and notes, connected like constellations.",
     meta: "2026 · Design & development",
-    image: "/images/home-selected/deskkeeper.webp",
-    href: workHref("deskkeeper"),
+    image: "/images/projects/methis/constellation.webp",
+    href: workHref("methis"),
   },
   {
     title: "Secretaryat",
