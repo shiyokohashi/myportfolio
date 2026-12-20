@@ -29,6 +29,16 @@ export const metadata: Metadata = {
   },
   description:
     "Designer and builder, studying Cognitive Science at UC San Diego. I bring whimsy to tech.",
+  metadataBase: new URL("https://shiyoohashi.com"),
+  openGraph: {
+    type: "website",
+    siteName: "Shiyo Ohashi",
+    title: "Shiyo Ohashi",
+    description:
+      "Designer and builder, studying Cognitive Science at UC San Diego. I bring whimsy to tech.",
+    images: ["/og.png"], // the top of the homepage (DEFAULT_SHARE_IMAGE in lib/metadata.ts)
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

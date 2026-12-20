@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { WorkDetail } from "@/components/WorkDetail";
 import { JOURNALISM } from "@/data/journalism";
+import { workMetadata } from "@/lib/metadata";
 import { getWorkBySlug, getWorkSlugs } from "@/lib/portfolio";
 
 type JournalismWorkPageProps = {
@@ -10,6 +11,11 @@ type JournalismWorkPageProps = {
 
 export function generateStaticParams() {
   return getWorkSlugs(JOURNALISM);
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return workMetadata(getWorkBySlug(JOURNALISM, slug));
 }
 
 export default async function JournalismWorkPage({

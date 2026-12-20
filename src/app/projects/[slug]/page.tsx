@@ -7,6 +7,7 @@ import { MethisSandbox } from "@/components/MethisSandbox";
 import { PetPlayground } from "@/components/PetPlayground";
 import { getCaseStudy } from "@/data/case-studies";
 import { PROJECTS } from "@/data/projects";
+import { workMetadata } from "@/lib/metadata";
 import { getWorkBySlug, getWorkSlugs, getAdjacentWorks } from "@/lib/portfolio";
 
 type ProjectPageProps = {
@@ -15,6 +16,11 @@ type ProjectPageProps = {
 
 export function generateStaticParams() {
   return getWorkSlugs(PROJECTS);
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return workMetadata(getWorkBySlug(PROJECTS, slug), { caseStudy: true });
 }
 
 /** Projects whose cover is something to play with. */

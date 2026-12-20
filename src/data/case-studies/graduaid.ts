@@ -12,7 +12,7 @@ export const GRADUAID_CASE_STUDY: CaseStudy = {
   hero: {
     eyebrow: "Graduaid · Product design case study",
     question:
-      "How might we help UCSD students plan a degree they can actually register for — without juggling PDFs, degree audits, and spreadsheets that never validate prerequisites in calendar order?",
+      "How might UCSD students plan a degree they can actually register for?",
     skills: ["Product design", "Interaction design", "Information architecture", "Front-end development"],
     cover: {
       src: "/videos/graduaid-walkthrough.mov",

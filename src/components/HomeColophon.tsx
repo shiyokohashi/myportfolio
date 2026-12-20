@@ -1,3 +1,4 @@
+import { HomeIterationsPanel } from "@/components/HomeIterationsPanel";
 import { PAGE_GUTTER, SITE_SURFACE } from "@/lib/layout";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,10 @@ export function HomeColophon() {
         <span className="block text-balance">
           I am an avid reader, and it was inspired by the default text in PDFs you download online.
         </span>
+      </p>
+      {/* Earlier versions of this homepage, for the curious. */}
+      <p className="mt-8 text-center">
+        <HomeIterationsPanel variant="page" />
       </p>
     </footer>
   );

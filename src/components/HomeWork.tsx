@@ -18,20 +18,6 @@ type HomeProject = {
 /** Product case studies, strongest first: the first row sits right under the intro. */
 const PRODUCT: HomeProject[] = [
   {
-    title: "scral",
-    summary: "A public archive of writing, prompted by hand-curated pictures.",
-    meta: "2026 · Design & development",
-    image: "/images/home-selected/scral.webp",
-    href: workHref("scral"),
-  },
-  {
-    title: "Chirpet",
-    summary: "A sky of paper birds that hear the room: talk or play music, and the flock answers.",
-    meta: "2026 · Design & development",
-    image: "/images/projects/chirpet/listening-poster.webp",
-    href: workHref("chirpet"),
-  },
-  {
     title: "plore",
     summary: "A weekly bucket list of real-world challenges for your friend group.",
     meta: "Team project · COGS 123",
@@ -44,6 +30,20 @@ const PRODUCT: HomeProject[] = [
     meta: "2026 · Product design & development",
     image: "/images/home-selected/graduaid.webp",
     href: workHref("graduaid"),
+  },
+  {
+    title: "scral",
+    summary: "A public archive of writing, prompted by hand-curated pictures.",
+    meta: "2026 · Design & development",
+    image: "/images/home-selected/scral.webp",
+    href: workHref("scral"),
+  },
+  {
+    title: "Chirpet",
+    summary: "A sky of paper birds that hear the room: talk or play music, and the flock answers.",
+    meta: "2026 · Design & development",
+    image: "/images/projects/chirpet/listening-poster.webp",
+    href: workHref("chirpet"),
   },
   {
     title: "Methis",
@@ -171,7 +171,7 @@ export function HomeBranding() {
       id="branding"
       title="Branding"
       projects={BRANDING}
-      more={{ label: "View all graphic design", href: "/graphic-design" }}
+      more={{ label: "View all branding", href: "/graphic-design" }}
       className="pt-6 pb-20 sm:pt-8 sm:pb-28"
     />
   );
