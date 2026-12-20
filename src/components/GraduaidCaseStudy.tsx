@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { MediaCover } from "@/components/MediaCover";
 import { ProjectNavigation } from "@/components/ProjectNavigation";
 import { PROJECTS } from "@/data/projects";
-import { PAGE_GUTTER, SITE_SURFACE } from "@/lib/layout";
+import { LABEL, PAGE_GUTTER, SITE_SURFACE } from "@/lib/layout";
 import { getAdjacentWorks } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 import type { PortfolioWork } from "@/types/portfolio";
@@ -108,13 +108,13 @@ function ValidationBeat({
       {problem && solution ? (
         <div className="mt-5 grid gap-6 md:grid-cols-2 md:gap-8">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">
+            <p className={LABEL}>
               Design problem
             </p>
             <p className="mt-2 text-base leading-relaxed text-zinc-600">{problem}</p>
           </div>
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">
+            <p className={LABEL}>
               Solution
             </p>
             <p className="mt-2 text-base leading-relaxed text-zinc-600">{solution}</p>
@@ -347,7 +347,7 @@ export function GraduaidCaseStudy({ work }: GraduaidCaseStudyProps) {
             />
           </div>
           <div className="mt-14">
-            <p className="text-sm font-medium uppercase tracking-wide text-zinc-400">
+            <p className={LABEL}>
               Goals
             </p>
             <BulletList

@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { ProjectNavigation } from "@/components/ProjectNavigation";
-import { PAGE_GUTTER, SITE_SURFACE } from "@/lib/layout";
+import { LABEL, PAGE_GUTTER, SITE_SURFACE } from "@/lib/layout";
 import { cn } from "@/lib/utils";
 import {
   isTodo,
@@ -69,7 +69,6 @@ function Media({ item, priority }: { item: CaseStudyMedia; priority?: boolean })
             style={{ maxWidth: `min(100%, ${item.width}px)` }}
           />
         </div>
-        <Text copy={item.caption} className="mt-3 text-sm leading-relaxed text-zinc-500" />
       </figure>
     );
   }
@@ -98,7 +97,6 @@ function Media({ item, priority }: { item: CaseStudyMedia; priority?: boolean })
           <Image src={item.src} alt={item.alt} fill priority={priority} sizes="(max-width: 1024px) 100vw, 1100px" className="object-cover object-top" />
         )}
       </div>
-      <Text copy={item.caption} className="mt-3 text-sm leading-relaxed text-zinc-500" />
     </figure>
   );
 }
@@ -112,7 +110,6 @@ function Stats({ stats, large }: { stats: CaseStudyStat[]; large?: boolean }) {
           <dd>
             <p className={cn("font-display text-zinc-900", large ? "text-5xl sm:text-6xl" : "text-4xl")}>{stat.value}</p>
             <p className="mt-2 text-sm font-medium text-zinc-900">{stat.label}</p>
-            <Text copy={stat.note} className="mt-1 text-sm leading-relaxed text-zinc-500" />
           </dd>
         </div>
       ))}
@@ -126,18 +123,11 @@ function Chapter({ chapter }: { chapter: CaseStudyChapter }) {
     <section className="border-t border-zinc-200 pt-10">
       {/* A label that only repeats the headline is left out. */}
       {typeof chapter.headline === "string" && chapter.headline.toLowerCase() === chapter.label.toLowerCase() ? null : (
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">{chapter.label}</p>
+        <p className={LABEL}>{chapter.label}</p>
       )}
-      <Text copy={chapter.headline} as="h3" className="mt-3 font-display text-2xl text-zinc-900 sm:text-3xl" />
-      <Text copy={chapter.takeaway} className="mt-3 max-w-3xl text-lg leading-snug text-zinc-900 sm:text-xl" />
+      <Text copy={chapter.headline} as="h3" className="mt-2 font-display text-2xl leading-tight text-zinc-900 sm:text-3xl" />
+      <Text copy={chapter.takeaway} className="mt-4 max-w-2xl font-display text-xl leading-snug text-zinc-700 sm:text-[1.4rem]" />
 
-      {chapter.body?.length ? (
-        <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-zinc-600">
-          {chapter.body.map((copy, index) => (
-            <Text key={index} copy={copy} />
-          ))}
-        </div>
-      ) : null}
 
       {chapter.listen ? (
         <figure className="mt-6 max-w-md">
@@ -152,16 +142,6 @@ function Chapter({ chapter }: { chapter: CaseStudyChapter }) {
         </figure>
       ) : null}
 
-      {chapter.points?.length ? (
-        <ul className="mt-6 max-w-2xl space-y-2 text-base leading-relaxed text-zinc-600">
-          {chapter.points.map((point) => (
-            <li key={point} className="flex gap-3">
-              <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-zinc-400" />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
 
       {chapter.stats?.length ? (
         <div className="mt-10">
@@ -219,7 +199,7 @@ function Chapter({ chapter }: { chapter: CaseStudyChapter }) {
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">{label}</dt>
+      <dt className={LABEL}>{label}</dt>
       <dd className="mt-2 text-sm leading-relaxed text-zinc-900">{children}</dd>
     </div>
   );
@@ -286,18 +266,18 @@ export function CaseStudyPage({ study, prev, next, navBasePath = "/projects", co
           <div className="space-y-8">
             {hasCopy(overview.origin) ? (
               <div>
-                <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">Origin</h3>
+                <h3 className={LABEL}>Origin</h3>
                 <Text copy={overview.origin} className="mt-2 text-base leading-relaxed text-zinc-600" />
               </div>
             ) : null}
             {hasCopy(overview.problem) ? (
               <div>
-                <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">Problem</h3>
+                <h3 className={LABEL}>Problem</h3>
                 <Text copy={overview.problem} className="mt-2 text-base leading-relaxed text-zinc-600" />
               </div>
             ) : null}
             <div>
-              <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">How it works</h3>
+              <h3 className={LABEL}>How it works</h3>
               {isTodo(overview.howItWorks) ? (
                 <Text copy={overview.howItWorks} />
               ) : (
@@ -340,21 +320,17 @@ export function CaseStudyPage({ study, prev, next, navBasePath = "/projects", co
           </div>
         ) : null}
 
-        {/* Discovery, Design, Impact. */}
-        {acts.map((act) => (
-          <div key={act.title} className="mt-32">
-            <h2 className="font-display text-5xl text-zinc-900 sm:text-7xl">{act.title}</h2>
-            <div className="mt-12 space-y-20">
-              {act.chapters.map((chapter) => (
-                <Chapter key={chapter.label} chapter={chapter} />
-              ))}
-            </div>
-          </div>
-        ))}
+        {/* The chapters run straight on: no Discovery / Design / Impact headings, and no
+            supporting paragraphs, bullet lists, stat notes or image captions. A headline and one line carry each. */}
+        <div className="mt-24 space-y-20">
+          {acts.flatMap((act) => act.chapters).map((chapter) => (
+            <Chapter key={`${chapter.label}-${chapter.headline}`} chapter={chapter} />
+          ))}
+        </div>
 
         {links.length ? (
           <section className="mt-32 border-t border-zinc-200 pt-10">
-            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">See more</h2>
+            <h2 className={LABEL}>See more</h2>
             <ul className="mt-6 grid gap-6 sm:grid-cols-3">
               {links.map((link) => (
                 <li key={link.href}>

@@ -38,7 +38,7 @@ const ALL_PROJECTS: PortfolioWork[] = [
     slug: "methis",
     title: "Methis",
     summary:
-      "A night sky for the things I save: screenshots, quotes and notes, connected like constellations.",
+      "Cross-literary annotation and connections.",
     description: [
       "Methis turns saved screenshots, links and notes into stars. Drag one onto another to connect them, and write why on the line.",
     ],

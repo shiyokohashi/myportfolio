@@ -165,7 +165,7 @@ export const TRITON_TRADING_GROUP: PortfolioWork = {
       itemsLayout: "grid-3",
       items: [
         {
-          title: "WE WANT YOU",
+          title: "We want you",
           description:
             "Hero graphic for the FP&A track, built around a bold call-to-action.",
           image: `/images/projects/triton-trading/recruitment/asset-02.png`,
@@ -427,23 +427,6 @@ export const AEON: PortfolioWork = {
   detailLayout: "editorial",
   sections: [
     {
-      title: "Problem & concept",
-      layout: "wide",
-      columns: [
-        {
-          title: "The Problem",
-          description:
-            "For students and professionals alike, there never seems to be enough time.\n\nBetween deadlines, meetings, classes, and constant distractions, productivity tools can help organize our schedules—but they can't create more hours in the day.\n\nWhat if they could?",
-        },
-        {
-          title: "The Concept",
-          description:
-            "aeon is a wearable bracelet that gives users more time by allowing them to turn back time.\n\nA rotating inner band acts as the primary interaction. Turning the band rewinds time by a selected number of hours, allowing users to revisit moments, rethink decisions, and continue their day from a different point in time.",
-        },
-      ],
-      items: [],
-    },
-    {
       title: "Creative brief",
       layout: "wide",
       columns: [
@@ -511,7 +494,7 @@ export const AEON: PortfolioWork = {
           {
             title: "Twist to Lock In",
             description:
-              "Users rotate aeon's inner band to select how many hours they want to rewind. Once the desired time is reached, pressing the band inward locks in the selection and confirms the rewind. This two-step interaction makes changing time resistant to accidental activation.",
+              "Rotate the inner band to pick how many hours, then press it in to confirm, so it never rewinds by accident.",
           },
           {
             title: "Haptic Feedback",
@@ -553,7 +536,7 @@ export const AEON: PortfolioWork = {
     {
       title: "Marketing Strategy",
       description:
-        "Rather than positioning aeon as a science-fiction device, the campaign sells a lifestyle.\n\nThe creative direction reimagines hustle culture through a more optimistic lens: having enough time to pursue ambitious careers without sacrificing personal goals. Editorial-inspired photography, premium product imagery, and minimalist layouts position aeon alongside modern lifestyle technology rather than traditional consumer electronics.",
+        "Rather than positioning aeon as a science-fiction device, the campaign sells a lifestyle: enough time for an ambitious career without giving up everything else.",
       layout: "contained",
       items: [],
     },

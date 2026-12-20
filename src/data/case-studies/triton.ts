@@ -52,36 +52,8 @@ export const TRITON_CASE_STUDY: CaseStudy = {
   ],
   acts: [
     {
-      title: "Discovery",
-      chapters: [
-        {
-          label: "Audience",
-          headline: "Recruiting students who scroll first",
-          takeaway: "Students needed to see what the club does and who's in it before they'd show up to an info night.",
-          body: [
-            "Most students first meet a club on Instagram or LinkedIn, then decide whether to stop at its table. So every channel had to answer the same questions quickly: what the club does, which division fits, and when to show up.",
-          ],
-        },
-      ],
-    },
-    {
       title: "Design",
       chapters: [
-        {
-          label: "One system",
-          headline: "One look, every channel",
-          takeaway:
-            "Work spans the rebrand to TFG, social recaps, portfolio headers, Winter 2027, Fall 2026 and Spring 2026 recruitment, and a tabling banner — designed to stay cohesive from Instagram to LinkedIn to in-person outreach.",
-        },
-        {
-          label: "Sketches",
-          headline: "Lettered by hand first",
-          takeaway:
-            "The monogram started as a notebook page of T, F and G lettering: some built around a trident, most working out how the three letters could share one stem.",
-          media: [
-            { src: `${IMG}/rebrand/sketches.webp`, alt: "Notebook page of hand-drawn TFG monogram explorations", caption: "Early monogram sketches, from my notebook.", width: 1224, height: 1560 },
-          ],
-        },
         {
           label: "Rebrand",
           headline: "From a seal to a monogram",
@@ -125,11 +97,11 @@ export const TRITON_CASE_STUDY: CaseStudy = {
         },
         {
           label: "Spring Recruitment 2026",
-          headline: "WE WANT YOU",
+          headline: "We want you",
           takeaway: "Spring 2026 recruitment collateral for info sessions, social, and on-campus outreach.",
           columns: 3,
           media: [
-            poster("recruitment/asset-02.png", "WE WANT YOU poster", "WE WANT YOU: hero graphic for the FP&A track, built around a bold call-to-action.", 1080, 1350),
+            poster("recruitment/asset-02.png", "WE WANT YOU poster", "We want you: hero graphic for the FP&A track, built around a bold call-to-action.", 1080, 1350),
             poster("recruitment/asset-03.png", "What we're looking for poster", "What we're looking for: qualifications and expectations for Financial Planning & Analysis applicants.", 1080, 1350),
             poster("recruitment/asset-05.png", "The cards poster", "The cards: TFG's playing-card motif with market chart imagery.", 1080, 1350),
             poster("recruitment/asset-01.png", "Recruitment schedule", "Recruitment schedule: tabling, info nights, and invite-only events.", 1275, 1650),
