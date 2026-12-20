@@ -8,6 +8,7 @@ import {
   HOME_ITERATIONS,
   type HomeIteration,
 } from "@/data/home-iterations";
+import { LABEL } from "@/lib/layout";
 import { cn } from "@/lib/utils";
 
 function IterationPreview({ iteration }: { iteration: HomeIteration }) {
@@ -54,7 +55,7 @@ function IterationRow({ iteration }: { iteration: HomeIteration }) {
             {iteration.title}
           </h3>
           {iteration.badge ? (
-            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-400">
+            <span className={LABEL}>
               {iteration.badge}
             </span>
           ) : null}

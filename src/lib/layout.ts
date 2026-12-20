@@ -29,6 +29,8 @@ export const PAGE_END_PB =
  * item: project / service titles
  * body: positioning, blurbs, descriptions
  * meta: roles, nav links, secondary CTAs
+ *
+ * No all caps anywhere: labels are sentence case, never uppercase or tracked.
  */
 export const HOME_TYPE = {
   name: "font-display font-bold text-[clamp(4.25rem,13vw,9.5rem)] leading-[0.92] tracking-[-0.035em]",
@@ -56,3 +58,8 @@ export const HOME_CARD_MEDIA_IMG =
 /** Same hover treatment, but never crop — for posters with important text. */
 export const HOME_CARD_MEDIA_IMG_CONTAIN =
   "object-contain object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]";
+/**
+ * A small label over a section, fact or chapter, e.g. "My role" or "Inspiration".
+ * Sentence case in Scral Serif, quieter than the headline it sits over. No all caps.
+ */
+export const LABEL = "font-display text-[0.95rem] text-zinc-500";

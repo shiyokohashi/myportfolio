@@ -1,11 +1,11 @@
-import { type CaseStudy, todo } from "@/types/caseStudy";
+import type { CaseStudy } from "@/types/caseStudy";
 
 const IMG = "/images/projects/methis";
 const SITE = "https://methis.shiyoohashi.com";
 
 /**
  * Methis. The name, inspiration and logo copy is Shiyo's; how it works is
- * described from the live site. Every todo(...) is something still to fill in.
+ * described from the live site.
  */
 export const METHIS_CASE_STUDY: CaseStudy = {
   slug: "methis",
@@ -20,7 +20,7 @@ export const METHIS_CASE_STUDY: CaseStudy = {
   },
   overview: {
     name: "Methis",
-    definition: "A night sky for the things I save: screenshots, quotes and notes become stars, and the lines between them say why they connect.",
+    definition: "Cross-literary annotation and connections.",
     origin:
       "I wanted to be able to remember and connect the screenshots I saved, and to think through them on purpose instead of letting them sink in my camera roll.",
     problem:
@@ -32,8 +32,8 @@ export const METHIS_CASE_STUDY: CaseStudy = {
     ],
   },
   facts: {
-    role: todo("Your role, e.g. Design & development, and the tools you built it with"),
-    timeline: todo("When you made it, e.g. 2026"),
+    role: "Design & development, built with JavaScript, Supabase and Cloudflare",
+    timeline: "One day in 2026. Rome wasn't built in a day, but Methis was.",
     outcome: "Live at methis.shiyoohashi.com, with a sandbox anyone can try",
   },
   metrics: [],
@@ -71,20 +71,26 @@ export const METHIS_CASE_STUDY: CaseStudy = {
           ],
           media: [
             {
-              src: `${IMG}/demo-night.webp`,
-              alt: "The Methis sandbox at night: quotes from William James, Emerson, Keats and Emily Dickinson joined by lines labelled with why they connect",
-              caption: "The sandbox: quotes joined by lines that say why, like “attention without grabbing.”",
-              width: 1920,
-              height: 1200,
+              src: "/videos/methis-connect.mp4",
+              alt: "Screen recording of the Methis sandbox: holding Keats's quote, drawing a line to Emily Dickinson's poem, writing why they connect, then dragging the poem as its connected notes follow",
+              caption: "Hold, drag, let go: the two light up, and the line asks why.",
+              video: true,
+              poster: `${IMG}/connect-poster.jpg`,
             },
           ],
-          columns: 2,
         },
         {
           label: "Day and night",
           headline: "Two skies",
           takeaway: "Press D to switch between a night sky and a paper-white day.",
           media: [
+            {
+              src: `${IMG}/demo-night.webp`,
+              alt: "The Methis sandbox at night: quotes from William James, Emerson, Keats and Emily Dickinson joined by lines labelled with why they connect",
+              caption: "The sandbox: quotes joined by lines that say why, like “attention without grabbing.”",
+              width: 1920,
+              height: 1200,
+            },
             {
               src: `${IMG}/demo-day.webp`,
               alt: "The same Methis sandbox in day mode: black text and grey lines on white",
@@ -97,7 +103,7 @@ export const METHIS_CASE_STUDY: CaseStudy = {
           label: "Logo",
           headline: "An owl, a heart, an M",
           takeaway: "The logo is an owl head in the shape of a heart or an M.",
-          media: [{ src: `${IMG}/logo.png`, alt: "The Methis logo: a black owl head shaped like a heart, or an M", width: 256, height: 256 }],
+          media: [{ src: `${IMG}/logo.webp`, alt: "The Methis logo: a black owl head shaped like a heart, or an M", width: 1312, height: 1199 }],
           columns: 3,
         },
       ],
