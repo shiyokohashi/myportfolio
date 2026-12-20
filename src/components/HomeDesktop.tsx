@@ -1,7 +1,6 @@
 "use client";
 
 import { DesktopShell } from "@/app/lab/home/draft/desktop/DesktopShell";
-import { HomeIterationsPanel } from "@/components/HomeIterationsPanel";
 import { MacBook } from "@/components/MacBook";
 
 /** The desktop homepage, running on a MacBook. */
@@ -20,9 +19,6 @@ export function HomeDesktop() {
           }}
         />
       </MacBook>
-      <div className="mac-desk__below">
-        <HomeIterationsPanel variant="page" />
-      </div>
     </div>
   );
 }

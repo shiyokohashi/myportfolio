@@ -1301,17 +1301,8 @@ export function DesktopShell({
     [appWindows, chirpetState, hasSky],
   );
 
-  const dockLinks: DockLink[] = useMemo(
-    () => [
-      // Contact (email, LinkedIn) lives in plain sight at the top of the page; the dock keeps to apps.
-      {
-        id: "resume",
-        label: ABOUT.connect.resume.label,
-        open: resumeWindow.open && !resumeWindow.minimized,
-      },
-    ],
-    [resumeWindow.minimized, resumeWindow.open],
-  );
+  // Contact and the resume live in plain sight at the top of the page; the dock keeps to apps.
+  const dockLinks: DockLink[] = [];
 
   return (
     <DesktopHoverTipProvider>

@@ -377,7 +377,7 @@ export const ADOBE_CAMPUS_CASE_STUDY: PortfolioWork = {
   ],
 };
 
-/** Moved from Webdev & Apps — AEON is brand and campaign work. */
+/** Moved from Product design — AEON is brand and campaign work. */
 export const AEON: PortfolioWork = {
   slug: "aeon",
   title: "aeon",

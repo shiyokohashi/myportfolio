@@ -19,7 +19,7 @@ type CategoryRoute = {
 const CATEGORY_ROUTES: Record<string, CategoryRoute> = {
   projects: {
     href: "/projects",
-    label: "Webdev & Apps",
+    label: "Product design",
     works: PROJECTS,
   },
   "graphic-design": {
@@ -39,7 +39,7 @@ const CATEGORY_ROUTES: Record<string, CategoryRoute> = {
   },
   journalism: {
     href: "/journalism",
-    label: "Cartoons",
+    label: "Journalism",
     works: JOURNALISM,
   },
 };

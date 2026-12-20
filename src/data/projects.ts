@@ -1,7 +1,7 @@
 import type { PortfolioWork } from "@/types/portfolio";
 
-/** Webdev & Apps — the /projects archive. Branding work lives in graphic-design.ts. */
-export const PROJECTS: PortfolioWork[] = [
+/** Product design — the /projects archive. Branding work lives in graphic-design.ts. */
+const ALL_PROJECTS: PortfolioWork[] = [
   {
     slug: "plore",
     title: "plore",
@@ -533,3 +533,17 @@ export const PROJECTS: PortfolioWork[] = [
     ],
   },
 ];
+
+/** The main case studies, strongest first; the same order as the homepage. */
+export const MAIN_PROJECT_SLUGS = ["plore", "graduaid", "scral", "chirpet", "methis", "secretaryat"];
+
+const rank = (slug: string) => {
+  const i = MAIN_PROJECT_SLUGS.indexOf(slug);
+  return i === -1 ? MAIN_PROJECT_SLUGS.length : i;
+};
+
+/** Main case studies first, then the smaller things in their own order (previous/next follow this too). */
+export const PROJECTS: PortfolioWork[] = [...ALL_PROJECTS].sort((a, b) => rank(a.slug) - rank(b.slug));
+
+/** Experiments and older builds, listed under the main work. */
+export const SMALLER_PROJECTS = PROJECTS.filter((work) => !MAIN_PROJECT_SLUGS.includes(work.slug));

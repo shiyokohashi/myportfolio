@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudyPage } from "@/components/CaseStudyPage";
 import { getCaseStudy } from "@/data/case-studies";
 import { GRAPHIC_DESIGN } from "@/data/graphic-design";
+import { workMetadata } from "@/lib/metadata";
 import { getWorkBySlug, getWorkSlugs, getAdjacentWorks } from "@/lib/portfolio";
 
 type GraphicDesignWorkPageProps = {
@@ -11,6 +12,11 @@ type GraphicDesignWorkPageProps = {
 
 export function generateStaticParams() {
   return getWorkSlugs(GRAPHIC_DESIGN);
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return workMetadata(getWorkBySlug(GRAPHIC_DESIGN, slug), { caseStudy: true });
 }
 
 export default async function GraphicDesignWorkPage({
