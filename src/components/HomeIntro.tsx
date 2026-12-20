@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import favicon from "@/app/icon.png";
 import { HeroExitReveal } from "@/components/HeroExitReveal";
-import { MethisTablet } from "@/components/MethisTablet";
 import { NotebookFlipbook } from "@/components/NotebookFlipbook";
 import { HOME_INTRO } from "@/data/home";
 import { HOME_TYPE, PAGE_GUTTER, SITE_SURFACE } from "@/lib/layout";
@@ -39,8 +38,7 @@ export function HomeIntro({ layout = "corridor" }: { layout?: "corridor" | "desk
             <h2 id="intro-heading" className="sr-only">
               {HOME_INTRO.name}
             </h2>
-            <NotebookFlipbook className="mt-12 mb-10 sm:mt-20 sm:mb-14" />
-            <MethisTablet className="mb-10 sm:mb-14" />
+            <NotebookFlipbook className="mt-4 mb-10 sm:mt-8 sm:mb-14" />
           </>
         ) : (
           // Archived corridor iteration keeps its original intro.
