@@ -106,32 +106,32 @@ function Entry({ entry }: { entry: IndexEntry }) {
     <li className="border-t border-zinc-900/80">
       <Link
         href={entry.href}
-        className="group grid items-baseline gap-x-10 gap-y-3 py-7 sm:py-9 md:grid-cols-12"
+        className="group grid items-baseline gap-x-10 gap-y-2 py-6 text-sm leading-relaxed sm:py-7 md:grid-cols-12"
       >
         <div className="md:col-span-3">
-          <h3 className="text-2xl leading-tight sm:text-[1.75rem]">
+          <h3 className="font-display text-xl leading-tight">
             <span className="underline decoration-transparent decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-zinc-900">
               {entry.title}
             </span>
           </h3>
-          <p className="mt-1.5 text-sm">{entry.meta}</p>
+          <p className="mt-1">{entry.meta}</p>
         </div>
         <div className="md:col-span-6">
           {entry.metrics ? (
-            <dl className="mb-4 flex flex-wrap gap-x-10 gap-y-4">
+            <dl className="mb-3 flex flex-wrap gap-x-10 gap-y-3">
               {entry.metrics.map((metric) => (
                 <div key={metric.label} className="flex flex-col-reverse">
-                  <dt className="mt-1 text-sm">{metric.label}</dt>
-                  <dd className="text-3xl leading-none sm:text-4xl">{metric.value}</dd>
+                  <dt>{metric.label}</dt>
+                  <dd className="text-2xl leading-none sm:text-3xl">{metric.value}</dd>
                 </div>
               ))}
             </dl>
           ) : null}
-          <p className={cn("leading-snug", entry.metrics ? "text-lg" : "text-xl sm:text-[1.4rem]")}>{entry.line}</p>
+          <p>{entry.line}</p>
         </div>
         {/* One line on a phone; a column on the right on wider screens. */}
-        <p className="text-sm leading-relaxed md:hidden">{entry.skills.join(" · ")}</p>
-        <ul className="hidden text-sm leading-relaxed md:col-span-3 md:block md:text-right" aria-label="Skills">
+        <p className="md:hidden">{entry.skills.join(" · ")}</p>
+        <ul className="hidden md:col-span-3 md:block md:text-right" aria-label="Skills">
           {entry.skills.map((skill) => (
             <li key={skill}>{skill}</li>
           ))}
@@ -160,12 +160,12 @@ function WorkSection({
       aria-labelledby={`${id}-heading`}
       className={cn("relative z-40 scroll-mt-20", SITE_SURFACE, PAGE_GUTTER, className)}
     >
-      {/* All black, all Scral Serif: the hierarchy comes from size alone. */}
-      <div className="mx-auto w-full max-w-6xl font-display text-zinc-900">
-        <h2 id={`${id}-heading`} className="text-2xl sm:text-[1.75rem]">
+      {/* All black. Headings in Scral Serif; everything else one small size of Helvetica, but the numbers. */}
+      <div className="mx-auto w-full max-w-6xl font-sans text-zinc-900">
+        <h2 id={`${id}-heading`} className="font-display text-xl sm:text-2xl">
           {title}
         </h2>
-        <ul className="mt-8 border-b border-zinc-900/80 sm:mt-10">
+        <ul className="mt-6 border-b border-zinc-900/80 sm:mt-8">
           {entries.map((entry) => (
             <Entry key={entry.title} entry={entry} />
           ))}
@@ -173,7 +173,7 @@ function WorkSection({
         <div className="mt-10 flex justify-end sm:mt-12">
           <Link
             href={more.href}
-            className="group inline-flex items-center gap-1.5 text-base underline-offset-4 hover:underline"
+            className="group inline-flex items-center gap-1.5 text-sm underline-offset-4 hover:underline"
           >
             {more.label}
             <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
