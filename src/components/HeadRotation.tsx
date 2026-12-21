@@ -519,8 +519,11 @@ function Hole({
   );
 }
 
-/** A run of words in my face, with its own styling (a label, a paragraph, a list line). */
-export type Words = { text: string; className?: string };
+/**
+ * A run of words in my face, with its own styling (a label, a paragraph, a list line). With an
+ * `href` it's a link, opened in a new tab; its words hold still so it can be clicked.
+ */
+export type Words = { text: string; className?: string; href?: string };
 
 /** The oval the words keep inside, as a share of the hole (a little in from its edge). */
 const OVAL = { rx: 46, ry: 47 };
@@ -684,20 +687,36 @@ function WarpText({ blocks }: { blocks: Words[] }) {
         style={{ shapeOutside: SIDE.right }}
       />
       <div data-pad aria-hidden />
-      {blocks.map((block, b) => (
-        <p key={b} className={block.className}>
-          {block.text.split(" ").map((word, w) => (
-            <span key={w}>
-              <span
-                data-l
-                className="inline-block whitespace-nowrap will-change-transform"
-              >
-                {word}
-              </span>{" "}
-            </span>
-          ))}
-        </p>
-      ))}
+      {blocks.map((block, b) =>
+        block.href ? (
+          <p key={b} className={block.className}>
+            <a
+              href={block.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              // Opening the link shouldn't also hold or let go of my head.
+              onClick={(event) => event.stopPropagation()}
+              onPointerDown={(event) => event.stopPropagation()}
+              className="pointer-events-auto underline decoration-zinc-400 underline-offset-[0.2em] transition-colors hover:decoration-zinc-900"
+            >
+              {block.text}
+            </a>
+          </p>
+        ) : (
+          <p key={b} className={block.className}>
+            {block.text.split(" ").map((word, w) => (
+              <span key={w}>
+                <span
+                  data-l
+                  className="inline-block whitespace-nowrap will-change-transform"
+                >
+                  {word}
+                </span>{" "}
+              </span>
+            ))}
+          </p>
+        ),
+      )}
     </div>
   );
 }

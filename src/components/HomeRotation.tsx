@@ -343,6 +343,11 @@ const PRESENT: Words[] = [
   { text: "VP Marketing @ Women in Tech" },
   { text: "Brand & Growth @ RAIN and Stēle" },
   { text: "Community @ Adobe Ambassador" },
+  {
+    text: "get in my head ↗",
+    href: "https://methis.shiyoohashi.com/portfolio",
+    className: "mt-[0.9em] text-[0.8em] italic",
+  },
 ];
 
 /**
