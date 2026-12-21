@@ -266,3 +266,10 @@
 .nb-writing-link:hover {
   opacity: 0.55;
 }
+
+/* Barely any shine on a turning page: the flip library's banded inner shadow reads as gloss on
+   paper, so it's kept as only a trace. The shadow cast on the page underneath stays. */
+.nb-root .stf__innerShadow,
+.nb-root .stf__hardInnerShadow {
+  opacity: 0.15 !important;
+}
