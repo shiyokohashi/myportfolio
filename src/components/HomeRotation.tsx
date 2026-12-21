@@ -387,7 +387,7 @@ export function HomeRotation() {
             </p>
           ) : undefined,
         )}
-        /* Opens a little turned to the right, on And Child, held until my head is clicked. */
+        /* Opens a little turned to the right, on And Child, and follows the mouse from there. */
         openAt={2.3}
         face={PRESENT}
         past={
