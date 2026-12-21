@@ -118,7 +118,7 @@ export const BRISBANE_CASE_STUDY: CaseStudy = {
             "Aquatics ticket: overhead pool lanes with stadium seating at the base.",
             "System designed to extend across additional sports.",
           ],
-          media: [page("tickets.png", "Finished Brisbane 2032 track and field and swimming event tickets")],
+          media: [page("tickets.webp", "Finished Brisbane 2032 track and field and swimming event tickets")],
         },
       ],
     },
