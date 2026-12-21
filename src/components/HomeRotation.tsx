@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HeadRotation, type Words } from "@/components/HeadRotation";
 import { SITE_SURFACE } from "@/lib/layout";
 import { cn } from "@/lib/utils";
+import { HomeContactLinks } from "@/components/HomeContactLinks";
 
 /** "shiyo" and "ohashi": bold sans, half above the middle line of the page. */
 const NAME =
@@ -381,6 +382,8 @@ export function HomeRotation() {
             </p>
           ) : undefined,
         )}
+        /* Opens a little turned to the right, on And Child, held until my head is clicked. */
+        openAt={2.3}
         face={PRESENT}
         past={
           <div>
@@ -424,6 +427,8 @@ export function HomeRotation() {
           );
         })}
       />
+      {/* How to reach me, on the first screen: under my head on a computer, last on a phone. */}
+      <HomeContactLinks className="justify-center sm:absolute sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2" />
     </section>
   );
 }
