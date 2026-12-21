@@ -47,6 +47,7 @@ export function HeadRotation({
   face = [],
   past,
   future,
+  openAt,
   leftClassName,
   rightClassName,
 }: {
@@ -64,22 +65,26 @@ export function HeadRotation({
   past?: ReactNode;
   /** Beside my head on the right while I face furthest right, in place of the project notes. */
   future?: ReactNode;
+  /** If set, the page opens turned this many photos from facing front (right is positive),
+   *  held there until my head is clicked. */
+  openAt?: number;
   leftClassName?: string;
   rightClassName?: string;
   /** For each projection, how strongly its colour carries onto my dark hair; 0.5 if not given. */
   glows?: number[];
 }) {
   const n = FRAMES.length;
-  const [angle, setAngle] = useState(START);
-  const angleRef = useRef(START);
+  const open = START + (openAt ?? 0);
+  const [angle, setAngle] = useState(open);
+  const angleRef = useRef(open);
   /** Where it's heading; it eases toward this, never wrapped. */
-  const target = useRef(START);
+  const target = useRef(open);
   const drag = useRef<number | null>(null);
   /** Where a press started, to tell a click from a drag. */
   const press = useRef<{ x: number; y: number } | null>(null);
   /** Held: it stops following the mouse until it's clicked again. */
-  const [held, setHeld] = useState(false);
-  const heldRef = useRef(false);
+  const [held, setHeld] = useState(openAt !== undefined);
+  const heldRef = useRef(openAt !== undefined);
   /** Set when it's let go, so the next look at the mouse picks up from where the head is. */
   const resync = useRef<(() => void) | null>(null);
   const slider = useRef<HTMLDivElement>(null);
