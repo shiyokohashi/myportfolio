@@ -1,13 +1,9 @@
 import { HomeColophon } from "@/components/HomeColophon";
-import { HomeDesktop } from "@/components/HomeDesktop";
 import { HomeGallery } from "@/components/HomeGallery";
-import { HomeHero } from "@/components/HomeHero";
 import { HomeIntro } from "@/components/HomeIntro";
-import { MethisTablet } from "@/components/MethisTablet";
+import { HomeRotation } from "@/components/HomeRotation";
 import { HomeBranding, HomeProductWork } from "@/components/HomeWork";
 import { PAINTINGS } from "@/data/paintings";
-import { PAGE_GUTTER, SITE_SURFACE } from "@/lib/layout";
-import { cn } from "@/lib/utils";
 
 /** The gallery opens on Ride or Die; the rest follow the archive's order. */
 const FIRST_PAINTING = "horse-faces";
@@ -18,20 +14,16 @@ const GALLERY_PAINTINGS = [
 ];
 
 /**
- * Paintings one scroll up. The page opens on who I am, with the MacBook
- * most of the way onto the screen; product work and branding follow below it.
+ * Paintings one scroll up. The page opens on my head, turning, with my work
+ * projected onto it; product work and branding follow below it, then the notebook.
  */
 export default function Home() {
   return (
     <HomeGallery paintings={GALLERY_PAINTINGS}>
-      <HomeHero />
-      <HomeDesktop />
+      <HomeRotation />
       <HomeProductWork />
       <HomeBranding />
-      {/* All the work above, connected; then the notebook (who I am, how to reach me) closes the page. */}
-      <section aria-label="My work, mapped in Methis" className={cn("relative z-40 flex justify-center", SITE_SURFACE, PAGE_GUTTER)}>
-        <MethisTablet />
-      </section>
+      {/* Then the notebook (who I am, how to reach me) closes the page. */}
       <HomeIntro layout="desktop" />
       <HomeColophon />
     </HomeGallery>
