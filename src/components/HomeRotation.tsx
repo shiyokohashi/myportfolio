@@ -262,19 +262,19 @@ const ON_THE_TURN = [
   "portrait-mode",
   "ride-or-die",
   "tiger-daughter",
-  "triton",
+  "methis",
   "plore",
   "untitled",
   "scral",
   "chirpet",
   "teething",
-  "methis",
+  "tabl",
   "girl-dinner",
   "blue-floral-portrait",
   "chopsticks",
   "momdonna",
   "secretaryat",
-  "tabl",
+  "triton",
 ];
 /** Under "ohashi" while a project is on my head: its one-line description from the site, and its page. */
 const ABOUT: Record<string, { description: string; href: string }> = {
