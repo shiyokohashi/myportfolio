@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { HeadRotation } from "@/components/HeadRotation";
+import { HeadRotation, type Words } from "@/components/HeadRotation";
 import { SITE_SURFACE } from "@/lib/layout";
 import { cn } from "@/lib/utils";
 
@@ -253,6 +253,13 @@ const ALL = GROUPS.flatMap((group) => group.pieces);
 
 /** What's on the turn, in order, starting straight on: each project with a question, then a painting or two. */
 const ON_THE_TURN = [
+  "leaving-the-nest",
+  "aeon",
+  "portrait-mode",
+  "and-child",
+  "brisbane-2032",
+  "ride-or-die",
+  "triton",
   "tiger-daughter",
   "plore",
   "untitled",
@@ -266,13 +273,6 @@ const ON_THE_TURN = [
   "secretaryat",
   "momdonna",
   "tabl",
-  "leaving-the-nest",
-  "aeon",
-  "portrait-mode",
-  "and-child",
-  "brisbane-2032",
-  "ride-or-die",
-  "triton",
 ];
 /** Under "ohashi" while a project is on my head: its one-line description from the site, and its page. */
 const ABOUT: Record<string, { description: string; href: string }> = {
@@ -326,9 +326,26 @@ const PIECES = ON_THE_TURN.map((id) =>
   ALL.find((piece) => piece.id === id),
 ).filter((piece): piece is Piece => !!piece);
 
+/** The small label over Past and Future. */
+const LABEL = "font-display text-base text-zinc-500 italic";
+
+/** In my face, straight on. */
+const PRESENT: Words[] = [
+  { text: "Present", className: "mb-[0.9em] text-zinc-500 italic" },
+  {
+    text: "I'm a product designer bringing whimsy to tech and building brands, communities, experiences.",
+    className: "mb-[0.4em]",
+  },
+  { text: "Studying Cognitive Science Design @ UC San Diego" },
+  { text: "VP Marketing @ Women in Tech" },
+  { text: "Brand & Growth @ RAIN and Stēle" },
+  { text: "Community @ Adobe Ambassador" },
+];
+
 /**
- * The homepage's first screen: my head, turning, with my work projected onto it;
+ * The homepage's first screen: my head, turning with the mouse, with my work projected onto it;
  * "shiyo" and the question a project answers on one side, "ohashi" and what it is on the other.
+ * Facing left shows my past, straight on my present (in my face), facing right my future.
  */
 export function HomeRotation() {
   return (
@@ -347,7 +364,6 @@ export function HomeRotation() {
         className="w-[min(88vw,64svh)] sm:w-[min(94vw,84svh,940px)]"
         projections={PIECES.map((piece) => piece.image)}
         glows={PIECES.map((piece) => piece.glow ?? 0.5)}
-        links={PIECES.map((piece) => ABOUT[piece.id]?.href)}
         /* My name either side of my head, its line level with the middle; on a phone, above and below it. */
         leftClassName="order-first sm:top-1/2 sm:left-[4vw]"
         rightClassName="sm:top-1/2 sm:right-[4vw] sm:items-end"
@@ -357,19 +373,43 @@ export function HomeRotation() {
           piece.question ? (
             <p
               key={piece.id}
-              className="font-display text-lg leading-snug text-balance text-zinc-900 sm:text-xl"
+              className="font-display text-base leading-snug text-balance text-zinc-900 sm:text-lg"
             >
               {piece.question}
             </p>
           ) : undefined,
         )}
+        face={PRESENT}
+        past={
+          <div>
+            <p className={LABEL}>Past</p>
+            <ul className="mt-1 space-y-0.5 font-display text-base leading-snug text-zinc-900">
+              <li>Editorial cartoons &amp; journalism</li>
+              <li>Marketing &amp; community — Triton Finance Group</li>
+              <li>A childhood spent reading, writing &amp; painting</li>
+            </ul>
+          </div>
+        }
+        future={
+          <div className="font-display text-base leading-snug text-zinc-900 sm:text-right">
+            <p className={LABEL}>Future</p>
+            <p className="mt-1 text-pretty text-zinc-600">
+              Based in SF &amp; SD, looking for roles in:
+            </p>
+            <ul className="mt-1 space-y-0.5">
+              <li>Product &amp; Experience Design</li>
+              <li>Community &amp; Ecosystem Building</li>
+              <li>Creative Direction</li>
+            </ul>
+          </div>
+        }
         rightNotes={PIECES.map((piece) => {
           const about = ABOUT[piece.id];
           if (!about) return undefined;
           return (
             <div
               key={piece.id}
-              className="text-sm leading-relaxed text-zinc-600"
+              className="text-xs leading-relaxed text-zinc-600"
             >
               <p className="text-pretty">{about.description}</p>
               <Link
