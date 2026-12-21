@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 
 import { CaseStudyPage } from "@/components/CaseStudyPage";
 import { ChirpetStage } from "@/components/ChirpetStage";
-import { METHIS_DEMO, MethisSandbox } from "@/components/MethisSandbox";
+import {
+  METHIS_DEMO,
+  METHIS_PORTFOLIO,
+  MethisPortfolio,
+  MethisSandbox,
+} from "@/components/MethisSandbox";
 import { PetPlayground } from "@/components/PetPlayground";
 import { ProjectTablet, SandboxFrame } from "@/components/ProjectTablet";
 import { SecretaryatLive } from "@/components/SecretaryatLive";
@@ -42,12 +47,21 @@ const COVERS: Record<string, ReactNode> = {
     </ProjectTablet>
   ),
   methis: (
-    <ProjectTablet
-      caption="The live sandbox. Your changes stay in your browser."
-      href={METHIS_DEMO}
-    >
-      <MethisSandbox />
-    </ProjectTablet>
+    <>
+      <ProjectTablet
+        caption="The live sandbox. Your changes stay in your browser."
+        href={METHIS_DEMO}
+      >
+        <MethisSandbox />
+      </ProjectTablet>
+      <ProjectTablet
+        className="mt-16 sm:mt-24"
+        caption="My own portfolio, mapped in Methis."
+        href={METHIS_PORTFOLIO}
+      >
+        <MethisPortfolio />
+      </ProjectTablet>
+    </>
   ),
   secretaryat: <SecretaryatLive />,
   tabl: (
