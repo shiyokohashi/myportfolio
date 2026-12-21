@@ -213,6 +213,8 @@ type CaseStudyPageProps = {
   navBasePath?: string;
   /** Shown in place of the cover picture, e.g. something to play with. */
   coverSlot?: ReactNode;
+  /** Shown right under the overview and facts, before the numbers and chapters. */
+  afterFacts?: ReactNode;
 };
 
 /** A case study laid out as: question, summary, numbers, then Discovery, Design and Impact. */
@@ -235,7 +237,14 @@ function TeamFact({ team }: { team: NonNullable<CaseStudy["facts"]["team"]> }) {
   );
 }
 
-export function CaseStudyPage({ study, prev, next, navBasePath = "/projects", coverSlot }: CaseStudyPageProps) {
+export function CaseStudyPage({
+  study,
+  prev,
+  next,
+  navBasePath = "/projects",
+  coverSlot,
+  afterFacts,
+}: CaseStudyPageProps) {
   const { hero, overview, facts, metrics, acts, links } = study;
 
   return (
@@ -313,6 +322,8 @@ export function CaseStudyPage({ study, prev, next, navBasePath = "/projects", co
             <Text copy={facts.outcome} as="span" />
           </Fact>
         </dl>
+
+        {afterFacts ? <div className="mt-16 sm:mt-20">{afterFacts}</div> : null}
 
         {metrics.length ? (
           <div className="mt-16">
