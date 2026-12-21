@@ -376,7 +376,7 @@ export function HeadRotation({
             held ? "opacity-100" : "opacity-0",
           )}
         >
-          {held ? "Held · click my head to let go" : ""}
+          {held ? "Click to let go" : ""}
         </p>
       </div>
       <Side
