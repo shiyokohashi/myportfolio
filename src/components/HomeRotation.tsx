@@ -230,7 +230,7 @@ const GROUPS: Group[] = [
       {
         id: "triton",
         title: "Triton Trading Group",
-        image: "/images/projects/triton-trading/recruitment-collage.png",
+        image: "/images/projects/triton-trading/recruitment-schedule.webp",
         question:
           "How do you make a student club the one everyone wants to join?",
       },
@@ -252,26 +252,28 @@ const GROUPS: Group[] = [
 const ALL = GROUPS.flatMap((group) => group.pieces);
 
 /** What's on the turn, in order, starting straight on: each project with a question, then a painting or two. */
+// Paintings sit where I face furthest left or right (where Past and Future show), so every project
+// lands where its question and link can show.
 const ON_THE_TURN = [
   "leaving-the-nest",
   "aeon",
-  "portrait-mode",
-  "and-child",
   "brisbane-2032",
+  "and-child",
+  "portrait-mode",
   "ride-or-die",
-  "triton",
   "tiger-daughter",
+  "triton",
   "plore",
   "untitled",
   "scral",
-  "chopsticks",
   "chirpet",
   "teething",
-  "girl-dinner",
   "methis",
+  "girl-dinner",
   "blue-floral-portrait",
-  "secretaryat",
+  "chopsticks",
   "momdonna",
+  "secretaryat",
   "tabl",
 ];
 /** Under "ohashi" while a project is on my head: its one-line description from the site, and its page. */
