@@ -47,21 +47,12 @@ const COVERS: Record<string, ReactNode> = {
     </ProjectTablet>
   ),
   methis: (
-    <>
-      <ProjectTablet
-        caption="The live sandbox. Your changes stay in your browser."
-        href={METHIS_DEMO}
-      >
-        <MethisSandbox />
-      </ProjectTablet>
-      <ProjectTablet
-        className="mt-16 sm:mt-24"
-        caption="My own portfolio, mapped in Methis."
-        href={METHIS_PORTFOLIO}
-      >
-        <MethisPortfolio />
-      </ProjectTablet>
-    </>
+    <ProjectTablet
+      caption="The live sandbox. Your changes stay in your browser."
+      href={METHIS_DEMO}
+    >
+      <MethisSandbox />
+    </ProjectTablet>
   ),
   secretaryat: <SecretaryatLive />,
   tabl: (
@@ -89,6 +80,18 @@ const COVERS: Record<string, ReactNode> = {
   ),
 };
 
+/** More to play with, under the write-up's overview and facts. */
+const AFTER_FACTS: Record<string, ReactNode> = {
+  methis: (
+    <ProjectTablet
+      caption="My own portfolio, mapped in Methis."
+      href={METHIS_PORTFOLIO}
+    >
+      <MethisPortfolio />
+    </ProjectTablet>
+  ),
+};
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const work = getWorkBySlug(PROJECTS, slug);
@@ -102,6 +105,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       prev={prev}
       next={next}
       coverSlot={COVERS[slug]}
+      afterFacts={AFTER_FACTS[slug]}
     />
   );
 }
