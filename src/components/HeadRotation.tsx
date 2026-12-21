@@ -66,7 +66,7 @@ export function HeadRotation({
   /** Beside my head on the right while I face furthest right, in place of the project notes. */
   future?: ReactNode;
   /** If set, the page opens turned this many photos from facing front (right is positive),
-   *  held there until my head is clicked. */
+   *  and turns with the mouse from there as soon as it moves. */
   openAt?: number;
   leftClassName?: string;
   rightClassName?: string;
@@ -83,8 +83,8 @@ export function HeadRotation({
   /** Where a press started, to tell a click from a drag. */
   const press = useRef<{ x: number; y: number } | null>(null);
   /** Held: it stops following the mouse until it's clicked again. */
-  const [held, setHeld] = useState(openAt !== undefined);
-  const heldRef = useRef(openAt !== undefined);
+  const [held, setHeld] = useState(false);
+  const heldRef = useRef(false);
   /** Set when it's let go, so the next look at the mouse picks up from where the head is. */
   const resync = useRef<(() => void) | null>(null);
   const slider = useRef<HTMLDivElement>(null);
