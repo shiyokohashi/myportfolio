@@ -16,6 +16,13 @@ const FRAMES = Array.from(
 const START = 16;
 /** How much of my own light and shade shows through the projections: 0 is none, 1 is all of it. */
 const FEATURES = 0.6;
+/**
+ * A sunset on a hill, filmed by me, laid super faintly over my head (forward, then back). Its darks are crushed
+ * away, so only the sun and the brightest light come through, unblurred.
+ */
+const LIGHT = "/videos/head-light.mp4";
+/** How strongly that light shows: super faint. */
+const LIGHT_STRENGTH = 0.2;
 /** What opens in the face when it's straight on, and in a new tab when clicked. */
 const FACE_PREVIEW = "https://methis.shiyoohashi.com/portfolio?theme=light";
 const FACE_LINK = "https://methis.shiyoohashi.com/portfolio";
@@ -68,10 +75,13 @@ export function HeadRotation({
   /** Where a press started, to tell a click from a drag. */
   const press = useRef<{ x: number; y: number } | null>(null);
   const box = useRef<HTMLDivElement>(null);
+  const light = useRef<HTMLVideoElement>(null);
   const pieces = projections.length;
 
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // The light only moves for people who haven't asked for less motion; otherwise it rests on its first frame.
+    if (!still) light.current?.play().catch(() => {});
     /** The middle of the piece nearest an angle, so a held piece shows whole, not mid-fade. */
     const settle = (a: number) =>
       pieces
@@ -296,6 +306,24 @@ export function HeadRotation({
               style={{ opacity: FEATURES }}
             />
           ) : null}
+          {/* The sunset's light, cut to my head's outline, only ever brightening. */}
+          <video
+            ref={light}
+            src={LIGHT}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden
+            tabIndex={-1}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover mix-blend-soft-light"
+            style={{
+              ...masked,
+              opacity: LIGHT_STRENGTH,
+              filter:
+                "grayscale(1) brightness(0.6) contrast(5) sepia(0.45) saturate(1.6) hue-rotate(-10deg)",
+            }}
+          />
         </div>
         {/* Clicking the face opens Methis properly, in a new tab. */}
         <div className="absolute inset-0">
