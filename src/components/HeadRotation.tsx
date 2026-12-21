@@ -673,7 +673,7 @@ function WarpText({ blocks }: { blocks: Words[] }) {
   return (
     <div
       ref={box}
-      className="absolute inset-0 overflow-hidden text-center font-display leading-[1.15] text-zinc-900 select-none"
+      className="absolute inset-0 overflow-hidden text-center font-sans leading-[1.2] text-zinc-900 select-none"
     >
       {/* The lines wrap between these two, so the words take the oval's shape. */}
       <div

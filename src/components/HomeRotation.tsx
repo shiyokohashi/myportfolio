@@ -7,7 +7,7 @@ import { HomeContactLinks } from "@/components/HomeContactLinks";
 
 /** "shiyo" and "ohashi": bold sans, half above the middle line of the page. */
 const NAME =
-  "block font-sans text-[clamp(3rem,7vw,8rem)] leading-none font-bold tracking-tight text-zinc-900 sm:-mt-[clamp(1.5rem,3.5vw,4rem)]";
+  "block font-sans text-[clamp(3rem,7vw,8rem)] leading-none font-normal tracking-tight text-zinc-900 sm:-mt-[clamp(1.5rem,3.5vw,4rem)]";
 
 /**
  * `question` sits under "shiyo" while the piece is on my head: what the project set out to answer.
@@ -334,7 +334,10 @@ const LABEL = "font-display text-base text-zinc-500 italic";
 
 /** In my face, straight on. */
 const PRESENT: Words[] = [
-  { text: "Present", className: "mb-[0.9em] text-zinc-500 italic" },
+  {
+    text: "Present",
+    className: "mb-[0.9em] font-display text-zinc-500 italic",
+  },
   {
     text: "I'm a product designer bringing whimsy to tech and building brands, communities, experiences.",
     className: "mb-[0.4em]",
@@ -346,7 +349,7 @@ const PRESENT: Words[] = [
   {
     text: "get in my head ↗",
     href: "https://methis.shiyoohashi.com/portfolio",
-    className: "mt-[0.9em] text-[0.8em] italic",
+    className: "mt-[0.9em] text-[0.8em]",
   },
 ];
 
@@ -393,7 +396,7 @@ export function HomeRotation() {
         past={
           <div>
             <p className={LABEL}>Past</p>
-            <ul className="mt-1 space-y-0.5 font-display text-base leading-snug text-zinc-900">
+            <ul className="mt-1 space-y-0.5 font-sans text-sm leading-snug text-zinc-900">
               <li>Editorial cartoons &amp; journalism</li>
               <li>Marketing &amp; community — Triton Finance Group</li>
               <li>A childhood spent reading, writing &amp; painting</li>
@@ -401,7 +404,7 @@ export function HomeRotation() {
           </div>
         }
         future={
-          <div className="font-display text-base leading-snug text-zinc-900 sm:text-right">
+          <div className="font-sans text-sm leading-snug text-zinc-900 sm:text-right">
             <p className={LABEL}>Future</p>
             <p className="mt-1 text-pretty text-zinc-600">
               Based in SF &amp; SD, looking for roles in:
