@@ -1,0 +1,52 @@
+/* The page around the app, in the portfolio's tablet: a meadow behind the window. */
+html,
+body {
+  background: #2f4a2a url("assets/pasture/field.webp") center / cover;
+}
+.app {
+  position: absolute;
+  inset: 4%;
+  height: auto;
+  box-shadow: 0 18px 50px -12px rgb(0 0 0 / 0.45);
+}
+#minimize-btn,
+#close-btn {
+  display: none;
+}
+.web-runner {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+.web-stable {
+  position: absolute;
+  z-index: 40;
+  top: 52px;
+  right: 16px;
+  width: min(260px, 60%);
+  max-height: 70%;
+  overflow: auto;
+  padding: 14px 16px;
+  background: #f4efe4;
+  border: 1px solid rgba(28, 23, 20, 0.32);
+  font-family: var(--font);
+  font-size: 13px;
+}
+.web-stable ul {
+  margin: 8px 0 12px;
+  padding-left: 18px;
+}
+.web-stable button {
+  font: inherit;
+}
+
+/* In the portfolio's project page: no meadow around the window; it fills the frame. */
+html.embedded,
+html.embedded body {
+  background: transparent;
+}
+html.embedded .app {
+  inset: 0;
+  box-shadow: none;
+}

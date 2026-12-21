@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 
 import { CaseStudyPage } from "@/components/CaseStudyPage";
 import { ChirpetStage } from "@/components/ChirpetStage";
-import { MethisSandbox } from "@/components/MethisSandbox";
+import { METHIS_DEMO, MethisSandbox } from "@/components/MethisSandbox";
 import { PetPlayground } from "@/components/PetPlayground";
+import { ProjectTablet, SandboxFrame } from "@/components/ProjectTablet";
+import { SecretaryatLive } from "@/components/SecretaryatLive";
 import { getCaseStudy } from "@/data/case-studies";
 import { PROJECTS } from "@/data/projects";
 import { workMetadata } from "@/lib/metadata";
@@ -18,16 +20,59 @@ export function generateStaticParams() {
   return getWorkSlugs(PROJECTS);
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   return workMetadata(getWorkBySlug(PROJECTS, slug), { caseStudy: true });
 }
 
-/** Projects whose cover is something to play with. */
+/** Projects whose cover is something to play with, each in a tablet. */
 const COVERS: Record<string, ReactNode> = {
-  chirpet: <ChirpetStage />,
-  "cursor-pet": <PetPlayground />,
-  methis: <MethisSandbox />,
+  chirpet: (
+    <ProjectTablet>
+      <ChirpetStage />
+    </ProjectTablet>
+  ),
+  "cursor-pet": (
+    <ProjectTablet>
+      <PetPlayground />
+    </ProjectTablet>
+  ),
+  methis: (
+    <ProjectTablet
+      caption="The live sandbox. Your changes stay in your browser."
+      href={METHIS_DEMO}
+    >
+      <MethisSandbox />
+    </ProjectTablet>
+  ),
+  secretaryat: <SecretaryatLive />,
+  tabl: (
+    <ProjectTablet
+      caption="The real app, running here. Drag things around the table. It's saved in your browser."
+      href="/sandbox/tabl/index.html"
+    >
+      <SandboxFrame
+        src="/sandbox/tabl/index.html"
+        title="tabl: a studio table to arrange"
+      />
+    </ProjectTablet>
+  ),
+  deskkeeper: (
+    <ProjectTablet
+      caption="The real app, running on a pretend desktop. Skip, trash or file a few things, then undo."
+      href="/sandbox/deskkeeper/index.html"
+    >
+      <SandboxFrame
+        src="/sandbox/deskkeeper/index.html"
+        title="Deskkeeper: sort a pretend desktop"
+        minWidth={1000}
+      />
+    </ProjectTablet>
+  ),
 };
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

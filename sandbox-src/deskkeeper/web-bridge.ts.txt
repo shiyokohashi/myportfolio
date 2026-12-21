@@ -1,0 +1,194 @@
+// Deskkeeper in a web page, for the portfolio's sandbox: a pretend desktop in memory in place of
+// the real one. Sample screenshots and photos are drawn here; nothing leaves the page.
+import type { DeclutterAPI, DesktopFile, DesktopFolder, DesktopState, FileThumbnail } from './src/types'
+
+const DESKTOP = '/Desktop'
+const REVIEW = `${DESKTOP}/Review later`
+
+type Sample = { name: string; draw: (c: CanvasRenderingContext2D, w: number, h: number) => void }
+
+function word(text: string, size = 120) {
+  return (c: CanvasRenderingContext2D, w: number, h: number) => {
+    c.fillStyle = '#fff'
+    c.fillRect(0, 0, w, h)
+    c.fillStyle = '#111'
+    c.font = `${size}px Helvetica, Arial, sans-serif`
+    c.textAlign = 'center'
+    c.textBaseline = 'middle'
+    c.fillText(text, w / 2, h / 2)
+  }
+}
+function scene(top: string, bottom: string, sun: string) {
+  return (c: CanvasRenderingContext2D, w: number, h: number) => {
+    const g = c.createLinearGradient(0, 0, 0, h)
+    g.addColorStop(0, top)
+    g.addColorStop(1, bottom)
+    c.fillStyle = g
+    c.fillRect(0, 0, w, h)
+    c.fillStyle = sun
+    c.beginPath()
+    c.arc(w * 0.68, h * 0.42, h * 0.12, 0, Math.PI * 2)
+    c.fill()
+    c.fillStyle = 'rgb(0 0 0 / 0.35)'
+    c.fillRect(0, h * 0.72, w, h * 0.28)
+  }
+}
+function note(lines: string[]) {
+  return (c: CanvasRenderingContext2D, w: number, h: number) => {
+    c.fillStyle = '#fbfaf6'
+    c.fillRect(0, 0, w, h)
+    c.fillStyle = '#222'
+    c.font = '44px Georgia, serif'
+    lines.forEach((line, i) => c.fillText(line, 70, 120 + i * 70))
+  }
+}
+
+const SAMPLES: Sample[] = [
+  { name: 'Screenshot 2026-07-27 at 6.43.44 PM.png', draw: word('to') },
+  { name: 'Screenshot 2026-07-27 at 6.43.37 PM.png', draw: word('my') },
+  { name: 'Screenshot 2026-07-27 at 6.43.28 PM.png', draw: word('portfolio', 96) },
+  { name: 'sunset-pier.jpg', draw: scene('#f3b47a', '#5b6d8f', '#fff2c4') },
+  { name: 'meeting notes.txt', draw: note(['Thursday', '— print test', '— send deck', '— book room']) },
+  { name: 'Screenshot 2026-07-26 at 2.10.05 PM.png', draw: word('hello', 110) },
+  { name: 'moodboard-03.jpg', draw: scene('#c9d8c5', '#4c6a55', '#f6efe0') },
+  { name: 'invoice-0412.pdf', draw: note(['Invoice 0412', '', 'Studio rental', 'Paper stock']) },
+]
+const FOLDERS = ['Screenshots', 'Photos', 'Work', 'Receipts']
+
+const now = Date.now()
+let files: DesktopFile[] = SAMPLES.map((s, i) => ({
+  name: s.name,
+  path: `${DESKTOP}/${s.name}`,
+  size: 14_000 + ((i * 7919) % 90_000),
+  modifiedAt: now - i * 61_000,
+}))
+let folders: DesktopFolder[] = FOLDERS.map((name) => ({ name, path: `${DESKTOP}/${name}` }))
+let review: DesktopFile[] = []
+/** What's been put away, by folder, so a folder can peek at its newest file. */
+const inside = new Map<string, DesktopFile[]>()
+const trash: DesktopFile[] = []
+type Undo = { type: 'move' | 'trash'; file: DesktopFile; from: 'files' | 'review'; where?: string }
+const undos: Undo[] = []
+const listeners = new Set<(state: DesktopState) => void>()
+const thumbs = new Map<string, string>()
+
+function state(): DesktopState {
+  return {
+    files: [...files],
+    folders: folders.map((f) => ({ id: f.path, name: f.name, path: f.path })),
+    desktopFolders: [...folders],
+    reviewItems: [...review],
+    reviewLaterFolderPath: REVIEW,
+  }
+}
+function changed() {
+  const s = state()
+  queueMicrotask(() => listeners.forEach((fn) => fn(s)))
+}
+function thumbnail(path: string): FileThumbnail {
+  const name = path.split('/').pop() ?? ''
+  let url = thumbs.get(name)
+  if (!url) {
+    const sample = SAMPLES.find((s) => s.name === name)
+    const canvas = document.createElement('canvas')
+    canvas.width = 600
+    canvas.height = 600
+    const c = canvas.getContext('2d')!
+    ;(sample?.draw ?? word('?'))(c, 600, 600)
+    url = canvas.toDataURL('image/png')
+    thumbs.set(name, url)
+  }
+  return { dataUrl: url, label: name }
+}
+function take(path: string): { file: DesktopFile; from: 'files' | 'review' } {
+  const inFiles = files.find((f) => f.path === path)
+  if (inFiles) {
+    files = files.filter((f) => f !== inFiles)
+    return { file: inFiles, from: 'files' }
+  }
+  const inReview = review.find((f) => f.path === path)
+  if (!inReview) throw new Error('That file is gone.')
+  review = review.filter((f) => f !== inReview)
+  return { file: inReview, from: 'review' }
+}
+
+const api: DeclutterAPI = {
+  getDesktopState: async () => state(),
+  getFileThumbnail: async (path) => thumbnail(path),
+  getFolderIcon: async (path) => ({ dataUrl: '', name: path.split('/').pop() ?? '' }),
+  getFolderPeekThumbnail: async (path) => {
+    const last = inside.get(path)?.at(-1)
+    return last ? thumbnail(last.path) : null
+  },
+  listSubfolders: async () => [],
+  canUndo: async () => undos.length > 0,
+  undo: async () => {
+    const last = undos.pop()
+    if (!last) throw new Error('Nothing to undo.')
+    if (last.where) inside.set(last.where, (inside.get(last.where) ?? []).filter((f) => f !== last.file))
+    if (last.type === 'trash') trash.splice(trash.indexOf(last.file), 1)
+    if (last.from === 'review') review = [last.file, ...review]
+    else files = [last.file, ...files]
+    changed()
+    return { type: last.type, fileName: last.file.name, restoredPath: last.file.path }
+  },
+  moveToFolder: async (path, folder) => {
+    const { file, from } = take(path)
+    inside.set(folder, [...(inside.get(folder) ?? []), file])
+    undos.push({ type: 'move', file, from, where: folder })
+    changed()
+  },
+  moveFolderTo: async (path, dest) => {
+    folders = folders.filter((f) => f.path !== path)
+    inside.set(dest, inside.get(dest) ?? [])
+    changed()
+  },
+  trashFile: async (path) => {
+    const { file, from } = take(path)
+    trash.push(file)
+    undos.push({ type: 'trash', file, from })
+    changed()
+  },
+  trashFolder: async (path) => {
+    folders = folders.filter((f) => f.path !== path)
+    changed()
+  },
+  reviewFile: async (path) => {
+    const { file } = take(path)
+    review = [...review, file]
+    changed()
+  },
+  moveBackFromReview: async (path) => {
+    const { file } = take(path)
+    files = [...files, file]
+    changed()
+    return file.path
+  },
+  reorderFolders: async (ordered) => {
+    folders = ordered.map((p) => folders.find((f) => f.path === p)).filter((f): f is DesktopFolder => !!f)
+    changed()
+  },
+  createFolder: async (_parent, name) => {
+    let base = name || 'untitled folder'
+    let n = 1
+    while (folders.some((f) => f.name === base)) base = `${name || 'untitled folder'} ${++n}`
+    const folder = { name: base, path: `${DESKTOP}/${base}` }
+    folders = [...folders, folder]
+    changed()
+    return folder.path
+  },
+  renameFolder: async (path, newName) => {
+    folders = folders.map((f) => (f.path === path ? { name: newName, path: `${DESKTOP}/${newName}` } : f))
+    changed()
+  },
+  deleteFolder: async (path) => {
+    folders = folders.filter((f) => f.path !== path)
+    changed()
+  },
+  onDesktopChanged: (callback) => {
+    listeners.add(callback)
+    return () => listeners.delete(callback)
+  },
+}
+
+window.declutter = api
