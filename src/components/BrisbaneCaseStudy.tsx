@@ -324,7 +324,7 @@ export function BrisbaneCaseStudy({
           </div>
           <div className="mt-10">
             <CaseStudyFigure
-              src={`${IMG}/tickets.png`}
+              src={`${IMG}/tickets.webp`}
               alt="Finished Brisbane 2032 track and field and swimming event tickets"
             />
           </div>
