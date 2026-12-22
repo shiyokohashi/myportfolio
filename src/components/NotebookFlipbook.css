@@ -44,10 +44,23 @@
 
 .nb-paper {
   position: relative;
-  background-color: #f8f3e8;
-  --nb-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-color: #f6f4ee;
+  --nb-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.29 0 0 0 0 0.26 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --nb-gutter: transparent;
-  background-image: var(--nb-gutter), var(--nb-grain);
+  /* Light mottling from a real sheet of paper (fold-free), so the page isn't flat. */
+  --nb-texture: url("/images/notebook/paper.webp");
+  background-image: var(--nb-gutter), var(--nb-grain), var(--nb-texture);
+  background-size: auto, auto, cover;
+  background-position: center;
+}
+
+/* Slightly rounded outer corners, as on a worn notebook; the spine side stays square. */
+.nb-paper.nb-side-left {
+  border-radius: 7px 0 0 7px;
+}
+
+.nb-paper.nb-side-right {
+  border-radius: 0 7px 7px 0;
 }
 
 /* Curvature into the spine, plus a soft edge on the fore-edge side. */
@@ -241,10 +254,22 @@
   pointer-events: none;
 }
 
+/* Groups stacked from the top, a few lines' space apart, instead of spread down the page. */
+.nb-writing--top {
+  container-type: inline-size;
+  justify-content: flex-start;
+  gap: 4cqw;
+}
+
 .nb-writing-group {
   display: flex;
   flex-direction: column;
   gap: 0.55em;
+}
+
+/* Lines with an even pitch set their own spacing. */
+.nb-writing--even .nb-writing-group {
+  gap: 0;
 }
 
 .nb-writing-line img {
@@ -252,6 +277,8 @@
   width: 100%;
   height: auto;
   mix-blend-mode: multiply;
+  /* Softened a little, like ink that has sat into the paper. */
+  opacity: 0.8;
 }
 
 /* Index lines link to their sections; keep the hover quiet, like pencil. */
@@ -267,9 +294,9 @@
   opacity: 0.55;
 }
 
-/* Barely any shine on a turning page: the flip library's banded inner shadow reads as gloss on
-   paper, so it's kept as only a trace. The shadow cast on the page underneath stays. */
+/* No shine on a turning page: the flip library's banded inner shadow reads as gloss on paper.
+   The shadow cast on the page underneath stays. */
 .nb-root .stf__innerShadow,
 .nb-root .stf__hardInnerShadow {
-  opacity: 0.15 !important;
+  display: none !important;
 }

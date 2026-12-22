@@ -67,11 +67,25 @@ function PageFace({ page, index }: { page: NotebookPage; index: number }) {
   if (page.writing) {
     return (
       <div className={cn("nb-leaf nb-paper", `nb-side-${side}`)}>
-        <div className="nb-writing">
+        <div
+          className={cn(
+            "nb-writing",
+            page.writingAlign === "top" && "nb-writing--top",
+            page.lines && "nb-writing--even",
+          )}
+          style={page.writingBottom !== undefined ? { bottom: `${page.writingBottom}%` } : undefined}
+        >
           {page.writing.map((group, g) => (
             <div key={g} className="nb-writing-group">
-              {group.map((line) => {
-                const style = { marginLeft: `${line.x * 100}%`, width: `${line.w * 100}%` };
+              {group.map((line, l) => {
+                const style = {
+                  marginLeft: `${line.x * 100}%`,
+                  width: `${line.w * 100}%`,
+                  // Each line `dy` below the last, as on the real page (margins in % follow the width).
+                  ...(page.lines && l > 0 && line.dy !== undefined
+                    ? { marginTop: `${(line.dy - page.lines.height) * 100}%` }
+                    : {}),
+                };
                 // eslint-disable-next-line @next/next/no-img-element -- cloned into the flipbook DOM
                 const img = <img loading="lazy" src={line.image} alt={line.alt} draggable={false} />;
                 return line.href ? (

@@ -24,7 +24,21 @@ export type NotebookPage = {
    * `x` / `w` are the line's left offset and width as fractions of the text
    * block, so every line keeps the same handwriting size. `href` makes it a link.
    */
-  writing?: { image: string; alt: string; x: number; w: number; href?: string }[][];
+  writing?: {
+    image: string;
+    alt: string;
+    x: number;
+    w: number;
+    /** With `lines`: this line's baseline below the last one's, as a fraction of the block's width. */
+    dy?: number;
+    href?: string;
+  }[][];
+  /** With `writing`: every line image's height, as a fraction of the text block's width. */
+  lines?: { height: number };
+  /** "top" stacks the groups from the top of the page; by default they spread down it. */
+  writingAlign?: "top" | "spread";
+  /** The writing's bottom edge, as a percentage of the page height up from its foot (default 11). */
+  writingBottom?: number;
   /**
    * Several finished pieces glued in, rows top to bottom, read left to right.
    * Each row shares one height; `ratio` is the image's width / height.
@@ -63,55 +77,184 @@ export type NotebookProject = {
   final?: NotebookPage;
 };
 
-/** Left page of the first spread: about me, an index of the site, contact. */
+/** Left page of the first spread: about me, what's on the site, and how to reach me (at the foot). */
 const OPENING: NotebookPage = {
+  // Contact sits low, near the foot of the page.
+  writingBottom: 5,
+  // Line images share one height with the baseline in the same place; each line sits as far
+  // below the last (`dy`) as it does on the real page.
+  lines: { height: 0.0817 },
   writing: [
     [
-      { image: "/images/notebook/opening-greeting.webp", alt: "Hi! I'm Shiyo Ohashi.", x: 0.051, w: 0.354 },
       {
-        image: "/images/notebook/opening-currently.webp",
-        alt: "Currently: community as an Adobe Student Ambassador; leading marketing @ Triton Finance Group & Women in Tech; GTM, producer, brand design @ stēle; Cognitive Science Design & Interaction @ UC San Diego",
-        x: 0.059,
-        w: 0.918,
+        image: "/images/notebook/opening-greeting.webp",
+        alt: "Hi, I'm Shiyo Ohashi",
+        x: 0.008,
+        w: 0.422,
       },
-    ],
-    [
-      { image: "/images/notebook/opening-index.webp", alt: "Full index of my works:", x: 0.023, w: 0.334 },
-      { image: "/images/notebook/opening-webdev.webp", alt: "Webdev & Apps (my personal favs)", x: 0.052, w: 0.488, href: "/projects" },
+      {
+        image: "/images/notebook/opening-currently-1.webp",
+        alt: "Currently: VP of Marketing @ Women in Tech",
+        x: 0.009,
+        w: 0.758,
+        dy: 0.1184,
+      },
+      {
+        image: "/images/notebook/opening-currently-2.webp",
+        alt: "GTM & Brand director @ Stēle",
+        x: 0.212,
+        w: 0.498,
+        dy: 0.0458,
+      },
+      {
+        image: "/images/notebook/opening-currently-3.webp",
+        alt: "Growth & Branding @ RAIN",
+        x: 0.212,
+        w: 0.449,
+        dy: 0.0395,
+      },
+      {
+        image: "/images/notebook/opening-currently-4.webp",
+        alt: "Adobe Student Ambassador",
+        x: 0.212,
+        w: 0.46,
+        dy: 0.0422,
+      },
+      {
+        image: "/images/notebook/opening-holistic-1.webp",
+        alt: "For a more holistic view of me & my design philosophy,",
+        x: 0.007,
+        w: 0.974,
+        dy: 0.0816,
+      },
+      // "click here": my portfolio as a Methis board, in a new tab.
+      {
+        image: "/images/notebook/opening-holistic-2.webp",
+        alt: "click here",
+        x: 0.016,
+        w: 0.162,
+        dy: 0.0367,
+        href: "https://methis.shiyoohashi.com/portfolio",
+      },
+      {
+        image: "/images/notebook/opening-index.webp",
+        alt: "A little bit of everything I have created:",
+        x: 0.006,
+        w: 0.662,
+        dy: 0.1367,
+      },
+      {
+        image: "/images/notebook/opening-digital.webp",
+        alt: "Digital products & experiments",
+        x: 0.026,
+        w: 0.537,
+        dy: 0.0608,
+        href: "/projects",
+      },
       {
         image: "/images/notebook/opening-branding.webp",
-        alt: "Branding (Triton Finance, Scot Scoop, AEON, Brisbane, campaigns…)",
-        x: 0.053,
-        w: 0.865,
+        alt: "Branding & visual identity",
+        x: 0.03,
+        w: 0.449,
+        dy: 0.0575,
         href: "/graphic-design",
       },
-      { image: "/images/notebook/opening-paintings.webp", alt: "Paintings", x: 0.052, w: 0.121, href: "/paintings" },
-      { image: "/images/notebook/opening-illustrations.webp", alt: "Illustrations", x: 0.056, w: 0.165, href: "/illustrations" },
       {
-        image: "/images/notebook/opening-cartoons.webp",
-        alt: "Editorial/digital cartoons (high school – present)",
-        x: 0.054,
-        w: 0.581,
+        image: "/images/notebook/opening-community.webp",
+        alt: "Community",
+        x: 0.028,
+        w: 0.175,
+        dy: 0.0575,
+      },
+      {
+        image: "/images/notebook/opening-paintings.webp",
+        alt: "Paintings & illustrations",
+        x: 0.017,
+        w: 0.388,
+        dy: 0.0588,
+        href: "/paintings",
+      },
+      {
+        image: "/images/notebook/opening-editorial.webp",
+        alt: "Editorial & journalism",
+        x: 0.014,
+        w: 0.361,
+        dy: 0.0608,
         href: "/journalism",
       },
     ],
     [
       {
-        image: "/images/notebook/opening-contact.webp",
-        alt: "Contact @ shiyo.ohashi@gmail.com",
-        x: 0.023,
-        w: 0.495,
-        // Opens a new message to me in the visitor's own mail app.
+        image: "/images/notebook/opening-hello.webp",
+        alt: "Say hello.",
+        x: 0.0,
+        w: 0.166,
+      },
+      // On the same line as "Say hello." (dy 0), further along it. Opens a new message to me in
+      // the visitor's own mail app.
+      {
+        image: "/images/notebook/opening-email.webp",
+        alt: "shiyo.ohashi@gmail.com",
+        x: 0.24,
+        w: 0.442,
+        dy: 0,
         href: "mailto:shiyo.ohashi@gmail.com",
       },
     ],
   ],
 };
 
+/** Right page of the first spread: where the work comes from. */
 const INTRO: NotebookPage = {
-  image: "/images/notebook/intro-analog-girl.png",
-  alt: "Handwritten: I've always been an analog girl at heart. I grew up journaling & sketching & writing poetry. Bare my pages and read my mind — here are some initial mockups and thought processes behind my work.",
-  align: "top",
+  writingAlign: "top",
+  // Line images share one height with the baseline in the same place; each line sits as far
+  // below the last (`dy`) as it does on the real page.
+  lines: { height: 0.0822 },
+  writing: [
+    [
+      {
+        image: "/images/notebook/intro-analog.webp",
+        alt: "I've always been an analog girl at heart.",
+        x: 0.0164,
+        w: 0.7323,
+      },
+      {
+        image: "/images/notebook/intro-grew-up.webp",
+        alt: "I grew up journaling, sketching, painting, reading,",
+        x: 0.0074,
+        w: 0.7757,
+        dy: 0.0617,
+      },
+      {
+        image: "/images/notebook/intro-writing.webp",
+        alt: "and writing poetry. Long before building for the web,",
+        x: 0.0057,
+        w: 0.7913,
+        dy: 0.043,
+      },
+      {
+        image: "/images/notebook/intro-hands.webp",
+        alt: "I was making things with my hands.",
+        x: 0.0,
+        w: 0.5871,
+        dy: 0.043,
+      },
+      {
+        image: "/images/notebook/intro-every.webp",
+        alt: "Every concept, ideation, product has come out of my",
+        x: 0.0074,
+        w: 0.7757,
+        dy: 0.0655,
+      },
+      {
+        image: "/images/notebook/intro-peek.webp",
+        alt: "trusty notebook — take a peek",
+        x: 0.0,
+        w: 0.5051,
+        dy: 0.0501,
+      },
+    ],
+  ],
 };
 
 const PROJECTS: NotebookProject[] = [
